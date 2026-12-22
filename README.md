@@ -39,7 +39,7 @@ the lessons, and talk to us about the rest.
 ## Features
 
 - **Reading Hub.** 85 illustrated books sorted into reading levels from kindergarten
-  to grade 4, with a comprehension quiz for each one.
+  to grade 8, with a comprehension quiz for each one.
 - **Homework Helper.** A chat tutor that answers questions in plain language, powered
   by a language model running on the server itself.
 - **Video lessons.** 127 maths lessons for grades K to 8 with captions.
@@ -50,10 +50,10 @@ the lessons, and talk to us about the rest.
 - **Teacher tests.** Teachers can build their own tests, assign them to students, and
   see the results.
 - **Teacher dashboard.** Class overview, per student progress, and test results.
-- **Activity history.** A calendar view of what each student did and when.
 - **Classes and join codes.** Students join a class with a short code. Teachers
   approve or reject requests.
-- **Achievements.** Badges students earn for finishing books, lessons, and quizzes.
+- **Stars, ranks and badges.** Earned by passing quizzes and reading books.
+- **Games.** Three short games that open with ranks. Plays are earned by learning.
 - **Read aloud.** Text on screen can be spoken out loud for early readers.
 - **Four languages.** English, French, German, and Spanish across the whole
   interface, including the books and the tutor.
@@ -175,29 +175,26 @@ that the student sees their class work.
 ![Student sign in](docs/assets/screenshots/student-sign-in.png)
 
 **Reading Hub.**
-Books are grouped by reading level, from kindergarten up to grade 4. A student picks
+Books are grouped by reading level, from kindergarten up to grade 8. A student picks
 a level, then a book cover. The book opens one spread at a time, with the picture and
 the text for that page together, and arrows to move forward and back. There is a read
 aloud button for students who are still learning to decode words.
 
-At the end of a book there is a short comprehension quiz, usually about five
-questions. Finishing it marks the book complete and counts toward a badge.
+At the end of a book there is a short comprehension quiz, written for that book.
+Passing it earns a star and counts toward a badge.
 
 ![The Reading Hub, showing books grouped by level](docs/assets/screenshots/reading-hub.jpg)
 
 ![A book open in the reader](docs/assets/screenshots/book-reader.jpg)
 
-![The quiz at the end of a book](docs/assets/screenshots/book-quiz.png)
-
 **Homework Helper.**
-This is the chat tutor. The student opens it and is asked two questions first: which
-subject, and which grade. Both are picked by tapping a card, not by typing. Once both
-are set, a status bar at the top shows the choices and the question box appears.
+This is the chat tutor. The student opens it and taps a subject, and the question box
+appears.
 
 The student types a question in their own words, in whichever language the interface
 is set to, and the tutor answers. The conversation stays on screen, so a student can
-ask a follow up without repeating themselves. The subject and grade can be changed at
-any time with the Change button, which does not clear the conversation.
+ask a follow up without repeating themselves. The New question button starts again with
+another subject.
 
 Answers take time. On the reference machine a simple question takes about 30 seconds
 and a "why" question about 45 seconds, and the first question after the server boots
@@ -206,33 +203,36 @@ whole time.
 
 ![Choosing a subject in the Homework Helper](docs/assets/screenshots/helper-subject-selection.png)
 
-![A Homework Helper conversation](docs/assets/screenshots/helper-conversation.jpg)
-
 **Video lessons.**
-Lessons are browsed by grade, then by topic. Each lesson plays with captions. Under
-the video there is a question box that answers using that lesson's transcript, so a
-student can ask what a word meant without leaving the page. After the video there is
-a short quiz.
+Lessons are laid out as a path, one unit at a time, with the next lesson marked. Each
+lesson plays with captions. Under the video the student can ask a question that is
+answered using that lesson's transcript, then take a short quiz.
 
 Lesson titles are listed even when the video files are not installed, because the
 lesson list is part of the app. If a lesson will not play, the videos have not been
 downloaded yet. See "Lesson videos" above.
 
-![The maths area, showing the next lesson and the main sections](docs/assets/screenshots/maths-home.png)
+![The maths path, showing the next lesson](docs/assets/screenshots/maths-home.png)
 
-![Lessons inside a grade, grouped by topic](docs/assets/screenshots/lesson-topics.png)
-
-![A lesson playing, with the question box and quiz beside it](docs/assets/screenshots/video-player.png)
+![A lesson, with its steps: watch, quiz, done](docs/assets/screenshots/video-player.png)
 
 **Tests.**
 Tests a teacher has assigned appear on the student's home screen. A test is a list of
-questions, answered one at a time, and it is marked as soon as it is submitted.
+questions. Multiple choice answers are marked as soon as the test is submitted, and any
+written feedback from the teacher appears with the result.
 
-**Achievements.**
-Badges are earned for finishing books, lessons, and quizzes. The achievements screen
-shows what has been earned and what is still available.
+**Stars, ranks and badges.**
+Passing quizzes and reading books earns stars. Stars raise a student's rank, from Spark
+to Galaxy, and badges mark progress along the way.
 
 ![The achievements screen](docs/assets/screenshots/achievements.png)
+
+**My games.**
+Three short games open as a student reaches new ranks. Each round uses one play, and
+plays are earned by passing quizzes and reaching ranks, up to a daily limit. The teacher
+sets the rules or turns games off.
+
+![The games screen](docs/assets/screenshots/games.png)
 
 **Changing language.**
 The language selector switches the whole interface, the books, and the tutor between
@@ -241,34 +241,36 @@ English, French, German, and Spanish. A student's choice is remembered.
 ### For teachers
 
 **The dashboard.**
-Sign in as a teacher with the password set during first run. The dashboard has three
-sections: Overview, Progress, and Tests.
+Sign in with your teacher account. The dashboard has three sections: Students, Tests and
+Class. The top of the Students section shows who is active, who needs help, and which
+lesson is hardest today.
 
 ![The teacher dashboard](docs/assets/screenshots/teacher-dashboard.png)
 
+**Teacher accounts.**
+The first teacher account is made freely. After that, a new teacher needs an invite code,
+which an existing teacher creates under Class, Invite a teacher. This stops students from
+making teacher accounts.
+
 **Classes and students.**
-Create a class and it is given a join code. Share that code with the class. Students
-who enter it appear as pending requests, and you approve or reject each one. You can
-also add a student directly, set a student's grade, remove a student, and regenerate
-the join code if it has been shared too widely.
+Create a class and it is given an access code. Share that code with the class. Students
+who enter it appear as requests, and you approve or reject each one. You can also add a
+student directly, remove a student, and make a new code if the old one has been shared
+too widely.
 
 **Progress.**
-The Progress section shows each student and what they have completed: lessons
-watched, books finished, quiz scores. The activity history is a calendar, so you can
-see which days a student worked and open any day to see exactly what they did.
-
-![Student progress](docs/assets/screenshots/teacher-progress.png)
-
-![The activity history calendar](docs/assets/screenshots/activity-history.png)
+Open a student to see the lessons they watched, the books they finished and their quiz
+scores.
 
 **Tests.**
-Build a test by writing questions and answers, then assign it to specific students.
-Results come back as students submit. You can extend a due date, update a test, or
-delete one. Notifications tell you when work has been handed in.
+Build a test by writing questions and answers, then assign it to a grade or to specific
+students. Results show what each student answered, right or wrong, question by question,
+and you can write feedback that the student sees with their result. Notifications tell
+you when work has been handed in.
 
-**Settings.**
-Settings covers the teacher password and how long student records are kept before
-being cleared.
+**Games and awards.**
+Under Class you choose the score needed for an award, how many plays each award gives,
+the daily limit, and whether games are on.
 
 ## Content sources
 
@@ -307,9 +309,11 @@ Written for this project. The quiz questions, the short notes on each lesson, an
 unit tests are original, though they follow the lessons they accompany.
 
 **Translations.**
-The French, German, and Spanish text is produced by LibreTranslate running on the
-server. Books translated this way are marked in their data files. The English text is
-the original in every case.
+The menus, lesson titles and lesson descriptions in French, German, and Spanish are
+stored with the app. Many books use AI-assisted translations, and the translator is named
+in each book's data file. LibreTranslate, running on the server, covers what is left.
+The English text is the original in every case, except where a book's own credits say
+otherwise.
 
 Full licence details for every source are in [NOTICE.md](NOTICE.md).
 

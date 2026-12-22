@@ -66,7 +66,7 @@ bash server/install.sh
 - health‑checks the app and prints the URL to open, plus the Wi‑Fi name and password.
 
 It's safe to re‑run (it skips whatever's already done). When it finishes, open
-`http://<your-box-ip>:8090`, complete the one‑time teacher‑password wizard, and you're
+`http://<your-box-ip>:8090`, pick the language, create the first teacher account, and you're
 live. The first AI answer and the first translator start take about a minute to warm up.
 
 **Manage it afterwards:**
@@ -322,10 +322,9 @@ clears the failed state, starts it again, and health‑checks HTTP 200.
 ## 7. First‑run setup wizard
 
 Open the app in a browser (`http://<box-ip>:8090`). The **first time**, it shows a
-one‑time welcome wizard where an adult sets:
-
-- a **teacher/admin password** (until then the default access code is `lunis`), and
-- the **default language**.
+one‑time welcome wizard where an adult sets the **default language**. Then create the
+first teacher account. After that one, a new teacher needs an invite code from an
+existing teacher (Class, Invite a teacher).
 
 That choice is saved to `data/setup.json`. After that, students just sign in with their
 name. Per‑student quiz results land in `data/progress/<name>.json`.

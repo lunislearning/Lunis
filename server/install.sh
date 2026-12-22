@@ -222,6 +222,8 @@ loginctl enable-linger "$USER" >/dev/null 2>&1 || warn "could not enable linger 
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 systemctl --user daemon-reload
 systemctl --user enable --now lunis-llama lunis-translate lunis
+# on an upgrade the web app is already running the old code; "enable --now" leaves it alone
+systemctl --user restart lunis
 ok "services enabled (they now start on boot)"
 
 # --- 8. classroom Wi-Fi hotspot ---------------------------------------

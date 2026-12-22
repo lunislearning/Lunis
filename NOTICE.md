@@ -38,9 +38,11 @@ CC BY requires attribution. Every book carries its author, illustrator, source U
 and licence in its JSON file, and Lunis shows that credit on the book itself. If
 you add, edit, or move books, keep those fields intact.
 
-Some non-English versions of these books were produced by machine translation with
-LibreTranslate and are marked `"mt": true` in their JSON. They are derivative works
-of the CC BY originals and carry the same licence and attribution.
+Some non-English versions of these books were produced by machine translation
+(LibreTranslate) or AI-assisted translation. Each names its translator in the
+`"translator"` field of its JSON, and both kinds are marked `"mt": true`.
+They are derivative works of the CC BY originals and carry the same licence and
+attribution.
 
 ## 3. Video lessons and captions, downloaded into `content/`
 

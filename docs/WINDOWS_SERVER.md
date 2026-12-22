@@ -50,7 +50,7 @@ start the hotspot. If so, use a router.
 
 When it finishes, a browser opens at <http://127.0.0.1:8090> and the window lists the
 address other devices use, for example `http://192.168.1.50:8090`. The first time you
-open it, a short wizard sets the teacher password.
+open it, a short wizard asks for the language. Then create the first teacher account.
 
 The installer is safe to re-run. It skips anything already done and resumes a
 half-finished model download.
