@@ -452,7 +452,13 @@ async function init() {
   // "Create an account" from the login screen carries the chosen role into signup.
   $("#roleStudent").onclick = () => goLogin("student");
   $("#roleTeacher").onclick = () => goLogin("teacher");
-  $("#goSignupBtnRole").onclick = () => goSignup(SIGNUP_ROLE);
+  // no role picked yet: on a brand-new server the first account is the teacher's
+  $("#goSignupBtnRole").onclick = async () => {
+    let first = false;
+    try { first = !(await (await fetch("/api/signup_info", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json()).teacher_needs_code; } catch (e) {}
+    goSignup(first ? "teacher" : "student");
+  };
+  document.querySelectorAll("[data-signup-role]").forEach(b => b.onclick = () => { SIGNUP_ROLE = b.dataset.signupRole; renderSignupRole(); });
   $("#goSignupBtn").onclick = () => goSignup(SIGNUP_ROLE);
   $("#goLoginBtn2").onclick = () => show("login");
   // sign in / sign up / join a class
@@ -565,7 +571,10 @@ async function init() {
 function goSignup(role) { SIGNUP_ROLE = role; renderSignupRole(); show("signup"); }
 function goLogin(role) { SIGNUP_ROLE = role; show("login"); }
 function renderSignupRole() {
-  $("#signupRoleTag").textContent = SIGNUP_ROLE === "teacher" ? t("role_teacher") : t("role_student");
+  document.querySelectorAll("[data-signup-role]").forEach(b => {
+    const on = b.dataset.signupRole === SIGNUP_ROLE;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+  });
   // teacher accounts need an invite code once the first teacher exists
   const box = $("#signupCodeBox"); box.classList.add("hidden");
   if (SIGNUP_ROLE !== "teacher") return;

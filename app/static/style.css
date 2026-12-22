@@ -4551,3 +4551,5 @@ html { scrollbar-gutter: stable; }
 /* reading corner: language buttons and cover titles big enough to read */
 #reading .read-lang-seg { font-size: 13px !important; }
 #reading .dcover-title { font-size: 12px !important; line-height: 1.2; }
+
+.signup-roles { justify-content: center; margin: 4px 0 18px; }
