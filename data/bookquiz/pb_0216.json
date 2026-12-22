@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the dog want from the boy?", "choices": ["food", "book", "toy"], "answer": 1, "explain": "The dog wanted the boy's book."}, {"type": "mc", "q": "How did the boy feel when the dog grabbed his book?", "choices": ["sad", "happy", "scared"], "answer": 2, "explain": "The boy felt scared when the dog grabbed his book."}, {"type": "mc", "q": "What did the boy do after the dog took his book?", "choices": ["ran away", "hid", "ate the book"], "answer": 0, "explain": "The boy ran away after the dog took his book."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where was the boy coming from?",
+   "choices": [
+    "The market",
+    "The river",
+    "School"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "D'où venait le garçon ?",
+     "choices": [
+      "Du marché",
+      "De la rivière",
+      "De l'école"
+     ]
+    },
+    "es": {
+     "q": "¿De dónde venía el niño?",
+     "choices": [
+      "Del mercado",
+      "Del río",
+      "De la escuela"
+     ]
+    },
+    "de": {
+     "q": "Woher kam der Junge?",
+     "choices": [
+      "Vom Markt",
+      "Vom Fluss",
+      "Aus der Schule"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the dog grab?",
+   "choices": [
+    "A shoe",
+    "A book",
+    "A sandwich"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le chien a attrapé ?",
+     "choices": [
+      "Une chaussure",
+      "Un livre",
+      "Un sandwich"
+     ]
+    },
+    "es": {
+     "q": "¿Qué agarró el perro?",
+     "choices": [
+      "Un zapato",
+      "Un libro",
+      "Un sándwich"
+     ]
+    },
+    "de": {
+     "q": "Was schnappte sich der Hund?",
+     "choices": [
+      "Einen Schuh",
+      "Ein Buch",
+      "Ein Butterbrot"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the boy do?",
+   "choices": [
+    "He fed the dog",
+    "He laughed",
+    "He ran away"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait le garçon ?",
+     "choices": [
+      "Il a nourri le chien",
+      "Il a ri",
+      "Il s'est enfui"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo el niño?",
+     "choices": [
+      "Le dio de comer al perro",
+      "Se rio",
+      "Salió corriendo"
+     ]
+    },
+    "de": {
+     "q": "Was machte der Junge?",
+     "choices": [
+      "Er fütterte den Hund",
+      "Er lachte",
+      "Er lief weg"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

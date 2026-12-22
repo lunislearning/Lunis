@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Lekishon and his dog do after they were thirsty and hungry?", "choices": ["find water", "eat grass", "play with the cows"], "answer": 0, "explain": "They went to look for water."}, {"type": "mc", "q": "What happened to Lekishon's cows?", "choices": ["disappeared", "ran away", "got lost"], "answer": 2, "explain": "Lekishon loses track of his cows."}, {"type": "mc", "q": "What did Lekishon and his dog do when they were thirsty and hungry?", "choices": ["feed the cows", "graze the animals", "find water", "cry"], "answer": 2, "explain": "They searched for water to drink."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who goes with Lekishon to graze the animals?",
+   "choices": [
+    "His mother",
+    "His teacher",
+    "His dog"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui va garder les animaux avec Lekishon ?",
+     "choices": [
+      "Sa mère",
+      "Son maître d'école",
+      "Son chien"
+     ]
+    },
+    "es": {
+     "q": "¿Quién va con Lekishon a pastorear los animales?",
+     "choices": [
+      "Su madre",
+      "Su maestro",
+      "Su perro"
+     ]
+    },
+    "de": {
+     "q": "Wer geht mit Lekishon die Tiere hüten?",
+     "choices": [
+      "Seine Mutter",
+      "Sein Lehrer",
+      "Sein Hund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does Lekishon start to cry?",
+   "choices": [
+    "His dog ran away",
+    "He hurt his foot",
+    "He lost his cows"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Lekishon se met-il à pleurer ?",
+     "choices": [
+      "Son chien s'est enfui",
+      "Il s'est fait mal au pied",
+      "Il a perdu ses vaches"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué empieza a llorar Lekishon?",
+     "choices": [
+      "Su perro se escapó",
+      "Se lastimó el pie",
+      "Perdió sus vacas"
+     ]
+    },
+    "de": {
+     "q": "Warum fängt Lekishon an zu weinen?",
+     "choices": [
+      "Sein Hund ist weggelaufen",
+      "Er hat sich am Fuß verletzt",
+      "Er hat seine Kühe verloren"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where were the cows at the end?",
+   "choices": [
+    "At the market",
+    "At home",
+    "In the river"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où étaient les vaches à la fin ?",
+     "choices": [
+      "Au marché",
+      "À la maison",
+      "Dans la rivière"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde estaban las vacas al final?",
+     "choices": [
+      "En el mercado",
+      "En casa",
+      "En el río"
+     ]
+    },
+    "de": {
+     "q": "Wo waren die Kühe am Ende?",
+     "choices": [
+      "Auf dem Markt",
+      "Zu Hause",
+      "Im Fluss"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

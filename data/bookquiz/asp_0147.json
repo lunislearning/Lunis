@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does My chimpanzee and I do on the hill?", "choices": ["play", "run", "jump", "sing"], "answer": 0, "explain": "The story states 'My chimpanzee and I play with my giraffes on the hill.'"}, {"type": "mc", "q": "What do My birds and I make?", "choices": ["pigs", "balls", "dogs", "trees"], "answer": 1, "explain": "The story says 'My giraffes and I make monkey balls from clay.'"}, {"type": "mc", "q": "What does the narrator do with the monkey?", "choices": ["eat bananas", "make monkey balls", "play with giraffes", "sing songs"], "answer": 1, "explain": "The story mentions making monkey balls from clay with the monkey."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What do Monkey and Gorilla eat every day?",
+   "choices": [
+    "Fish",
+    "Bread",
+    "Bananas"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que mangent Singe et Gorille chaque jour ?",
+     "choices": [
+      "Du poisson",
+      "Du pain",
+      "Des bananes"
+     ]
+    },
+    "es": {
+     "q": "¿Qué comen Mono y Gorila todos los días?",
+     "choices": [
+      "Pescado",
+      "Pan",
+      "Plátanos"
+     ]
+    },
+    "de": {
+     "q": "Was essen Affe und Gorilla jeden Tag?",
+     "choices": [
+      "Fisch",
+      "Brot",
+      "Bananen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who are the gorilla and monkey afraid of?",
+   "choices": [
+    "Snake",
+    "Tortoise",
+    "Giraffe"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "De qui le gorille et le singe ont-ils peur ?",
+     "choices": [
+      "De Serpent",
+      "De Tortue",
+      "De Girafe"
+     ]
+    },
+    "es": {
+     "q": "¿A quién le tienen miedo el gorila y el mono?",
+     "choices": [
+      "A Serpiente",
+      "A Tortuga",
+      "A Jirafa"
+     ]
+    },
+    "de": {
+     "q": "Vor wem haben Gorilla und Affe Angst?",
+     "choices": [
+      "Vor der Schlange",
+      "Vor der Schildkröte",
+      "Vor der Giraffe"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where do the child and Snake sing songs?",
+   "choices": [
+    "On the hill",
+    "By the lake",
+    "In the tree"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où l'enfant et Serpent chantent-ils ?",
+     "choices": [
+      "Sur la colline",
+      "Au bord du lac",
+      "Dans l'arbre"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde cantan el niño y Serpiente?",
+     "choices": [
+      "En la colina",
+      "Junto al lago",
+      "En el árbol"
+     ]
+    },
+    "de": {
+     "q": "Wo singen das Kind und die Schlange Lieder?",
+     "choices": [
+      "Auf dem Hügel",
+      "Am See",
+      "Auf dem Baum"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

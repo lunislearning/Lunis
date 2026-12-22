@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What was Mr. Utterson's attitude towards drinking alcohol?", "choices": ["drunkard", "moderate drinker", "heavy drinker", "abstainer"], "answer": 3, "explain": "Mr. Utterson never drank alcohol when he was alone."}, {"type": "mc", "q": "How did Mr. Utterson react to the misdeeds of his acquaintances?", "choices": ["condemned them", "ignored them", "helped them", "reproved them"], "answer": 2, "explain": "Mr. Utterson often helped downgoing men in need."}, {"type": "mc", "q": "What did Mr. Utterson believe in?", "choices": ["revenge", "forgiveness", "justice", "tolerance"], "answer": 1, "explain": "Mr. Utterson had an approved tolerance for others and often helped them in their misdeeds."}, {"type": "mc", "q": "What did Mr. Utterson avoid doing for twenty years?", "choices": ["Watching plays", "Drinking alcohol", "Eating meat"], "answer": 0, "explain": "Mr. Utterson avoided going to the theatre for twenty years."}, {"type": "mc", "q": "How did Mr. Utterson treat people he cared about?", "choices": ["Strictly", "With warmth", "Indifferently"], "answer": 1, "explain": "Mr. Utterson was lovable and had a tolerant attitude towards others."}, {"type": "mc", "q": "What did Mr. Utterson say to show his tolerance for others?", "choices": ["I let my brother go to the devil in his own way", "I incline to Cain’s heresy", "I drink gin to mortify a taste for vintages"], "answer": 1, "explain": "Mr. Utterson used this phrase to express his tolerance."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is Mr. Utterson's job?",
+   "choices": [
+    "Policeman",
+    "Lawyer",
+    "Doctor"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel est le métier de M. Utterson ?",
+     "choices": [
+      "Policier",
+      "Notaire",
+      "Médecin"
+     ]
+    },
+    "es": {
+     "q": "¿Cuál es el trabajo del señor Utterson?",
+     "choices": [
+      "Policía",
+      "Abogado",
+      "Médico"
+     ]
+    },
+    "de": {
+     "q": "Was ist Mr. Uttersons Beruf?",
+     "choices": [
+      "Polizist",
+      "Anwalt",
+      "Arzt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Mr. Hyde do to a little girl in the street?",
+   "choices": [
+    "He takes her home",
+    "He gives her money",
+    "He tramples over her"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que fait M. Hyde à une petite fille dans la rue ?",
+     "choices": [
+      "Il la ramène chez elle",
+      "Il lui donne de l'argent",
+      "Il la piétine"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le hace el señor Hyde a una niña en la calle?",
+     "choices": [
+      "La lleva a su casa",
+      "Le da dinero",
+      "La pisotea"
+     ]
+    },
+    "de": {
+     "q": "Was tut Mr. Hyde einem kleinen Mädchen auf der Straße an?",
+     "choices": [
+      "Er bringt sie nach Hause",
+      "Er schenkt ihr Geld",
+      "Er trampelt über sie hinweg"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Mr. Hyde really?",
+   "choices": [
+    "Dr. Jekyll",
+    "Mr. Utterson",
+    "Dr. Lanyon"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est vraiment M. Hyde ?",
+     "choices": [
+      "Le docteur Jekyll",
+      "M. Utterson",
+      "Le docteur Lanyon"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es en realidad el señor Hyde?",
+     "choices": [
+      "El doctor Jekyll",
+      "El señor Utterson",
+      "El doctor Lanyon"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Mr. Hyde wirklich?",
+     "choices": [
+      "Dr. Jekyll",
+      "Mr. Utterson",
+      "Dr. Lanyon"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does Dr. Jekyll change?",
+   "choices": [
+    "He puts on a mask",
+    "He drinks a potion",
+    "He says magic words"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment le docteur Jekyll se transforme-t-il ?",
+     "choices": [
+      "Il met un masque",
+      "Il boit une potion",
+      "Il dit des mots magiques"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se transforma el doctor Jekyll?",
+     "choices": [
+      "Se pone una máscara",
+      "Bebe una poción",
+      "Dice palabras mágicas"
+     ]
+    },
+    "de": {
+     "q": "Wie verwandelt sich Dr. Jekyll?",
+     "choices": [
+      "Er setzt eine Maske auf",
+      "Er trinkt einen Trank",
+      "Er sagt Zauberworte"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What goes wrong for Dr. Jekyll later?",
+   "choices": [
+    "He forgets his name",
+    "He turns into Hyde without wanting to",
+    "He loses his house"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui tourne mal ensuite pour le docteur Jekyll ?",
+     "choices": [
+      "Il oublie son nom",
+      "Il devient Hyde sans le vouloir",
+      "Il perd sa maison"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le sale mal después al doctor Jekyll?",
+     "choices": [
+      "Olvida su nombre",
+      "Se convierte en Hyde sin querer",
+      "Pierde su casa"
+     ]
+    },
+    "de": {
+     "q": "Was geht für Dr. Jekyll später schief?",
+     "choices": [
+      "Er vergisst seinen Namen",
+      "Er wird zu Hyde, ohne es zu wollen",
+      "Er verliert sein Haus"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

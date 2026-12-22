@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Who shares a sandwich with the hungry boy?", "choices": ["Peter", "Sally", "Sam"], "answer": 1, "explain": "Sally is the one who shares a sandwich."}, {"type": "mc", "q": "What does Peter do after the boy is no longer hungry?", "choices": ["sleeps", "runs away", "gives the sandwich back"], "answer": 2, "explain": "Peter gives the sandwich back to Sally."}, {"type": "mc", "q": "Why does the hungry boy not take the sandwich from Peter at first?", "choices": ["he's too shy", "he's not hungry", "he doesn't know Peter"], "answer": 0, "explain": "The boy is too shy to take the sandwich."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What are the boy and the dog both pulling?",
+   "choices": [
+    "A red book",
+    "A blue ball",
+    "A stick"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que tirent le garçon et le chien ?",
+     "choices": [
+      "Un livre rouge",
+      "Un ballon bleu",
+      "Un bâton"
+     ]
+    },
+    "es": {
+     "q": "¿De qué tiran el niño y el perro?",
+     "choices": [
+      "De un libro rojo",
+      "De una pelota azul",
+      "De un palo"
+     ]
+    },
+    "de": {
+     "q": "Woran ziehen der Junge und der Hund?",
+     "choices": [
+      "An einem roten Buch",
+      "An einem blauen Ball",
+      "An einem Stock"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour is the boy's shirt?",
+   "choices": [
+    "Red",
+    "Green",
+    "Yellow"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur est le tee-shirt du garçon ?",
+     "choices": [
+      "Rouge",
+      "Vert",
+      "Jaune"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color es la camiseta del niño?",
+     "choices": [
+      "Roja",
+      "Verde",
+      "Amarilla"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe hat das T-Shirt des Jungen?",
+     "choices": [
+      "Rot",
+      "Grün",
+      "Gelb"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is drawn in the other picture?",
+   "choices": [
+    "A horse",
+    "A house",
+    "A truck"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui est dessiné sur l'autre image ?",
+     "choices": [
+      "Un cheval",
+      "Une maison",
+      "Un camion"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hay dibujado en la otra imagen?",
+     "choices": [
+      "Un caballo",
+      "Una casa",
+      "Un camión"
+     ]
+    },
+    "de": {
+     "q": "Was ist auf dem anderen Bild gemalt?",
+     "choices": [
+      "Ein Pferd",
+      "Ein Haus",
+      "Ein Lastwagen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

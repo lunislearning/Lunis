@@ -18,7 +18,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
    a grade list derives from this rather than repeating it. */
 const GRADE_ORDER = ["K", "1", "2", "3", "4", "5", "6", "7", "8"];
 const SPEECH = { en: "en-US", fr: "fr-FR", es: "es-ES", de: "de-DE" };
-const SCREENS = ["welcome", "role", "login", "signup", "joincode", "subjects", "home", "reading", "reader", "dashboard", "history", "browse", "helper", "lesson", "achievements", "test"];
+const SCREENS = ["welcome", "role", "login", "signup", "joincode", "subjects", "home", "reading", "reader", "dashboard", "history", "tdash", "browse", "helper", "lesson", "achievements", "test", "game", "games"];
 let CURRENT_SCREEN = "role";
 let SESSION = localStorage.getItem("lb_session") || "";
 let ME = { username: localStorage.getItem("lb_username") || "", role: localStorage.getItem("lb_role") || "" };
@@ -39,6 +39,11 @@ let captionLang = localStorage.getItem("cap_lang") || LANG, ccOn = true,
 let WARM_TIMER = null;
 
 const DEFAULTS = {
+  ff_next: "Next up: {t}. Let's light it!", ff_unit_done: "You lit the whole unit!", ff_pick: "Hi! I'm Luni. What should we light up today?",
+  path_math: "Math", path_lights: "{n} of {total} lights on", path_video: "Video + quiz",
+  path_next_up: "Next up", path_done: "Done", path_todo: "To-do", path_again: "Watch again",
+  path_next_unit: "Next", path_next_open: "Open", path_from_teacher: "From your teacher",
+  path_code_label: "Have a lesson code?", path_due: "Due", path_all_done: "Every light in this unit is on.",
   welcome_to: "Welcome to",
   role_student: "I'm a Student", role_teacher: "I'm a Teacher",
   home: "Home", choose_grade: "Choose a grade", lessons: "Lessons",
@@ -149,7 +154,25 @@ const DEFAULTS = {
   credit_translation: "Translation:", credit_from: "From",
   close_book_aria: "Close book", prev_page_aria: "Previous page", next_page_aria: "Next page",
   // math-specific homework helper
-  math_helper_welcome: "Hi! I'm Luni, your math helper. Tap a subject below to get started.",
+  math_helper_welcome: "Hi! I'm Luni, your math helper. Ask me any math question! First, which grade are you in?",
+  math_only_btn: "Open Homework Helper",
+  read_hero_first: "Pick a book and I'll read along with you!", read_hero_more: "You're a reading star! What's next?",
+  pages_turned: "Pages turned", read_goal_first: "Finish your first book to earn a reading badge!", read_goal: "{n} more to reach {goal} books read", shelf_by_grade: "Books for every grade",
+  goals_title: "Badges to earn", goal_math: "Math quizzes passed", goal_watch: "Videos watched", goal_books: "Books read",
+  goal_bookquiz: "Book quizzes passed", goal_left: "{n} more for the {goal} badge", goal_all: "You earned every badge here!",
+  goal_earned: "earned", ach_next_star: "{n} more to your next badge",
+  path_done_fold: "{n} earlier lessons", path_done_fold_1: "1 earlier lesson", books_more: "Show {n} more books", continue_btn: "Continue", path_more_fold_1: "1 more lesson in this unit", week_title: "This week", week_n: "{n} days of learning", week_n_1: "1 day of learning", week_0: "Learn something today to light the first one!", path_more_fold: "{n} more lessons in this unit", path_show_less: "Show fewer",
+  starter_math_1: "How do I add fractions with different bottoms?", starter_math_2: "Can you give me a times-table practice question?", starter_math_3: "What does perimeter mean?",
+  starter_read_1: "How do I find the main idea of a story?", starter_read_2: "What is the difference between a fact and an opinion?", starter_read_3: "Can you help me understand a hard word?",
+  starter_sci_1: "Why is the sky blue?", starter_sci_2: "How do plants make their food?", starter_sci_3: "What are the states of matter?",
+  starter_write_1: "How do I start a story?", starter_write_2: "Can you check if my sentence makes sense?", starter_write_3: "What is a paragraph supposed to have?",
+  ff_next_short: "Next up: {t}.",
+  ask_luni: "Ask a question", go_quiz: "Go to the quiz",
+  in_this_topic: "In this topic", step_watch: "Watch", step_quiz: "Quiz", step_done: "Done",
+  end_t: "Nice watching!", end_s: "Ready to light it up? Take the quick quiz.", end_quiz: "Take the quiz",
+  end_again: "Watch again", end_up_next: "Up next:", end_done_t: "You already lit this one!", end_done_s: "Watch it again or go on to the next lesson.", end_next: "Next lesson",
+  resume_title: "Keep going", resume_sub: "Pick up where you left off.", topics_title: "Topics",
+  grade_hero_sub: "{n} of {total} lessons done · {topics} topics",
   // teacher history calendar
   hist_today: "Today", hist_all_students: "All students", hist_clear_filter: "Clear filter",
   hist_less: "Less", hist_more: "More", hist_activity_detail: "Activity detail",
@@ -228,6 +251,38 @@ const DEFAULTS = {
   notif_created: "'{title}' has been created",
   notif_submitted: "{student} submitted '{title}'",
   notif_dismiss: "Dismiss",
+  aria_back: "Back", aria_more: "More", aria_lsteps: "Lesson steps", aria_helper_set: "Helper settings", aria_play: "Play", aria_playpause: "Play / Pause", aria_mute: "Mute", aria_cc_set: "Caption settings", aria_fs: "Fullscreen", aria_menu: "Menu",
+  fb_new_t: "Your teacher wrote back", fb_open: "See it", fb_from_teacher: "From your teacher", fb_score: "{c} of {t} right", fb_you_said: "You said:", fb_right: "Right answer:",
+  teacher_code_lbl: "Teacher invite code", teacher_code_hint: "Ask a teacher who already uses Lunis to make one for you (Class tab).",
+  teacher_code_err: "That invite code isn't right or has expired. Ask a teacher for a new one.",
+  locked_err: "Too many tries. Wait 5 minutes and try again.",
+  rank_spark: "Spark", rank_glow: "Glow", rank_lantern: "Lantern", rank_beacon: "Beacon", rank_comet: "Comet", rank_moon: "Moon", rank_sun: "Sun", rank_galaxy: "Galaxy",
+  rank_lbl: "Your rank", rank_next: "{n} more stars to {rank}", rank_next_1: "1 more star to {rank}", game_locked_1: "Reach {rank} to unlock (1 more star)", game_first_unlock_1: "Reach {rank} to unlock your first game (1 more star)", books_more_1: "Show 1 more book", test_load_err: "Could not load the test.", rank_top: "Top rank. You lit up the whole sky!",
+  rankup_eye: "New rank!", rankup_say: "You did it! You're a {rank} now!", rankup_btn: "Yay!",
+  tier_0: "Bronze", tier_1: "Silver", tier_2: "Gold", tier_3: "Platinum", tier_4: "Diamond", goal_left_tier: "{n} more for {tier}",
+  games_title: "My games", games_sub: "Earn plays by passing quizzes", game_play: "Play", game_play_now: "Play now", game_later: "Later",
+  game_locked: "Reach {rank} to unlock ({n} more stars)", rankup_game: "You unlocked a game: {game}!",
+  game_flight: "Night Flight", game_flight_s: "Fly Luni through the meadow",
+  game_trail: "Light Trail", game_trail_s: "Every star makes your light longer",
+  game_catch: "Star Catch", game_catch_s: "Catch stars, dodge the rain",
+  game_how_flight: "Tap, click or press Space to flap. Fly through the gaps!",
+  game_how_trail: "Use the arrows or swipe to steer. Don't bump the edges or your own light!",
+  game_how_catch: "Move Luni with your finger, mouse or arrow keys. Catch stars, dodge raindrops!",
+  game_start: "Start", game_again: "Play again", game_best: "Best: {n}", game_new_best: "New best score!",
+  quiz_watch_first: "Watch the whole video first, then the quiz opens!", quiz_back_to_video: "Back to the video",
+  game_first_unlock: "Reach {rank} to unlock your first game ({n} more stars)",
+  quiz_need: "You need {p}% to earn the star. Try again, you can do it!",
+  game_plays_left: "{n} plays left", game_plays_1: "1 play left", game_no_plays: "Pass a quiz to earn more plays",
+  game_time_left: "{m} min of game time left today", game_no_time: "Game time is over for today. Come back tomorrow!",
+  game_off: "Your teacher has turned games off for now.", game_out_plays: "No plays left. Pass a quiz or reach a new rank to earn more!",
+  game_times_up: "Time's up for today!", game_plays_earn: "+{n} plays for each quiz you pass",
+  td_rules_h: "Games and awards", td_rules_s: "Rules for this class. Children earn game plays by passing quizzes.",
+  td_pass_pct: "Score needed for an award", td_games_on: "Mini games", td_games_on_y: "On", td_games_on_n: "Off",
+  td_plays_award: "Plays earned per award", td_plays_rank: "Bonus plays per new rank", td_game_min: "Game time per day",
+  td_min: "{n} min", td_saved: "Saved",
+  gh_plays: "plays", game_level: "Level {n}", gh_earn_h: "Earn more plays", gh_earn_quiz: "Pass a quiz", gh_earn_perfect: "Get every answer right",
+  gh_earn_days: "Pass a quiz on a new day", gh_earn_rank: "Reach a new rank", gh_earned: "You've earned {n}",
+  gh_cap: "Today: {n} of {max} plays earned", gh_cap_full: "You've earned all {max} plays for today. Come back tomorrow for more!",
   just_now: "just now", mins_ago: "{n}m ago", hours_ago: "{n}h ago", days_ago: "{n}d ago",
   // due date extensions
   extend_due: "Extend due date", extend_save: "Save new due date",
@@ -258,6 +313,10 @@ const DEFAULTS = {
   retention_no_archive: "Nothing archived yet.",
   retention_swept: "{n} test(s) archived and removed.",
 };
+// A counted string: uses the "_1" wording when there is one of something.
+function tn(k, n) { return t(n === 1 ? k + "_1" : k).replace("{n}", n); }
+// End punctuation: French puts a non-breaking space before ! and ?
+function mark(c) { return (LANG === "fr" ? "\u00a0" : "") + c; }
 const t = k => STR[k] || DEFAULTS[k] || k;
 // Reading-hub chrome follows the READING language, not the app language: a kid who
 // switches the shelf to French gets French headings and labels too, so the whole
@@ -278,9 +337,45 @@ const topicKey = id => (id.match(/^[A-Za-z]+/) || [""])[0];
 // `lang` overrides the app language for text that is not in it - the reading screens
 // speak their praise in the shelf language, so an English-run app reading a French
 // book does not read "Génial !" with an English voice
+/* Read aloud. The server's neural voice (Piper, offline) is used when it has one for
+   this language; otherwise the device's built-in voice, choosing the most natural one
+   it has. Only one thing speaks at a time. */
+let TTS_LANGS = null, TTS_AUDIO = null, TTS_SEQ = 0;
+fetch("/api/tts/status").then(r => r.json()).then(d => { TTS_LANGS = d || {}; }).catch(() => { TTS_LANGS = {}; });
+function stopSpeaking() {
+  TTS_SEQ++;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (TTS_AUDIO) { try { TTS_AUDIO.pause(); } catch (e) {} TTS_AUDIO = null; }
+}
+function bestVoice(code) {
+  let vs = []; try { vs = speechSynthesis.getVoices(); } catch (e) {}
+  const base = code.slice(0, 2);
+  const mine = vs.filter(v => v.lang === code).concat(vs.filter(v => v.lang.slice(0, 2) === base && v.lang !== code));
+  const rank = v => /natural|neural/i.test(v.name) ? 0 : /online|google|siri|enhanced|premium/i.test(v.name) ? 1
+    : /aria|jenny|zira|samantha|hazel|susan/i.test(v.name) ? 2 : 3;
+  return mine.sort((a, b) => rank(a) - rank(b))[0] || null;
+}
+function speakDevice(text, lg) {
+  try { const u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEECH[lg] || "en-US"; const v = bestVoice(u.lang); if (v) u.voice = v;
+    u.rate = .92; u.pitch = 1.05; speechSynthesis.speak(u); } catch (e) {}
+}
 function speak(text, lang) {
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
-    u.lang = SPEECH[lang || LANG] || "en-US"; u.rate = .98; speechSynthesis.speak(u); } catch (e) {}
+  stopSpeaking();
+  const lg = lang || LANG, seq = TTS_SEQ;
+  text = String(text || "").replace(/[*_#`>]/g, "").trim();
+  if (!text) return;
+  if (!(TTS_LANGS && TTS_LANGS[lg])) return speakDevice(text, lg);
+  fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, lang: lg }) })
+    .then(r => { if (!r.ok) throw 0; return r.blob(); })
+    .then(b => {
+      if (seq !== TTS_SEQ) return;                 // something newer started speaking
+      const url = URL.createObjectURL(b), a = new Audio(url);
+      TTS_AUDIO = a; a.onended = () => URL.revokeObjectURL(url);
+      return a.play();
+    })
+    .catch(() => { if (seq === TTS_SEQ) speakDevice(text, lg); });
 }
 function showLoading(on) { $("#loading").classList.toggle("hidden", !on); }
 function getSession() { return SESSION; }
@@ -303,6 +398,7 @@ async function apiLogout() {
 }
 
 function applyI18n() {
+  document.documentElement.lang = LANG;   // screen readers and word breaking need the real language
   // fall back to DEFAULTS (English) rather than leaving the element's existing text
   // untouched - otherwise a key missing from the freshly-loaded STR (partial cache,
   // failed machine-translation call, etc.) silently leaves the PREVIOUS language's
@@ -340,6 +436,7 @@ async function init() {
   Object.keys(LANGS).forEach(c => { const o = el("option", null, LANGS[c]); o.value = c; if (c === LANG) o.selected = true; signupSel.appendChild(o); });
   sel.onchange = async e => {
     LANG = e.target.value; localStorage.setItem("lb_lang", LANG);
+    READLANG = null; localStorage.removeItem("lb_readlang");   // a new app language brings the shelf with it
     showLoading(true);
     try { await loadStrings(); await loadCatalog(); } finally { showLoading(false); }
     refreshScreenTexts();
@@ -369,6 +466,7 @@ async function init() {
   $("#startBtn").onclick = () => { const c = $("#code").value.trim().toUpperCase(); if (!c) { $("#code").focus(); return; } openLesson(c, "home"); };
   $("#code").addEventListener("keydown", e => { if (e.key === "Enter") $("#startBtn").click(); });
   $("#browseBtn").onclick = () => { nav = { grade: null, topic: null }; show("browse"); renderBrowse(); };
+  $("#browseLink").onclick = () => $("#browseBtn").click();
   $("#helperBtn").onclick = () => openHelper("math");
   $("#achBtn").onclick = () => openAchievements("math");
   $("#readAchBtn").onclick = () => openAchievements("reading");
@@ -385,6 +483,8 @@ async function init() {
   $("#extendOverlay").onclick = e => { if (e.target === $("#extendOverlay")) closeExtendModal(); };
   // profile button + rewards dropdown
   $("#profileBtn").onclick = e => { e.stopPropagation(); $("#profileMenu").classList.toggle("hidden"); };
+  $("#starChip").onclick = () => { $("#profileMenu").classList.add("hidden"); if (getName()) openAchievements("all"); };
+  { const si = document.querySelector("#starChip .star-chip-ic"); if (si) { si.innerHTML = badgeSVG("mq", true); delete si.dataset.rank; setTimeout(updateStarChip, 0); } }
   $("#menuRewards").onclick = () => { $("#profileMenu").classList.add("hidden"); if (getName()) openAchievements("all"); };
   $("#menuLanguage").onclick = () => { $("#profileMenu").classList.add("hidden"); openLanguagePicker(); };
   $("#langPickerCancel").onclick = () => $("#langPicker").classList.add("hidden");
@@ -396,6 +496,8 @@ async function init() {
   $("#subjMath").onclick = () => { sendMode("math"); openHome(); };
   $("#subjReading").onclick = () => { sendMode("reading"); openReading(); };
   $("#subjHelper").onclick = () => openHelper("general");
+  $("#homeGames").onclick = () => openGamesHub();
+  $("#homeRank").onclick = () => openAchievements("all");
   $("#rbPrev").onclick = () => { if (BOOK && SPREAD > 0) { SPREAD--; renderSpread(); saveReadingPage(); } };
   $("#rbNext").onclick = () => { if (BOOK && SPREAD < BOOK.spreads.length - 1) { SPREAD++; renderSpread(); saveReadingPage(); } };
   $("#rbQuiz").onclick = () => startBookQuiz(false);
@@ -431,8 +533,11 @@ async function init() {
   // lesson/helper chat
   // wrapped, not passed by reference: askHelper takes an optional preset question and
   // a bare handler would hand it the click Event
-  $("#hsend").onclick = () => askHelper();
-  $("#hq").addEventListener("keydown", e => { if (e.key === "Enter") askHelper(); });
+  $("#toQuiz").onclick = () => switchTab("quiz");
+  $("#askToggle").onclick = () => { const L = $("#lesson"); L.classList.toggle("ask-open"); if (L.classList.contains("ask-open")) setTimeout(() => { const q = $("#q"); if (q) q.focus(); }, 40); };
+  $("#hsend").onclick = () => { const sb = $("#hstarters"); if (sb) sb.classList.add("hidden"); askHelper(); };
+  { const hs = $("#hsend"); hs.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; hs.setAttribute("aria-label", rt("ask_btn") || "Send"); }
+  $("#hq").addEventListener("keydown", e => { if (e.key === "Enter") { const sb = $("#hstarters"); if (sb) sb.classList.add("hidden"); askHelper(); } });
   $("#hreset").onclick = () => openHelper(HELPER_MODE);
   $("#backBtn").onclick = goBack;
   $("#brandHome").onclick = goHome;
@@ -461,17 +566,18 @@ function goSignup(role) { SIGNUP_ROLE = role; renderSignupRole(); show("signup")
 function goLogin(role) { SIGNUP_ROLE = role; show("login"); }
 function renderSignupRole() {
   $("#signupRoleTag").textContent = SIGNUP_ROLE === "teacher" ? t("role_teacher") : t("role_student");
+  // teacher accounts need an invite code once the first teacher exists
+  const box = $("#signupCodeBox"); box.classList.add("hidden");
+  if (SIGNUP_ROLE !== "teacher") return;
+  fetch("/api/signup_info", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+    .then(r => r.json()).then(j => { if (j && j.teacher_needs_code && SIGNUP_ROLE === "teacher") box.classList.remove("hidden"); }).catch(() => {});
 }
 function flash(node) { node.style.borderColor = "#E25555"; setTimeout(() => node.style.borderColor = "", 1200); }
 
 async function resumeSession() {
   if (!SESSION || !ME.username) { show("role"); return; }
-  if (ME.role === "teacher") {
-    const ok = await loadMyClasses();
-    if (!ok) { clearIdentity(); show("role"); return; }
-    showDashView("overview"); show("dashboard"); renderDashboard(); loadPending(); startDashPoll();
-    return;
-  }
+  // teachers use the dedicated dashboard page (same session in localStorage)
+  if (ME.role === "teacher") { show("tdash"); TDash.open(); return; }
   await routeStudent();
 }
 async function routeStudent() {
@@ -545,6 +651,7 @@ function confirmLangChange(code) {
 async function applyAccountLang(lang) {
   if (!lang || lang === LANG || !LANGS[lang]) return;
   LANG = lang; localStorage.setItem("lb_lang", LANG);
+  READLANG = null; localStorage.removeItem("lb_readlang");
   const sel = $("#lang"); if (sel) sel.value = LANG;
   showLoading(true);
   try { await loadStrings(); await loadCatalog(); } finally { showLoading(false); }
@@ -572,6 +679,7 @@ function refreshHistoryTexts() {
 function refreshHelperTexts() {
   const ttl = $("#helper .screen-title");
   if (ttl) ttl.textContent = HELPER_MODE === "math" ? t("math_helper") : t("helper_title");
+  { const sb = document.querySelector("#helper .helper-sub"); if (sb) sb.textContent = HELPER_MODE === "math" ? t("math_helper_sub") : t("helper_sub"); }
   document.querySelectorAll("#hchat .hrow").forEach(r => {
     const who = r.querySelector(".hwho");
     if (who) who.textContent = r.classList.contains("me") ? t("helper_you") : BOT_NAME;
@@ -607,6 +715,7 @@ function refreshScreenTexts() {
   else if (s === "helper") refreshHelperTexts();
   else if (s === "achievements") renderAchievements(SUMMARY || { videos: {}, books: {} }, _achScope);
   else if (s === "subjects") openSubjects();
+  else if (s === "tdash") TDash.relang();
   else if (s === "dashboard") { renderDashboard(); if (DASH_VIEW === "tests") (TESTS_TAB === "create" ? renderTestBuilder() : renderTestsArea()); }
   else if (s === "reading") openReading();
   else if (s === "reader" && BOOK) renderSpread();
@@ -614,11 +723,18 @@ function refreshScreenTexts() {
   else if (s === "helper") {
     const ttl = $("#helper .screen-title");
     if (ttl) ttl.textContent = HELPER_MODE === "math" ? t("math_helper") : t("helper_title");
+  { const sb = document.querySelector("#helper .helper-sub"); if (sb) sb.textContent = HELPER_MODE === "math" ? t("math_helper_sub") : t("helper_sub"); }
   } else if (s === "test" && CUR_TEST && CUR_TEST.due) {
     $("#testDue").textContent = "⏰ " + t("test_due") + " " + fmtDue(CUR_TEST.due);
   }
 }
+let _authBusy = false;
 async function doSignup() {
+  if (_authBusy) return;
+  _authBusy = true;
+  try { await _doSignup(); } finally { _authBusy = false; }
+}
+async function _doSignup() {
   const username = $("#signupUser").value.trim(), password = $("#signupPw").value;
   const lang = $("#signupLang") ? $("#signupLang").value : LANG;
   const err = $("#signupErr");
@@ -627,10 +743,12 @@ async function doSignup() {
   let j;
   try {
     j = await (await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password, role: SIGNUP_ROLE, lang }) })).json();
+      body: JSON.stringify({ username, password, role: SIGNUP_ROLE, lang,
+        teacher_code: SIGNUP_ROLE === "teacher" ? ($("#signupCode").value || "") : "" }) })).json();
   } catch (e) { err.textContent = t("trouble"); err.classList.remove("hidden"); return; }
   if (!j.ok) {
-    err.textContent = j.error === "username_taken" ? t("username_taken_err") : t("bad_signup_err");
+    err.textContent = j.error === "username_taken" ? t("username_taken_err") : j.error === "teacher_code" ? t("teacher_code_err")
+      : j.error === "locked" ? t("locked_err") : t("bad_signup_err");
     err.classList.remove("hidden"); flash($("#signupUser")); return;
   }
   $("#signupUser").value = ""; $("#signupPw").value = "";
@@ -639,6 +757,11 @@ async function doSignup() {
   await resumeSession();
 }
 async function doLogin() {
+  if (_authBusy) return;
+  _authBusy = true;
+  try { await _doLogin(); } finally { _authBusy = false; }
+}
+async function _doLogin() {
   const username = $("#loginUser").value.trim(), password = $("#loginPw").value;
   $("#loginErr").classList.add("hidden");
   if (!username || !password) { flash($("#loginUser")); return; }
@@ -647,7 +770,7 @@ async function doLogin() {
     j = await (await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }) })).json();
   } catch (e) { $("#loginErr").classList.remove("hidden"); return; }
-  if (!j.ok) { $("#loginErr").classList.remove("hidden"); flash($("#loginPw")); return; }
+  if (!j.ok) { const e = $("#loginErr"); e.textContent = j.error === "locked" ? t("locked_err") : t("login_err"); e.classList.remove("hidden"); flash($("#loginPw")); return; }
   $("#loginUser").value = ""; $("#loginPw").value = "";
   setIdentity(j.username, j.role, j.session);
   await applyAccountLang(j.lang);
@@ -868,15 +991,181 @@ function resetIdentity() { SUMMARY = null; ASSIGNED_TESTS = []; }
 
 /* ---------- personalized home ---------- */
 let SUMMARY = null;
-function openSubjects() { $("#subjHi").textContent = (t("welcome_hi") || "Hi,") + " " + getName() + "!"; show("subjects"); }
+function openSubjects() {
+  $("#subjHi").textContent = (t("welcome_hi") || "Hi,") + " " + getName() + mark("!");
+  const g = $("#subjGuide"); if (g) { g.innerHTML = ""; g.appendChild(fireflyGuide(window._lunWaved ? "idle" : "wave", t("ff_pick"), { cls: "ff-subj" })); window._lunWaved = true; }
+  show("subjects");
+  renderHomeRewards(); requestAnimationFrame(drawSkyTrail);
+  renderTeacherNotes().then(renderHomeRewards);
+  gameStatus().then(renderHomeRewards);
+}
+/* Home: a rank strip on top (where the child stands and how close the next rank is),
+   then Luni's night sky - the four places to go as round stars on one dotted trail. */
+function renderHomeRewards() {
+  const rk = $("#homeRank"), gm = $("#homeGames"); if (!rk || !gm) return;
+  updateStarChip();
+  const n = starTotal(SUMMARY), info = rankInfo(n);
+  rk.innerHTML = '<span class="hs-medal">' + rankSVG(info.i) + '</span>' +
+    '<span class="hs-body"><span class="hs-top"><span class="hs-name">' + esc(info.name) + '</span>' +
+    '<span class="hs-stars">' + n + ' ★</span></span>' +
+    '<span class="hs-bar"><i style="width:' + Math.max(4, info.pct) + '%"></i></span>' +
+    '<span class="hs-note">' + esc(info.next ? tn("rank_next", info.left).replace("{rank}", info.next) : t("rank_top")) + '</span></span>';
+  renderHomeWeek(); renderHomeNext();
+  const st = GSTAT, r = Math.max(info.i, (st && st.rank) || 0), badge = $("#skyGamesBadge"), sub = $("#homeGamesSub");
+  if (st && !st.on) { gm.classList.add("hidden"); drawSkyTrail(); return; }
+  gm.classList.remove("hidden");
+  const open = MINI_GAMES.filter(g => r >= g.rank).length;
+  let cta = "", b = "";
+  if (!open) { b = LOCK_SVG; cta = tn("game_first_unlock", Math.max(1, RANKS[1].at - n)).replace("{rank}", t(RANKS[1].key)); }
+  else if (st && st.plays_left <= 0) { cta = t("game_no_plays"); }
+  else if (st) { b = st.plays_left > 99 ? "99+" : String(st.plays_left); cta = st.plays_left === 1 ? t("game_plays_1") : t("game_plays_left").replace("{n}", st.plays_left); }
+  gm.classList.toggle("locked", !open);
+  gm.classList.toggle("ready", !!open && !!st && st.plays_left > 0);
+  badge.innerHTML = b; badge.classList.toggle("hidden", !b); badge.classList.toggle("lock", !open);
+  sub.textContent = cta;
+  drawSkyTrail();
+}
+// this week as seven lights: a day lights up once the child learned something. Missed
+// days just stay unlit - nothing is lost or taken away.
+function renderHomeWeek() {
+  const box = $("#homeWeek"), w = SUMMARY && SUMMARY.week; if (!box) return;
+  box.classList.toggle("hidden", !w); if (!w) return;
+  const n = w.days.filter(Boolean).length;
+  box.innerHTML = "";
+  const top = el("div", "hw-top");
+  top.appendChild(el("b", null, t("week_title")));
+  top.appendChild(el("span", null, n ? (n === 1 ? t("week_n_1") : t("week_n").replace("{n}", n)) : t("week_0")));
+  box.appendChild(top);
+  const row = el("div", "hw-row"); row.setAttribute("aria-hidden", "true");
+  let fmt = null; try { fmt = new Intl.DateTimeFormat(LANG, { weekday: "narrow", timeZone: "UTC" }); } catch (e) {}
+  w.days.forEach((on, i) => {
+    const d = el("span", "hw-day" + (on ? " on" : "") + (i === w.today ? " today" : ""));
+    d.appendChild(el("i"));
+    // 1 January 2024 was a Monday
+    d.appendChild(el("small", null, fmt ? fmt.format(new Date(Date.UTC(2024, 0, 1 + i))) : "MTWTFSS"[i]));
+    row.appendChild(d);
+  });
+  box.appendChild(row);
+}
+// one tap back into the next lesson
+function renderHomeNext() {
+  const b = $("#homeNext"); if (!b) return;
+  const v = SUMMARY && CATALOG.length ? pathAnchor(SUMMARY).cur : null;
+  b.classList.toggle("hidden", !v); if (!v) return;
+  b.innerHTML = "";
+  const ic = el("span", "nc-ic"); ic.innerHTML = PLAY; b.appendChild(ic);
+  const tx = el("span", "nc-tx");
+  tx.appendChild(el("small", null, t("path_next_up") + " · " + t("path_math")));
+  tx.appendChild(el("b", null, v.title));
+  b.appendChild(tx);
+  b.appendChild(el("span", "nc-go", t("start")));
+  b.onclick = () => openLesson(v.id, "home");
+}
+// where the child is on the math path: the lesson that names the unit, the unit, and
+// the lesson to do now (null when the unit is finished)
+function pathAnchor(sum) {
+  const step = nextStepFor(sum || {});
+  let anchor = step && CATALOG.find(x => x.id === step.vid);
+  // a student with no history yet starts at their class grade, not at Kindergarten
+  const fresh = sum && !sum.last_video && !sum.last_quiz_video;
+  if (fresh && sum.grade) { const g = CATALOG.find(v => String(v.grade) === String(sum.grade)); if (g) anchor = g; }
+  if (!anchor) return { anchor: null, unit: [], cur: null };
+  const unit = CATALOG.filter(v => unitKey(v) === unitKey(anchor));
+  return { anchor, unit, cur: !stepDone(sum, anchor.id) ? anchor : unit.find(v => !stepDone(sum, v.id)) || null };
+}
+// the dotted trail joining the stars, redrawn whenever the layout moves
+function drawSkyTrail() {
+  const sky = $("#sky"), path = $("#skyTrail"); if (!sky || !path || sky.offsetParent === null) return;
+  const box = sky.getBoundingClientRect();
+  const orbs = [...sky.querySelectorAll(".sky-node:not(.hidden) .sky-orb")].map(o => {
+    const r = o.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2, r.width / 2];
+  });
+  const svg = path.parentNode; svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+  // across (wide screens): orb to orb through the middle, labels sit below the line.
+  // down (phones): leave from the orb's side and arrive on top of the next orb, so the
+  // trail never runs through a label
+  let d = "";
+  for (let i = 1; i < orbs.length; i++) {
+    const [x0, y0, r0] = orbs[i - 1], [x1, y1, r1] = orbs[i];
+    if (Math.abs(x1 - x0) > Math.abs(y1 - y0)) {
+      d += (i === 1 ? "M" + x0 + " " + y0 : "") + " C" + ((x0 + x1) / 2) + " " + y0 + " " + ((x0 + x1) / 2) + " " + y1 + " " + x1 + " " + y1;
+    } else {
+      const sx = x0 + Math.sign(x1 - x0 || 1) * (r0 + 6), ey = y1 - r1 - 6;
+      d += " M" + sx + " " + y0 + " Q" + x1 + " " + y0 + " " + x1 + " " + ey;
+    }
+  }
+  path.setAttribute("d", d);
+}
+window.addEventListener("resize", () => { if (CURRENT_SCREEN === "subjects") drawSkyTrail(); });
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+/* ---------- teacher feedback on a hand-in ---------- */
+// one card on the subject screen while there's a note the student hasn't opened yet
+async function renderTeacherNotes() {
+  const box = $("#subjNews"); if (!box) return;
+  let sum = SUMMARY;
+  try { sum = await fetchHome(); if (sum && typeof sum === "object") SUMMARY = sum; } catch (e) {}
+  const fresh = ((sum && sum.results) || []).filter(r => !r.seen);
+  box.innerHTML = "";
+  if (!fresh.length) return;
+  const r = fresh[0];
+  const b = el("button", "fb-card");
+  b.appendChild(el("span", "fb-card-ic", "✉"));
+  const tx = el("span", "fb-card-t");
+  tx.appendChild(el("b", null, t("fb_new_t")));
+  tx.appendChild(el("span", null, r.title));
+  b.appendChild(tx);
+  b.appendChild(el("span", "fb-card-go", t("fb_open")));
+  b.onclick = () => openResult(r);
+  box.appendChild(b);
+}
+function openResult(r) {
+  show("test");
+  $("#test").classList.add("result-mode");
+  $("#testHeading").textContent = r.title || t("test_title");
+  $("#testDue").classList.add("hidden");
+  $("#testMsg").textContent = "";
+  const form = $("#testForm"); form.innerHTML = "";
+  const note = el("div", "fb-note");
+  note.appendChild(el("div", "fb-note-h", t("fb_from_teacher")));
+  note.appendChild(el("p", "fb-note-t", r.feedback));
+  form.appendChild(note);
+  const graded = r.answers.filter(a => a.correct === true || a.correct === false);
+  if (graded.length) form.appendChild(el("p", "fb-score", t("fb_score").replace("{c}", graded.filter(a => a.correct).length).replace("{t}", graded.length)));
+  r.answers.forEach((a, i) => {
+    const k = a.correct === true ? "ok" : a.correct === false ? "bad" : "txt";
+    const row = el("div", "fb-ans " + k);
+    row.appendChild(el("span", "fb-ans-ic", k === "ok" ? "✓" : k === "bad" ? "✗" : "✎"));
+    const body = el("div");
+    body.appendChild(el("div", "fb-ans-q", (i + 1) + ". " + a.q));
+    body.appendChild(el("div", "fb-ans-a", t("fb_you_said") + " " + (a.answer_text == null || a.answer_text === "" ? "—" : a.answer_text)));
+    if (k === "bad" && a.correct_text) body.appendChild(el("div", "fb-ans-a", t("fb_right") + " " + a.correct_text));
+    row.appendChild(body);
+    form.appendChild(row);
+  });
+  if (!r.seen) {
+    r.seen = true;
+    fetch("/api/test/feedback_seen", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session: getSession(), testId: r.id }) }).catch(() => {});
+  }
+}
 
 /* ---------- per-video complete/to-do status ---------- */
+// one /api/home request at a time: callers that ask while one is in flight share it,
+// so a burst of taps (or several screens refreshing at once) costs a single request
+let _homeReq = null;
+function fetchHome() {
+  if (_homeReq) return _homeReq;
+  _homeReq = fetch("/api/home", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session: getSession() }) })
+    .then(r => r.json()).finally(() => { _homeReq = null; });
+  return _homeReq;
+}
 async function ensureSummary() {
   if (SUMMARY) return SUMMARY;
   try {
-    SUMMARY = await (await fetch("/api/home", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session: getSession() }) })).json();
+    SUMMARY = await fetchHome();
   } catch (e) { SUMMARY = { videos: {} }; }
+  updateStarChip();
   return SUMMARY;
 }
 function videoStatus(vid) {
@@ -907,8 +1196,7 @@ function updateBell() {
 async function refreshTests() {
   if (!getName()) { ASSIGNED_TESTS = []; updateBell(); return; }
   try {
-    const sum = await (await fetch("/api/home", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session: getSession() }) })).json();
+    const sum = await fetchHome();
     if (sum && typeof sum === "object") SUMMARY = sum;   // keep cached summary fresh for the new student
     ASSIGNED_TESTS = (sum && sum.tests) || [];
   } catch (e) { ASSIGNED_TESTS = []; }
@@ -917,12 +1205,13 @@ async function refreshTests() {
 let CUR_TEST = null;
 async function openTest(meta) {
   show("test");
+  $("#test").classList.remove("result-mode");
   $("#testMsg").textContent = "";
   const form = $("#testForm");
   form.innerHTML = "<p class='muted-note'>" + t("loading") + "</p>";
   try {
     CUR_TEST = await (await fetch("/api/test/" + encodeURIComponent(meta.id))).json();
-  } catch (e) { form.innerHTML = "<p class='muted-note'>Could not load the test.</p>"; return; }
+  } catch (e) { form.innerHTML = "<p class='muted-note'>" + t("test_load_err") + "</p>"; return; }
   $("#testHeading").textContent = CUR_TEST.title || t("test_title");
   const dueEl = $("#testDue");
   if (CUR_TEST.due) { dueEl.textContent = "⏰ " + t("test_due") + " " + fmtDue(CUR_TEST.due); dueEl.classList.remove("hidden"); }
@@ -1053,29 +1342,91 @@ async function openReading() {
   if (!ACTIVE_GRADE || !levels.some(lv => lv.grade === ACTIVE_GRADE)) {
     ACTIVE_GRADE = levels.some(lv => lv.grade === myGrade) ? myGrade : levels[0].grade;
   }
+  renderReadHero(levels);
+  renderKeepReading(levels);
   renderGradeTabs(levels);
   renderActiveGrade(levels);
+}
+/* Reading hub hero: Luni, what the child has read so far, and the next reading goal.
+   Every number comes from the child's own saved progress (SUMMARY.books). */
+const READ_GOALS = [1, 3, 5, 10, 15, 20, 30, 50];
+function readingStats(levels) {
+  const books = (SUMMARY && SUMMARY.books) || {}, all = {};
+  levels.forEach(lv => lv.books.forEach(b => { all[b.id] = b; }));
+  let read = 0, pages = 0, quiz = 0;
+  Object.keys(books).forEach(id => {
+    const r = books[id] || {}, b = all[id];
+    if (r.read || r.passed) { read++; pages += b ? (b.pages || 0) + 1 : 0; }
+    else if (r.page > 0) pages += r.page;
+    if (r.passed) quiz++;
+  });
+  const goal = READ_GOALS.find(g => g > read) || (Math.ceil((read + 1) / 10) * 10);
+  const prev = [0].concat(READ_GOALS).filter(g => g <= read).pop() || 0;
+  return { read, pages, quiz, goal, prev };
+}
+function renderReadHero(levels) {
+  const box = $("#readHero"); if (!box) return;
+  const st = readingStats(levels);
+  box.innerHTML = "";
+  // a book in progress is the one thing to do next, so it takes over the panel
+  const now = booksInProgress(levels)[0];
+  box.classList.toggle("resume", !!now);
+  if (now) {
+    const rec = SUMMARY.books[now.id];
+    box.appendChild(bookCover(now));
+    const m = el("div", "read-hero-main");
+    m.appendChild(el("div", "read-hero-s", rt("continue_reading")));
+    m.appendChild(el("div", "read-hero-t", now.title));
+    m.appendChild(bookProgress(now, rec));
+    box.appendChild(m);
+    const go = el("button", "nc-go", rt("continue_btn")); go.type = "button";
+    go.onclick = () => openBook(now.id); box.appendChild(go);
+    return;
+  }
+  const ff = el("div", "ff read-hero-ff"); ff.innerHTML = fireflySVG(st.read ? "cheer" : "point"); box.appendChild(ff);
+  const main = el("div", "read-hero-main");
+  main.appendChild(el("div", "read-hero-t", st.read ? rt("read_hero_more") : rt("read_hero_first")));
+  // one line under the title: the next reading goal. Counts live on the Awards screen.
+  main.appendChild(el("div", "read-hero-s", st.read === 0 ? rt("read_goal_first")
+    : rt("read_goal").replace("{n}", st.goal - st.read).replace("{goal}", st.goal)));
+  box.appendChild(main);
+}
+// books opened but not finished, across every grade
+function booksInProgress(levels) {
+  const books = (SUMMARY && SUMMARY.books) || {}, list = [];
+  levels.forEach(lv => lv.books.forEach(b => { const r = books[b.id]; if (r && r.page > 0 && !r.read) list.push(b); }));
+  return list;
+}
+function bookProgress(b, rec) {
+  const pb = el("div", "bc-prog"), pf = el("div", "bc-prog-fill");
+  pf.style.width = Math.max(6, Math.round((rec.page + 1) / ((b.pages || 1) + 1) * 100)) + "%"; pb.appendChild(pf);
+  return pb;
+}
+// the first one is in the panel on top; any others get a short row of their own
+function renderKeepReading(levels) {
+  const box = $("#keepReading"); if (!box) return;
+  const list = booksInProgress(levels).slice(1, 4);
+  box.innerHTML = "";
+  box.classList.toggle("hidden", !list.length);
+  if (!list.length) return;
+  box.appendChild(el("h3", "shelf-h", rt("continue_reading")));
+  const row = el("div", "keep-row");
+  list.forEach(b => row.appendChild(bookCard(b)));
+  box.appendChild(row);
 }
 function renderGradeTabs(levels) {
   const bar = $("#gradeTabBar"); bar.innerHTML = "";
   levels.forEach(lv => {
-    const accent = GRADE_ACCENTS[lv.grade] || "#5A7593", isActive = lv.grade === ACTIVE_GRADE;
+    const isActive = lv.grade === ACTIVE_GRADE;
     const b = el("button", "grade-tab" + (isActive ? " active" : ""), lv.grade);
-    if (isActive) {
-      b.style.background = hexToRgba(accent, .16);
-      b.style.color = accent;
-      b.style.borderColor = hexToRgba(accent, .4);
-    }
     b.onclick = () => { ACTIVE_GRADE = lv.grade; renderGradeTabs(levels); renderActiveGrade(levels); };
     bar.appendChild(b);
   });
 }
 function renderActiveGrade(levels) {
   const lv = levels.find(x => x.grade === ACTIVE_GRADE) || levels[0];
-  const accent = GRADE_ACCENTS[lv.grade] || "#5A7593";
   const head = $("#activeGradeHead"); head.innerHTML = "";
-  const ic = el("span", "agh-ic"); ic.style.background = hexToRgba(accent, .14); ic.style.color = accent;
-  ic.innerHTML = GRADE_ICONS[lv.grade] || BOOK_ICON;
+  const ic = el("span", "agh-ic"); ic.innerHTML = gradeGem(lv.grade, gradeKind(lv.grade));
   head.appendChild(ic);
   const txt = el("div");
   txt.appendChild(el("div", "agh-title", gradeLabel(lv.grade, rt) + " " + rt("books_word")));
@@ -1085,54 +1436,86 @@ function renderActiveGrade(levels) {
   txt.appendChild(sub);
   head.appendChild(txt);
   const grid = $("#bookShelves"); grid.innerHTML = "";
-  lv.books.forEach(b => grid.appendChild(bookCard(b)));
+  // picture books have wide art, novels are tall: each shelf uses the shape that fits it
+  const wide = lv.books.filter(b => !plainCover(b)).length > lv.books.length / 2;
+  grid.classList.toggle("wide", wide);
+  // a short shelf first; the rest is one tap away
+  const FIRST = 6, all = lv.books.length <= FIRST + 2;
+  (all ? lv.books : lv.books.slice(0, FIRST)).forEach(b => grid.appendChild(bookCard(b)));
+  if (all) return;
+  const more = el("button", "btn ghost books-more", rt(lv.books.length - FIRST === 1 ? "books_more_1" : "books_more").replace("{n}", lv.books.length - FIRST)); more.type = "button";
+  more.onclick = () => {
+    more.remove();
+    const cards = lv.books.slice(FIRST).map(bookCard); cards.forEach(c => grid.appendChild(c)); cards[0].focus({ preventScroll: true });
+  };
+  grid.appendChild(more);
 }
 function bookFallback(b) {
   return el("span", "book-cover-fallback", (b.title || "?").trim().charAt(0).toUpperCase());
 }
-function bookCard(b) {
-  const c = el("button", "book-card");
+/* The classic novels only have a plain scanned or text cover, so they get a designed
+   one drawn here instead: a solid colour, big geometric art and the title set large.
+   Picture books keep their real illustrated covers. */
+const COVER_STYLES = [
+  { bg: "#16233B", ink: "#FFFFFF", acc: "#FCC419", art: "diamonds" },
+  { bg: "#9A3B1F", ink: "#FFF3EC", acc: "#FCC419", art: "circles" },
+  { bg: "#2F5A3E", ink: "#F1F7F2", acc: "#F6D36A", art: "stairs" },
+  { bg: "#FCC419", ink: "#16233B", acc: "#16233B", art: "rings" },
+  { bg: "#22335A", ink: "#FFFFFF", acc: "#E58A6E", art: "circles" },
+  { bg: "#C2553A", ink: "#FFFFFF", acc: "#16233B", art: "diamonds" }
+];
+function plainCover(b) { return !b.illustrator && /\/gb\d+\/cover\./.test(b.cover || ""); }
+function designedCover(b) {
+  const h = Math.abs([...String(b.id || b.title)].reduce((a, ch) => a * 33 + ch.charCodeAt(0) | 0, 5));
+  const st = COVER_STYLES[h % COVER_STYLES.length];
+  const d = el("div", "dcover"); d.style.background = st.bg; d.style.color = st.ink;
+  const a = st.acc;
+  const art = {
+    diamonds: '<path d="M100 10L170 80 100 150 30 80Z" fill="none" stroke="' + a + '" stroke-width="10" stroke-linejoin="round"/><path d="M100 50L130 80 100 110 70 80Z" fill="' + a + '"/>',
+    circles: '<circle cx="70" cy="80" r="52" fill="' + a + '" opacity=".9"/><circle cx="135" cy="70" r="34" fill="none" stroke="' + a + '" stroke-width="10"/>',
+    stairs: '<path d="M20 150h40v-35h40v-35h40v-35h40v105z" fill="' + a + '"/><circle cx="60" cy="50" r="18" fill="none" stroke="' + a + '" stroke-width="8"/>',
+    rings: '<circle cx="100" cy="80" r="62" fill="none" stroke="' + a + '" stroke-width="10"/><circle cx="100" cy="80" r="34" fill="none" stroke="' + a + '" stroke-width="10"/><circle cx="100" cy="80" r="10" fill="' + a + '"/>'
+  }[st.art];
+  const sv = el("div", "dcover-art");
+  sv.innerHTML = '<svg viewBox="0 0 200 160" aria-hidden="true">' + art + '</svg>';
+  d.appendChild(sv);
+  d.appendChild(el("div", "dcover-title", b.title));
+  if (b.author) d.appendChild(el("div", "dcover-auth", b.author));
+  return d;
+}
+function bookCover(b) {
   const cov = el("div", "book-cover");
-  if (b.cover) {
-    const img = el("img"); img.src = b.cover; img.loading = "lazy"; img.alt = b.title;
+  if (plainCover(b)) {
+    cov.appendChild(designedCover(b));
+  } else if (b.cover) {
+    const img = el("img"); img.src = b.cover; img.loading = "lazy"; img.alt = "";
     img.onerror = () => { img.remove(); cov.appendChild(bookFallback(b)); };
     cov.appendChild(img);
   } else {
     cov.appendChild(bookFallback(b));
   }
-  cov.appendChild(el("div", "book-cover-spine"));
-  cov.appendChild(el("div", "book-cover-sheen"));
-  // a bookmarked/in-progress book (saved mid-book, not yet finished) gets a ribbon +
-  // "page X of Y" tag instead of the plain page-count tag, so a kid can spot at a
-  // glance which cover to tap to pick up right where they left off
+  return cov;
+}
+/* A cover and one title, nothing else. Drawn covers already carry their title, so it is
+   not repeated below. Authors and credits are inside the book. */
+function bookCard(b) {
+  const drawn = plainCover(b);
+  const c = el("button", "book-card" + (drawn ? " drawn" : "")); c.type = "button";
+  const cov = bookCover(b);
   const rec = SUMMARY && SUMMARY.books && SUMMARY.books[b.id];
-  const bookmarked = !!(rec && rec.page > 0 && !rec.read);
-  if (bookmarked) {
-    const ribbon = el("div", "book-cover-bookmark");
-    ribbon.innerHTML = BOOKMARK_ICON;
-    ribbon.setAttribute("aria-label", rt("continue_reading"));
-    cov.appendChild(ribbon);
-  }
-  if (bookmarked && b.pages) {
-    cov.appendChild(el("div", "book-cover-tag on-bookmark", (rec.page + 1) + " / " + (b.pages + 1)));
-  } else if (b.pages) {
-    cov.appendChild(el("div", "book-cover-tag", b.pages + " " + rt("pages_word")));
+  if (rec && rec.page > 0 && !rec.read) cov.appendChild(bookProgress(b, rec));
+  if (rec && (rec.read || rec.passed)) {
+    const done = el("div", "book-cover-done"); done.innerHTML = badgeSVG(rec.passed ? "bq" : "br", true); cov.appendChild(done);
   }
   c.appendChild(cov);
-  c.appendChild(el("div", "bc-title", b.title));
-  // the byline sits in its own fixed-height slot below a fixed-height title, so a
-  // one-line title and a wrapped two-line title put their bylines on the same
-  // baseline across the grid instead of each card setting its own rhythm
-  const auth = el("div", "bc-auth" + (bookmarked ? " bc-continue" : ""));
-  if (bookmarked) auth.textContent = rt("continue_reading");
-  else if (b.author) auth.textContent = byline(b.author);
-  c.appendChild(auth);
+  if (drawn) c.setAttribute("aria-label", b.title + (b.author ? ", " + byline(b.author) : ""));
+  else c.appendChild(el("div", "bc-title", b.title));
   c.onclick = () => openBook(b.id);
   return c;
 }
 
 /* ---------- e-book reader ---------- */
-let BOOK = null, SPREAD = 0;
+let BOOK = null, SPREAD = 0, _LAST_SPREAD = null;
 async function openBook(bid) {
   let b;
   try { b = await (await fetch("/api/book/" + bid + "?lang=" + READLANG)).json(); } catch (e) { return; }
@@ -1146,6 +1529,8 @@ async function openBook(bid) {
   $("#bookQuiz").classList.add("hidden");
   document.querySelector(".reader-stage").classList.remove("hidden");
   $("#hudName").textContent = getName();
+  { const sb = document.querySelector("#readerHud .hud-starbig"); if (sb) sb.innerHTML = badgeSVG("mq", true); }
+  _LAST_SPREAD = null;
   $("#hudStars").textContent = String(totalStars());
   show("reader");
   renderSpread();
@@ -1321,7 +1706,9 @@ function renderSpread() {
     paras.forEach(p => txt.appendChild(el("p", "r-para", p)));
     endDiv.classList.toggle("hidden", !isLast);
   }
-  // replay the page-turn fade/slide animation on every spread change
+  // replay the page-turn on every spread change, sliding the way the page went
+  spread.dataset.dir = (typeof _LAST_SPREAD === "number" && i < _LAST_SPREAD) ? "prev" : "next";
+  _LAST_SPREAD = i;
   spread.style.animation = "none"; void spread.offsetWidth; spread.style.animation = "";
   $("#rPageNumText").textContent = i === 0 ? rt("cover_word")
     : (isLast ? rt("last_page") : (i + 1) + " / " + sp.length);
@@ -1355,7 +1742,7 @@ async function startBookQuiz(retry) {
   const box = $("#bookQuiz"); box.classList.remove("hidden");
   box.innerHTML = "<div class='qhead'>" + rt("quiz_preparing") + "</div>";   // fresh 3 each time
   let data;
-  try { data = await (await fetch("/api/bookquiz/" + BOOK.id + "?lang=" + READLANG)).json(); }
+  try { data = await (await fetch("/api/bookquiz/" + BOOK.id + "?lang=" + READLANG + "&session=" + encodeURIComponent(getSession()))).json(); }
   catch (e) { box.innerHTML = "<div class='qhead'>—</div>"; return; }
   if (!data.questions || !data.questions.length) {
     box.innerHTML = "<div class='qhead'>" + rt("quiz_preparing") + "</div>";   // still generating
@@ -1385,21 +1772,28 @@ async function gradeBookMC(btn, idx) {
   if (d.correct) { btn.classList.add("correct"); BQSCORE++; }
   else { btn.classList.add("wrong"); const all = document.querySelectorAll("#bookQuiz .choice"); if (all[d.answerIndex] != null) all[d.answerIndex].classList.add("correct"); }
   const box = $("#bookQuiz");
-  const f = el("div", "feedback"); f.textContent = d.feedback || ""; box.appendChild(f); speak(d.feedback);
+  const f = el("div", "feedback " + (d.correct ? "ok" : "no"));
+  const ff = el("div", "ff ff-react"); ff.innerHTML = fireflySVG(d.correct ? "cheer" : "oops"); f.appendChild(ff);
+  const ft = el("div", "md"); ft.textContent = d.feedback || ""; f.appendChild(ft); const sp = spkBtn(); sp.onclick = () => speak(d.feedback, READLANG); f.appendChild(sp); box.appendChild(f);
   const next = el("button", "btn primary", BQI + 1 < BQ.questions.length ? rt("next") : rt("see_stars"));
   next.style.marginTop = "12px"; next.onclick = () => { BQI++; renderBookQ(); }; box.appendChild(next);
 }
-function finishBookQuiz() {
-  const box = $("#bookQuiz"); box.innerHTML = "";
-  const total = BQ.questions.length, passed = total >= 1 && BQSCORE * 5 >= total * 3;   // 60%: 2/3 or 3/5
-  fetch("/api/book_quiz_done", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ session: getSession(), bookId: BOOK.id, title: BOOK.title, correct: BQSCORE, total: total }) }).catch(() => {});
+async function finishBookQuiz() {
+  const box = $("#bookQuiz"); box.innerHTML = "<div class='qhead'>" + rt("quiz_preparing") + "</div>";
+  let total = BQ.questions.length, passed = false, pct = 80;
+  try {
+    const r = await (await fetch("/api/book_quiz_done", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session: getSession(), bookId: BOOK.id, title: BOOK.title }) })).json();
+    passed = !!r.passed; pct = r.pass_pct || pct; if (r.total) { total = r.total; BQSCORE = r.correct; }
+  } catch (e) {}
+  box.innerHTML = "";
   if (SUMMARY) { SUMMARY.books = SUMMARY.books || {}; const r = SUMMARY.books[BOOK.id] = SUMMARY.books[BOOK.id] || {}; r.title = BOOK.title; r.read = true; if (passed) r.passed = true; }
+  if (passed) { checkRankUp(1400); }
   if (passed) { winAnimation(); bumpHudStars(); }
   const d = el("div", "qresult");
   d.appendChild(el("div", "stars", "★".repeat(BQSCORE) + "☆".repeat(Math.max(0, total - BQSCORE))));
   d.appendChild(el("div", "qscore", rt("you_got") + " " + BQSCORE + " / " + total));
-  d.appendChild(el("div", null, passed ? rt("amazing") : rt("book_effort"))); speak(passed ? rt("amazing") : rt("book_effort"), READLANG);
+  d.appendChild(el("div", null, passed ? rt("amazing") : t("quiz_need").replace("{p}", pct)));
   const actions = el("div", "qresult-actions");
   const retry = el("button", "btn " + (passed ? "ghost" : "primary"), rt("again")); retry.onclick = () => startBookQuiz(true);
   actions.appendChild(retry);
@@ -1416,7 +1810,7 @@ function renderHomeHeading(sum) {
   $("#homeEyebrow").textContent = t("home_welcome_back");
   const h = $("#homeHeading"); h.innerHTML = ""; h.textContent = "";
   h.appendChild(document.createTextNode(name + ", " + (topic ? t("home_ready_topic") : t("home_ready_new")) + " "));
-  if (topic) { h.appendChild(el("span", "home-hl", topic)); h.appendChild(document.createTextNode("?")); }
+  if (topic) { h.appendChild(el("span", "home-hl", topic)); h.appendChild(document.createTextNode(mark("?"))); }
 }
 async function openHome() {
   show("home");
@@ -1424,14 +1818,14 @@ async function openHome() {
   $("#homeHeading").textContent = getName() + ",";   // instant, refined once summary loads
   $("#nextStep").classList.add("hidden");
   try {
-    SUMMARY = await (await fetch("/api/home", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session: getSession() }) })).json();
+    SUMMARY = await fetchHome();
   } catch (e) { SUMMARY = { videos: {} }; }
   ASSIGNED_TESTS = (SUMMARY && SUMMARY.tests) || [];
   updateBell();
   renderHomeHeading(SUMMARY || {});
   renderNextStep(SUMMARY || { videos: {} });
   renderTodoList(SUMMARY || { videos: {} });
+  renderPath(SUMMARY || { videos: {} });
 }
 function renderTodoList(sum) {
   const section = $("#todoSection"), box = $("#todoList");
@@ -1481,15 +1875,569 @@ function renderNextStep(sum) {
   box.appendChild(b);
 }
 
+/* ---------- the math "path of lights" on the student home ----------
+   One unit (a grade + topic group from the catalog, in catalog order) shown as a
+   vertical string of steps. A step is lit once its quiz is passed or it is marked
+   complete; the next step uses the Lunis mark. Nothing is locked: every step stays
+   clickable, the path only shows the suggested order. */
+const LIGHT_ON = '<svg viewBox="0 0 34 38" width="32" height="36" aria-hidden="true"><path d="M17 6L32 21 17 36 2 21Z" fill="#B88400"/><path d="M17 2L2 17 17 17Z" fill="#FFE38A"/><path d="M17 2L32 17 17 17Z" fill="#FCC419"/><path d="M2 17L17 32 17 17Z" fill="#F2B705"/><path d="M32 17L17 32 17 17Z" fill="#DDA200"/><path d="M11 17.5l4 4 8-8.5" fill="none" stroke="#16233B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LIGHT_CUR = '<svg viewBox="0 0 34 38" width="34" height="38" aria-hidden="true"><path d="M17 6L32 21 17 36 2 21Z" fill="#050A14"/><path d="M17 2L2 17 17 17Z" fill="#3D5185"/><path d="M17 2L32 17 17 17Z" fill="#26386A"/><path d="M2 17L17 32 17 17Z" fill="#1A2A4E"/><path d="M32 17L17 32 17 17Z" fill="#111D38"/><path d="M17 9.5L21 15 17 17Z" fill="#FFE38A"/><path d="M17 9.5L13 15 17 17Z" fill="#FFF2C2"/><path d="M13 15L17 24.5 17 17Z" fill="#FCC419"/><path d="M21 15L17 24.5 17 17Z" fill="#E0A800"/></svg>';
+const LIGHT_OFF = '<svg viewBox="0 0 34 38" width="28" height="31" aria-hidden="true"><path d="M17 6L32 21 17 36 2 21Z" fill="#BEC5D2"/><path d="M17 2L2 17 17 17Z" fill="#FFFFFF"/><path d="M17 2L32 17 17 17Z" fill="#F2F4F8"/><path d="M2 17L17 32 17 17Z" fill="#E3E7EE"/><path d="M32 17L17 32 17 17Z" fill="#D3D8E2"/><path d="M17 2L32 17 17 32 2 17Z" fill="none" stroke="#B3BAC8" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+let PATH_OPEN = null, PATH_UNIT_KEY = "", PATH_SHOW_ALL = false;
+function stepDone(sum, id) {
+  const v = ((sum && sum.videos) || {})[id] || {};
+  return !!(v.passed || v.status === "complete");
+}
+function unitKey(v) { return (v.grade || "") + "|" + (v.topic_label || ""); }
+
+/* ---------- the firefly guide ----------
+   One flat SVG drawn from about ten shapes, posed by a few parameters. Nothing here
+   animates on its own: a short CSS reaction (.ff-react) plays once when something
+   happens, and none at all under "reduce motion". About 2 KB per drawing, no files. */
+// Luni, drawn to luni-visual-direction.md: eight poses, three tail states
+// (0 dim, 1 glow, 2 bright), a mouth per pose, wings spread wider to celebrate.
+function fireflySVG(pose) {
+  pose = pose || "idle";
+  const P = {
+    idle:      { eyes: "open", arms: "down" },
+    wave:      { eyes: "happy", arms: "wave", tilt: -3 },
+    point:     { eyes: "side", arms: "point" },
+    cheer:     { eyes: "happy", arms: "up", tail: 2 },
+    celebrate: { eyes: "happy", arms: "up", mouth: "grin", tail: 2, wings: 34 },
+    think:     { eyes: "up", arms: "chin", mouth: "small", tilt: -6 },
+    oops:      { eyes: "side", arms: "down", mouth: "oh", tilt: 6 },
+    sleepy:    { eyes: "closed", arms: "down", mouth: "tiny", tail: 0 }
+  }[pose] || {};
+  const tail = P.tail === undefined ? 1 : P.tail, on = tail !== 0, wg = P.wings || 28;
+  const eye = x => P.eyes === "closed" ? '<path d="M' + (x-7) + ' 54q7 6 14 0" class="ff-line ff-eye"/>'
+    : P.eyes === "happy" ? '<path d="M' + (x-7) + ' 57q7-9 14 0" class="ff-line ff-eye"/>'
+    : '<circle cx="' + x + '" cy="54" r="9" fill="#fff"/><circle cx="' + (x + (P.eyes === "side" ? 3 : 1)) + '" cy="' + (P.eyes === "up" ? 50 : 55) + '" r="4.5" fill="#16233B"/>';
+  const arms = { down: "M48 104q-12 8-14 20M92 104q12 8 14 20", up: "M48 100q-14-10-18-26M92 100q14-10 18-26",
+    point: "M48 104q-12 8-14 20M92 100q18-4 30-14", chin: "M48 104q-12 8-14 20M92 104q4-14-14-22",
+    wave: "M48 104q-12 8-14 20M92 100q16-6 20-30" }[P.arms];
+  const mouth = {
+    small: '<path d="M65 75q5 3 10 0" fill="none" stroke="#FCC419" stroke-width="3" stroke-linecap="round"/>',
+    tiny: '<path d="M66 75q4 2 8 0" fill="none" stroke="#FCC419" stroke-width="3" stroke-linecap="round"/>',
+    oh: '<circle cx="70" cy="75" r="3.5" fill="#FCC419"/>',
+    grin: '<path d="M61 72q9 11 18 0z" fill="#FCC419"/>'
+  }[P.mouth] || '<path d="M62 74q8 6 16 0" fill="none" stroke="#FCC419" stroke-width="3" stroke-linecap="round"/>';
+  const sparks = '<path d="M16 42l7-6M124 42l-7-6M12 62h9M128 62h-9' + (pose === "celebrate" ? "M40 18l2-8M100 18l-2-8" : "") + '" class="ff-spark"/>';
+  const extra = (pose === "cheer" || pose === "celebrate") ? sparks
+    : pose === "think" ? '<g class="ff-dots"><circle cx="118" cy="28" r="5" fill="#C9CFDC"/><circle cx="129" cy="13" r="7" fill="#C9CFDC"/></g>'
+    : pose === "wave" ? '<path d="M118 60q6 4 5 11M126 54q9 6 7 17" class="ff-tick"/>'
+    : pose === "sleepy" ? '<path d="M106 22h10l-10 12h10" class="ff-z"/>' : "";
+  return '<svg class="ff-svg ff-' + pose + '" viewBox="0 0 140 180" aria-hidden="true" focusable="false"><g transform="rotate(' + (P.tilt || 0) + ' 70 90)">'
+    + (tail === 2 ? '<circle class="ff-glow ff-glow-bright" cx="70" cy="140" r="38"/>' : on ? '<circle class="ff-glow" cx="70" cy="140" r="31"/>' : "")
+    + '<ellipse cx="38" cy="86" rx="22" ry="14" fill="#DCE5F8" transform="rotate(-' + wg + ' 38 86)"/>'
+    + '<ellipse cx="102" cy="86" rx="22" ry="14" fill="#DCE5F8" transform="rotate(' + wg + ' 102 86)"/>'
+    + '<path d="M58 30q-6-14-16-18M82 30q6-14 16-18" class="ff-line"/><circle cx="42" cy="12" r="6" fill="#FCC419"/><circle cx="98" cy="12" r="6" fill="#FCC419"/>'
+    + '<path d="' + arms + '" class="ff-line ff-arm"/>'
+    + '<ellipse cx="70" cy="108" rx="24" ry="22" fill="#16233B"/>'
+    + '<ellipse class="ff-tail" cx="70" cy="140" rx="20" ry="18" fill="' + (on ? "#FCC419" : "#A7A38A") + '" stroke="' + (on ? "#D9A400" : "#85826C") + '" stroke-width="3"/>'
+    + '<circle cx="70" cy="56" r="34" fill="#16233B"/>' + eye(57) + eye(83)
+    + mouth + extra
+    + '</g></svg>';
+}
+// the head alone, for the Homework Helper's chat avatar
+const FF_HEAD = '<svg class="ff-svg" viewBox="20 0 100 96" aria-hidden="true" focusable="false"><path d="M58 30q-6-14-16-18M82 30q6-14 16-18" class="ff-line"/><circle cx="42" cy="12" r="6" fill="#FCC419"/><circle cx="98" cy="12" r="6" fill="#FCC419"/><circle cx="70" cy="56" r="34" fill="#16233B"/><circle cx="57" cy="54" r="9" fill="#fff"/><circle cx="58" cy="55" r="4.5" fill="#16233B"/><circle cx="83" cy="54" r="9" fill="#fff"/><circle cx="84" cy="55" r="4.5" fill="#16233B"/><path d="M62 74q8 6 16 0" fill="none" stroke="#FCC419" stroke-width="3" stroke-linecap="round"/></svg>';
+// firefly + speech bubble. react=true plays the one-shot reaction once.
+// Luni wiggles when hovered (CSS) or tapped (here, since touch has no hover).
+document.addEventListener("pointerdown", e => {
+  const f = e.target.closest && e.target.closest(".ff, .ff-av, .ff-empty, .ff-result");
+  if (!f) return;
+  f.classList.remove("ff-wiggle"); void f.offsetWidth; f.classList.add("ff-wiggle");
+  f.addEventListener("animationend", () => f.classList.remove("ff-wiggle"), { once: true });
+});
+function fireflyGuide(pose, text, opts) {
+  opts = opts || {};
+  const w = el("div", "ff-guide" + (opts.cls ? " " + opts.cls : ""));
+  const f = el("div", "ff ff-in" + (opts.react ? " ff-react" : "")); f.innerHTML = fireflySVG(pose);
+  w.appendChild(f);
+  if (text) { const b = el("div", "ff-say"); b.textContent = text; w.appendChild(b); }
+  return w;
+}
+
+function renderPath(sum) {
+  const list = $("#pathList"); if (!list) return;
+  updateStarChip();
+  list.innerHTML = "";
+  const step = nextStepFor(sum || {});
+  let anchor = step && CATALOG.find(x => x.id === step.vid);
+  // a student with no history yet starts at their class grade, not at Kindergarten
+  const fresh = sum && !sum.last_video && !sum.last_quiz_video;
+  if (fresh && sum.grade) { const g = CATALOG.find(v => String(v.grade) === String(sum.grade)); if (g) anchor = g; }
+  if (!anchor) { list.appendChild(el("li", "path-empty", t("not_started"))); return; }
+  const key = unitKey(anchor);
+  const unit = CATALOG.filter(v => unitKey(v) === key);
+  const vids = (sum && sum.videos) || {};
+  let cur = (!stepDone(sum, anchor.id)) ? anchor.id : "";
+  if (!cur) { const nd = unit.find(v => !stepDone(sum, v.id)); cur = nd ? nd.id : ""; }
+  if (PATH_UNIT_KEY !== key) { PATH_UNIT_KEY = key; PATH_OPEN = cur || null; PATH_SHOW_ALL = false; }
+  const doneCount = unit.filter(v => stepDone(sum, v.id)).length;
+  const gs = $("#pathGuide");
+  if (gs) {
+    gs.innerHTML = "";
+    const curV = unit.find(v => v.id === cur);
+    let line = curV ? t("ff_next").replace("{t}", curV.title) : t("ff_unit_done");
+    if (curV && line.length > 60) line = t("ff_next_short").replace("{t}", curV.title);
+    gs.appendChild(fireflyGuide(curV ? (doneCount ? "point" : "idle") : "celebrate", line, { cls: "ff-home", react: !curV }));
+  }
+
+  $("#pathEyebrow").textContent = gradeLabel(anchor.grade) + " · " + t("path_math");
+  $("#pathTitle").textContent = anchor.topic_label || anchor.title;
+  const pips = $("#pathPips"); pips.innerHTML = "";
+  unit.forEach(v => pips.appendChild(el("span", "path-pip" + (stepDone(sum, v.id) ? " done" : v.id === cur ? " cur" : ""))));
+  $("#pathCount").textContent = (doneCount === unit.length && unit.length)
+    ? t("path_all_done")
+    : t("path_lights").replace("{n}", doneCount).replace("{total}", unit.length);
+
+  // the heading names the unit on the path, not the last video watched (which may be
+  // the end of the unit before)
+  { const hl = document.querySelector("#homeHeading .home-hl"); if (hl) hl.textContent = anchor.topic_label || anchor.title; }
+  // Show a short window, not the whole unit: the step you are on and the next two.
+  // Finished steps fold into one line above, later ones into one line below; both open
+  // on a tap. A long unit then reads as "what to do now", not a wall of videos.
+  const AHEAD = 2;
+  const ci = Math.max(0, unit.findIndex(v => v.id === cur));
+  const shown = PATH_SHOW_ALL ? unit.map((v, i) => i)
+    : unit.map((v, i) => i).filter(i => cur ? (i >= ci && i <= ci + AHEAD) || PATH_OPEN === unit[i].id : i >= unit.length - 1);
+  const firstShown = shown.length ? shown[0] : 0;
+  const hiddenDone = PATH_SHOW_ALL ? 0 : unit.filter((v, i) => shown.indexOf(i) < 0 && i < firstShown).length;
+  const hiddenLater = PATH_SHOW_ALL ? 0 : unit.filter((v, i) => shown.indexOf(i) < 0 && i > firstShown).length;
+  const foldRow = (cls, label) => {
+    const li = el("li", "path-step path-fold " + cls);
+    li.appendChild(el("span", "path-wire"));
+    const b = el("button", "path-fold-btn"); b.type = "button";
+    const lt = el("span", "path-light" + (cls === "done-fold" ? "" : " num more"));
+    if (cls === "done-fold") lt.innerHTML = LIGHT_ON; else lt.textContent = "+" + label.match(/\d+/)[0];
+    b.appendChild(lt);
+    b.appendChild(el("span", "path-fold-t", label));
+    b.onclick = () => { PATH_SHOW_ALL = true; renderPath(SUMMARY || sum); };
+    li.appendChild(b); list.appendChild(li);
+  };
+  if (hiddenDone) foldRow("done-fold", hiddenDone === 1 ? t("path_done_fold_1") : t("path_done_fold").replace("{n}", hiddenDone));
+  unit.forEach((v, idx) => {
+    if (shown.indexOf(idx) < 0) return;
+    const done = stepDone(sum, v.id), isCur = v.id === cur, open = PATH_OPEN === v.id;
+    const li = el("li", "path-step" + (done ? " done" : isCur ? " cur" : "") + (open ? " open" : ""));
+    li.appendChild(el("span", "path-wire"));
+    const row = el("button", "path-row"); row.type = "button";
+    row.setAttribute("aria-expanded", open ? "true" : "false");
+    // lit and current steps get the gem; steps not reached yet get their number, so a
+    // column of identical grey gems never stacks up
+    const light = el("span", "path-light" + (!done && !isCur ? " num" : ""));
+    if (done || isCur) light.innerHTML = done ? LIGHT_ON : LIGHT_CUR; else light.textContent = String(idx + 1);
+    row.appendChild(light);
+    const txt = el("span", "path-text");
+    txt.appendChild(el("span", "path-step-t", v.title));
+    const sub = el("span", "path-step-s");
+    sub.appendChild(document.createTextNode(Math.max(1, Math.round(v.duration_min || 0)) + " min"));
+    if (done) sub.appendChild(el("span", "path-tag done", t("path_done")));
+    else if ((vids[v.id] || {}).status === "todo") sub.appendChild(el("span", "path-tag todo", t("path_todo")));
+    txt.appendChild(sub);
+    row.appendChild(txt);
+    if (isCur) row.appendChild(el("span", "path-tag next", t("path_next_up")));
+    row.onclick = () => { PATH_OPEN = (PATH_OPEN === v.id) ? null : v.id; renderPath(SUMMARY || sum); };
+    li.appendChild(row);
+    if (open) {
+      const d = el("div", "path-detail");
+      if (v.note) d.appendChild(el("p", "", v.note));
+      const go = el("button", "btn path-go " + (done ? "ghost" : "primary"));
+      go.innerHTML = PLAY; go.appendChild(document.createTextNode(" " + (done ? t("path_again") : t("start"))));
+      go.type = "button"; go.onclick = () => openLesson(v.id, "home");
+      d.appendChild(go);
+      li.appendChild(d);
+    }
+    list.appendChild(li);
+  });
+  if (hiddenLater) foldRow("later-fold", hiddenLater === 1 ? t("path_more_fold_1") : t("path_more_fold").replace("{n}", hiddenLater));
+  if (PATH_SHOW_ALL && unit.length > AHEAD + 2) {
+    const li = el("li", "path-step path-fold less"); li.appendChild(el("span", "path-wire"));
+    const b = el("button", "path-fold-btn"); b.type = "button"; b.appendChild(el("span", "path-fold-t", t("path_show_less")));
+    b.onclick = () => { PATH_SHOW_ALL = false; renderPath(SUMMARY || sum); };
+    li.appendChild(b); list.appendChild(li);
+  }
+
+  // the next unit in catalog order, as a quiet line under the path
+  const nb = $("#pathNext");
+  // units ordered by grade (K, 1, 2 ...) and then by where they first appear in the catalog
+  const rank = g => (String(g) === "K" ? 0 : (parseInt(g, 10) || 99));
+  const order = [];
+  CATALOG.forEach(v => { const k = unitKey(v); if (!order.some(o => o.k === k)) order.push({ k, v }); });
+  order.sort((a, b) => rank(a.v.grade) - rank(b.v.grade));   // stable: keeps catalog order within a grade
+  const oi = order.findIndex(o => o.k === key);
+  const nxt = oi >= 0 && order[oi + 1] ? order[oi + 1].v : null;
+  // the next-unit line was dropped from the page: it jumped into a single video of
+  // another unit, which didn't match what it said. Kept hidden.
+  if (false && nxt) {
+    nb.classList.remove("hidden"); nb.innerHTML = "";
+    const lt = el("span", "path-next-ic"); lt.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; nb.appendChild(lt);
+    nb.appendChild(el("span", "path-next-s", t("path_next_unit") + " · " + gradeLabel(nxt.grade)));
+    nb.appendChild(el("span", "path-next-t", nxt.topic_label || nxt.title));
+    nb.appendChild(el("span", "path-next-arrow", t("path_next_open") + " →"));
+    nb.onclick = () => openLesson(nxt.id, "home");
+  } else nb.classList.add("hidden");
+
+  // teacher tests in the side panel (same data the bell uses)
+  const tw = $("#pathTests"), tl = $("#pathTestList");
+  if (tw && tl) {
+    tl.innerHTML = "";
+    const tests = ASSIGNED_TESTS || [];
+    tw.classList.toggle("hidden", tests.length === 0);
+    tests.forEach(meta => {
+      const b = el("button", "side-link"); b.type = "button";
+      const m = el("span", "side-link-main");
+      m.appendChild(el("span", "side-link-t", meta.title || t("test_have")));
+      if (meta.due) m.appendChild(el("span", "side-link-s", t("path_due") + " " + fmtDue(meta.due)));
+      b.appendChild(m);
+      b.onclick = () => openTest(meta);
+      tl.appendChild(b);
+    });
+  }
+}
+
 /* ---------- achievement box ---------- */
 let _achReturn = "home", _achScope = "all";
+
+/* award medals: faceted shapes in the four award colours, no emoji. Quiz awards are
+   gems (the light you earned); watched/read awards are hexagon stamps. */
+const BADGE_KIND = {
+  mq: { c: ["#FFE38A", "#FCC419", "#F2B705", "#DDA200"], lip: "#B88400", ink: "#16233B", shape: "gem", icon: "star" },
+  bq: { c: ["#7FB894", "#4E8A63", "#3F7653", "#2F5A3E"], lip: "#1F3F2A", ink: "#fff", shape: "gem", icon: "star" },
+  vw: { c: ["#E58A6E", "#C9603F", "#B24E2F", "#9A3B1F"], lip: "#6E2812", ink: "#fff", shape: "hex", icon: "play" },
+  br: { c: ["#5469A0", "#33467A", "#22335A", "#16233B"], lip: "#050A14", ink: "#FCC419", shape: "hex", icon: "book" }
+};
+function badgeSVG(kind, small) {
+  const k = BADGE_KIND[kind] || BADGE_KIND.mq, [a, b, c, d] = k.c;
+  const icon = { star: '<path d="M24 13.5l3 6.2 6.8.9-5 4.7 1.3 6.7L24 28.8 17.9 32l1.3-6.7-5-4.7 6.8-.9z" fill="' + k.ink + '"/>',
+    play: '<path d="M20 15.5v14l11-7z" fill="' + k.ink + '"/>',
+    book: '<path d="M24 17c-2-1.6-4.6-2.2-7.5-2.2v12.5c2.9 0 5.5.6 7.5 2.2 2-1.6 4.6-2.2 7.5-2.2V14.8C28.6 14.8 26 15.4 24 17z" fill="' + k.ink + '"/>' }[k.icon];
+  const body = k.shape === "gem"
+    ? '<path d="M24 8L44 26 24 46 4 26Z" fill="' + k.lip + '"/><path d="M24 3L4 22h20z" fill="' + a + '"/><path d="M24 3l20 19H24z" fill="' + b + '"/><path d="M4 22l20 20V22z" fill="' + c + '"/><path d="M44 22L24 42V22z" fill="' + d + '"/>'
+    : '<path d="M24 8l17 9.5v19L24 46 7 36.5v-19z" fill="' + k.lip + '"/><path d="M24 3L7 12.5V22h17z" fill="' + a + '"/><path d="M24 3l17 9.5V22H24z" fill="' + b + '"/><path d="M7 22v9.5L24 41V22z" fill="' + c + '"/><path d="M41 22v9.5L24 41V22z" fill="' + d + '"/>';
+  return '<svg viewBox="0 0 48 48" class="badge-svg' + (small ? " sm" : "") + '" aria-hidden="true">' + body + icon + '</svg>';
+}
+/* Each award gets its own medal: shape, colour and picture all come from the award's
+   id, so the same award always looks the same but no two in a row look alike.
+   Things only watched or read (no quiz yet) are drawn as a lighter "stamp". */
+const AWARD_PAL = [
+  ["#FFE38A", "#FCC419", "#B88400", "#16233B"], ["#8CC7A0", "#4E8A63", "#2F5A3E", "#fff"],
+  ["#EE9A7E", "#C9603F", "#8A3B22", "#fff"],    ["#7DB8E8", "#3E7FC0", "#264F7E", "#fff"],
+  ["#B78AD6", "#7E4FA8", "#4F2C70", "#fff"],    ["#5469A0", "#22335A", "#050A14", "#FCC419"]
+];
+const AWARD_SHAPE = [
+  () => "M24 3L44 23 24 43 4 23Z",                                              // gem
+  () => "M24 3l18 10v20L24 43 6 33V13z",                                         // hexagon
+  () => "M24 3l17 6v12c0 11-7 18-17 22C14 39 7 32 7 21V9z",                      // shield
+  () => "M24 3a20 20 0 1 0 .01 0Z",                                              // circle
+  () => _star(24, 23, 21, 16, 10, -90),                                          // burst
+  () => "M14 4h20l10 10v18L34 42H14L4 32V14z"                                    // octagon
+];
+const AWARD_GLYPH = [
+  c => '<path d="M24 12.5l3 6.2 6.8.9-5 4.7 1.3 6.7L24 27.8 17.9 31l1.3-6.7-5-4.7 6.8-.9z" fill="' + c + '"/>',            // star
+  c => '<path d="M26.5 11l-9 13h6l-2 10 9-13.5h-6z" fill="' + c + '"/>',                                                    // bolt
+  c => '<path d="M24 32s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="' + c + '"/>',                       // heart
+  c => '<path d="M15 29l-1.5-11 5.5 5L24 15l5 8 5.5-5L33 29z M15 30.5h18v3H15z" fill="' + c + '"/>',                        // crown
+  c => '<path d="M24 11c4.5 3.5 5.5 9 4.5 15h-9c-1-6 0-11.5 4.5-15z M19.5 22l-3.5 6h4M28.5 22l3.5 6h-4" fill="' + c + '"/><circle cx="24" cy="19" r="2.2" fill="#FCC419"/><path d="M22 28.5l2 4.5 2-4.5z" fill="#FCC419"/>', // rocket
+  c => '<path d="M15 31c0-9.5 6.5-16 17-16 0 10.5-6.5 17-16 17z" fill="' + c + '"/><path d="M16.5 30.5l9-9" stroke="rgba(0,0,0,.25)" stroke-width="1.6" stroke-linecap="round"/>', // leaf
+  c => '<path d="M26 12.5a10.5 10.5 0 1 0 6.5 17.5 8.5 8.5 0 0 1-6.5-17.5z" fill="' + c + '"/>',                            // moon
+  c => '<path d="M24 11c1 5 7.5 7.5 7.5 13.5a7.5 7.5 0 0 1-15 0c0-3 2-5 3-6.5 0 3 1 4.5 2.2 4.5 0-4.5-1-7.5 2.3-11.5z" fill="' + c + '"/>', // flame
+  c => '<path d="M21 30a3.2 3.2 0 1 1-2-3V14.5l12-2.5v14a3.2 3.2 0 1 1-2-3v-7.5l-8 1.6z" fill="' + c + '"/>',                // music note
+  c => '<circle cx="24" cy="23" r="4.5" fill="' + c + '"/><path d="M24 13v3M24 30v3M14 23h3M31 23h3M17 16l2 2M29 28l2 2M17 30l2-2M29 18l2-2" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"/>' // sun
+];
+function _hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function awardSVG(id, kind, small) {
+  const h = _hash(String(id) + "|" + kind);
+  const P = AWARD_PAL[h % AWARD_PAL.length], d = AWARD_SHAPE[(h >>> 3) % AWARD_SHAPE.length](), g = AWARD_GLYPH[(h >>> 7) % AWARD_GLYPH.length];
+  const stamp = kind === "vw" || kind === "br", cid = "aw" + (h % 9973);
+  return '<svg viewBox="0 0 48 48" class="badge-svg award-svg' + (stamp ? " stamp" : "") + (small ? " sm" : "") + '" aria-hidden="true">' +
+    '<defs><clipPath id="' + cid + '"><rect x="0" y="0" width="24" height="48"/></clipPath></defs>' +
+    '<path d="' + d + '" fill="' + P[2] + '" transform="translate(0 3)"/><path d="' + d + '" fill="' + P[1] + '"/>' +
+    '<path d="' + d + '" fill="' + P[0] + '" clip-path="url(#' + cid + ')"/>' + g(P[3]) + '</svg>';
+}
+
+/* ---------- ranks ----------
+   One overall rank from the child's gold stars (quizzes passed, math + books). Eight
+   tiers named after things that give light, each with its own emblem that gains
+   points and colour as it climbs, so the next one always looks worth reaching. */
+const RANKS = [
+  { key: "rank_spark", at: 0 }, { key: "rank_glow", at: 3 }, { key: "rank_lantern", at: 8 },
+  { key: "rank_beacon", at: 15 }, { key: "rank_comet", at: 25 }, { key: "rank_moon", at: 40 },
+  { key: "rank_sun", at: 60 }, { key: "rank_galaxy", at: 100 }
+];
+function starTotal(sum) {
+  const v = (sum && sum.videos) || {}, b = (sum && sum.books) || {};
+  return Object.values(v).filter(x => x && x.passed).length + Object.values(b).filter(x => x && x.passed).length;
+}
+function rankOf(n) { let i = 0; RANKS.forEach((r, j) => { if (n >= r.at) i = j; }); return i; }
+function _poly(cx, cy, r, n, rot) {
+  let d = ""; for (let i = 0; i < n; i++) { const a = (rot + i * 360 / n) * Math.PI / 180; d += (i ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+}
+function _star(cx, cy, R, r, n, rot) {
+  let d = ""; for (let i = 0; i < n * 2; i++) { const a = (rot + i * 180 / n) * Math.PI / 180, q = i % 2 ? r : R; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+}
+// Each rank is its own little medal: a shape that gains points as it climbs, a picture
+// of that rank's light in the middle, then gold rays (Lantern+), twinkling sparkles
+// (Beacon+), medal ribbons (Comet+) and a gold ring for Galaxy.
+const RANK_LOOK = [
+  { a: "#FBEFC0", b: "#F0D879", lip: "#C9A93C", ink: "#16233B", shape: () => _poly(32, 30, 19, 4, -90) },          // Spark
+  { a: "#8CC7A0", b: "#4E8A63", lip: "#2F5A3E", ink: "#fff", shape: () => "M32 10a20 20 0 1 0 .01 0Z" },           // Glow
+  { a: "#EE9A7E", b: "#C9603F", lip: "#8A3B22", ink: "#fff", shape: () => _poly(32, 30, 21, 6, -90) },            // Lantern
+  { a: "#7DB8E8", b: "#3E7FC0", lip: "#264F7E", ink: "#fff", shape: () => _poly(32, 30, 21, 8, -67.5) },          // Beacon
+  { a: "#B78AD6", b: "#7E4FA8", lip: "#4F2C70", ink: "#fff", shape: () => _star(32, 30, 23, 12, 5, -90) },        // Comet
+  { a: "#E4E9F2", b: "#A9B4C9", lip: "#6E7A93", ink: "#16233B", shape: () => _star(32, 30, 23, 15, 6, -90) },     // Moon
+  { a: "#FFE38A", b: "#FCC419", lip: "#B88400", ink: "#16233B", shape: () => _star(32, 30, 23, 16, 8, -90) },     // Sun
+  { a: "#33467A", b: "#16233B", lip: "#050A14", ink: "#FCC419", shape: () => _star(32, 30, 23, 17, 12, -90) }     // Galaxy
+];
+const RANK_GLYPH = [
+  c => '<path d="' + _star(32, 30, 9, 2.6, 4, -90) + '" fill="' + c + '"/>',
+  c => '<circle cx="32" cy="30" r="4.5" fill="' + c + '"/><circle cx="32" cy="30" r="9" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-dasharray="3 3"/>',
+  c => '<path d="M29 22.5v-2.5h6v2.5" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"/><rect x="26" y="22.5" width="12" height="15" rx="3" fill="' + c + '"/><circle cx="32" cy="30" r="3.4" fill="#FCC419"/>',
+  c => '<path d="M29 39l1.6-13h2.8L35 39z" fill="' + c + '"/><path d="M28.5 25.5h7l-3.5-4z" fill="' + c + '"/><path d="M36 23l9-3.5v7zM28 23l-9-3.5v7z" fill="#FCC419" opacity=".9"/>',
+  c => '<path d="M30 33l-9 8M28.5 29l-8 3.5M33.5 34.5l-3.5 7" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="35" cy="27" r="5.5" fill="' + c + '"/>',
+  c => '<path d="M34 19.5a10.5 10.5 0 1 0 6.5 17.5 8.5 8.5 0 0 1-6.5-17.5z" fill="' + c + '"/>',
+  c => '<circle cx="32" cy="30" r="5.5" fill="' + c + '"/><path d="M32 18.5v3.5M32 38v3.5M20.5 30H24M40 30h3.5M23.9 21.9l2.5 2.5M37.6 35.6l2.5 2.5M23.9 38.1l2.5-2.5M37.6 24.4l2.5-2.5" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>',
+  c => '<path d="M32 30m-2 0a2 2 0 1 1 4 0a5 5 0 1 1-8.6-3.4a8.4 8.4 0 1 1 13.8 7.8" fill="none" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="30" r="1.8" fill="' + c + '"/>'
+];
+const RANK_SPARKS = [[8, 12, 4], [56, 14, 3.2], [55, 46, 3.6], [9, 44, 3], [32, 3, 2.8]];
+function rankSVG(i, cls) {
+  i = Math.max(0, Math.min(RANK_LOOK.length - 1, i));
+  const L = RANK_LOOK[i], d = L.shape(), id = "rk" + i;
+  const ribbon = ["", "", "", "", "#C9603F", "#3E7FC0", "#16233B", "#FCC419"][i];
+  let out = '<svg viewBox="0 0 64 64" class="rank-svg rank-' + i + (cls ? " " + cls : "") + '" aria-hidden="true">' +
+    '<defs><clipPath id="' + id + 'l"><rect x="0" y="0" width="32" height="64"/></clipPath><clipPath id="' + id + 'b"><rect x="32" y="30" width="32" height="34"/></clipPath></defs>';
+  if (ribbon) out += '<path d="M24 40l-6 21 7-4 4 7 6-20z" fill="' + ribbon + '"/><path d="M40 40l6 21-7-4-4 7-6-20z" fill="' + ribbon + '"/>' +
+    '<path d="M24 40l-6 21 7-4z" fill="#000" opacity=".15"/>';
+  if (i >= 2) out += '<path class="rk-rays" d="' + _star(32, 30, 31, 22, 8 + i * 2, -90) + '" fill="#FCC419" opacity="' + (0.22 + i * 0.04).toFixed(2) + '"/>';
+  if (i === 7) out += '<circle cx="32" cy="30" r="28" fill="none" stroke="#FCC419" stroke-width="2.5"/>';
+  out += '<path d="' + d + '" fill="' + L.lip + '" transform="translate(0 3)"/><path d="' + d + '" fill="' + L.b + '"/>' +
+    '<path d="' + d + '" fill="' + L.a + '" clip-path="url(#' + id + 'l)"/><path d="' + d + '" fill="#000" opacity=".1" clip-path="url(#' + id + 'b)"/>' +
+    RANK_GLYPH[i](L.ink);
+  if (i >= 3) RANK_SPARKS.slice(0, Math.min(5, i - 1)).forEach((p, k) =>
+    out += '<path class="rk-tw" style="animation-delay:' + (k * 0.45).toFixed(2) + 's" d="' + _star(p[0], p[1], p[2], p[2] * 0.3, 4, -90) + '" fill="#FCC419"/>');
+  return out + '</svg>';
+}
+// "Lantern" plus how far to the next one, for the awards hero
+function rankInfo(n) {
+  const i = rankOf(n), next = RANKS[i + 1];
+  return { i, name: t(RANKS[i].key), next: next ? t(next.key) : "", left: next ? next.at - n : 0,
+           pct: next ? Math.round((n - RANKS[i].at) / (next.at - RANKS[i].at) * 100) : 100 };
+}
+/* A new rank since this child last looked: Luni pops up to celebrate. The last rank
+   seen is kept per child on this device; the first time we only record it, so nobody
+   gets a surprise party for stars they earned before ranks existed. */
+function checkRankUp(delay) {
+  if (!ME.username || ME.role === "teacher" || !SUMMARY) return;
+  const k = "lb_rank_" + ME.username.toLowerCase(), r = rankOf(starTotal(SUMMARY));
+  const prev = localStorage.getItem(k);
+  if (prev === null || r < +prev) { localStorage.setItem(k, String(r)); return; }
+  if (r > +prev) { localStorage.setItem(k, String(r)); setTimeout(() => showRankUp(r), delay || 0); }
+}
+/* Mini games are the reward for climbing: each one opens at a rank. */
+const MINI_GAMES = [
+  { id: "flight", rank: 1, key: "game_flight", sub: "game_flight_s" },
+  { id: "trail", rank: 2, key: "game_trail", sub: "game_trail_s" },
+  { id: "catch", rank: 3, key: "game_catch", sub: "game_catch_s" }
+];
+const GAME_ICON = {
+  flight: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="30" y="0" width="12" height="16" rx="5" fill="#4E8A63"/><rect x="30" y="32" width="12" height="16" rx="5" fill="#4E8A63"/><circle cx="16" cy="26" r="7" fill="#FCC419"/><circle cx="16" cy="18" r="7" fill="#16233B"/><path d="M36 24l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#FCC419"/></svg>',
+  trail: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="8" cy="36" r="3.5" fill="#FCC419" opacity=".5"/><circle cx="15" cy="36" r="4.5" fill="#FCC419" opacity=".7"/><circle cx="22" cy="34" r="5.5" fill="#FCC419" opacity=".85"/><circle cx="28" cy="27" r="8" fill="#16233B"/><circle cx="25" cy="26" r="2" fill="#fff"/><circle cx="31" cy="26" r="2" fill="#fff"/><path d="M40 8l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#FCC419"/></svg>',
+  catch: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#FCC419"/><path d="M34 8q5 7 0 10-5-3 0-10z" fill="#7DB8E8"/><circle cx="24" cy="38" r="7" fill="#FCC419"/><circle cx="24" cy="30" r="8" fill="#16233B"/><circle cx="21" cy="29" r="2" fill="#fff"/><circle cx="27" cy="29" r="2" fill="#fff"/></svg>'
+};
+// Plays and game time come from the server (teacher's class rules); this is a cache of
+// the last answer so tiles can draw at once.
+var GSTAT = null; let _gameReturn = "achievements";
+async function gameStatus() {
+  try { GSTAT = await (await fetch("/api/game/status", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session: getSession() }) })).json(); } catch (e) {}
+  return GSTAT;
+}
+function gameInfoLine(st) {
+  if (!st) return "";
+  if (!st.on) return t("game_off");
+  if (st.rank < 1) return tn("game_first_unlock", Math.max(1, RANKS[1].at - st.stars)).replace("{rank}", t(RANKS[1].key));
+  return st.plays_left === 1 ? t("game_plays_1") : st.plays_left ? t("game_plays_left").replace("{n}", st.plays_left) : t("game_no_plays");
+}
+function openGame(g) { _gameReturn = CURRENT_SCREEN === "games" ? "games" : "achievements"; if (window.LGames) LGames.open(g.id, t(g.key)); }
+async function openGamesHub() {
+  show("games");
+  renderGamesHub(); await gameStatus(); renderGamesHub();
+}
+/* The games hub: plays as tokens, each game as a card with a real still from the game,
+   and how plays are earned - so the way to more games is always more learning. */
+function renderGamesHub() {
+  const st = GSTAT, stars = starTotal(SUMMARY);
+  const r = Math.max(rankOf(stars), (st && st.rank) || 0);
+  $("#ghPlays").textContent = st ? (st.plays_left > 999 ? "999+" : String(st.plays_left)) : "–";
+  $("#ghTokens").classList.toggle("empty", !!st && st.plays_left <= 0);
+  $("#gamesInfo").textContent = st && !st.on ? t("game_off") : st && st.plays_left <= 0 ? t("game_out_plays") : "";
+  const grid = $("#gamesHub"); grid.innerHTML = "";
+  MINI_GAMES.forEach(g => {
+    const open = r >= g.rank && !(st && !st.on);
+    const c = el(open ? "button" : "div", "gh-card" + (open ? "" : " locked"));
+    if (open) { c.type = "button"; c.onclick = () => openGame(g); }
+    const art = el("span", "gh-art"); const cv = document.createElement("canvas"); art.appendChild(cv); c.appendChild(art);
+    if (!open) { const lk = el("span", "gh-lockbadge"); lk.innerHTML = rankSVG(g.rank); art.appendChild(lk); }
+    const tx = el("span", "gh-text");
+    tx.appendChild(el("span", "gh-name", t(g.key)));
+    tx.appendChild(el("span", "gh-desc", open ? t(g.sub) : tn("game_locked", Math.max(1, RANKS[g.rank].at - stars)).replace("{rank}", t(RANKS[g.rank].key))));
+    c.appendChild(tx);
+    const foot = el("span", "gh-foot");
+    const best = window.LGames ? LGames.best(g.id) : 0;
+    foot.appendChild(el("span", "gh-best", open ? t("game_best").replace("{n}", best) : ""));
+    if (open) foot.appendChild(el("span", "gh-play", t("game_play")));
+    c.appendChild(foot);
+    grid.appendChild(c);
+    requestAnimationFrame(() => { if (window.LGames) LGames.preview(g.id, cv); });
+  });
+  // how to earn more: each row shows the reward and what this child has earned from it
+  const box = $("#ghEarn"); box.innerHTML = "";
+  if (!st || !st.on) return;
+  const hd = el("div", "gh-earn-top"); hd.appendChild(el("h3", "gh-earn-h", t("gh_earn_h")));
+  if (st.daily_cap) {
+    const full = st.earned_today >= st.daily_cap;
+    hd.appendChild(el("span", "gh-cap" + (full ? " full" : ""), (full ? t("gh_cap_full") : t("gh_cap")).replace("{n}", st.earned_today).replace("{max}", st.daily_cap)));
+  }
+  box.appendChild(hd);
+  const E = st.earned || {}, pa = st.plays_per_award;
+  const rows = [
+    ["quiz", t("gh_earn_quiz"), pa, E.quiz],
+    ["perfect", t("gh_earn_perfect"), pa ? 1 : 0, E.perfect],
+    ["days", t("gh_earn_days"), pa ? 1 : 0, E.days],
+    ["rank", t("gh_earn_rank"), st.plays_per_rank, E.rank]
+  ].filter(x => x[2] > 0);
+  const list = el("div", "gh-earn-list");
+  rows.forEach(([k, label, plus, got]) => {
+    const row = el("div", "gh-earn-row");
+    const ic = el("span", "gh-earn-ic e-" + k); ic.innerHTML = EARN_ICON[k]; row.appendChild(ic);
+    const tt = el("span", "gh-earn-tx"); tt.appendChild(el("span", "gh-earn-l", label));
+    tt.appendChild(el("span", "gh-earn-got", t("gh_earned").replace("{n}", got || 0))); row.appendChild(tt);
+    row.appendChild(el("span", "gh-earn-plus", "+" + plus));
+    list.appendChild(row);
+  });
+  box.appendChild(list);
+}
+const EARN_ICON = {
+  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  perfect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+  days: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16M9.5 15l2 2 3.5-3.5"/></svg>',
+  rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg>'
+};
+function renderAchGames(stars, target, noHead) {
+  const box = target || $("#achGames"); if (!box) return;
+  const r = Math.max(rankOf(stars), (GSTAT && GSTAT.rank) || 0);
+  box.innerHTML = "";
+  if (GSTAT && !GSTAT.on) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  if (!noHead) {
+    box.appendChild(el("h3", "ach-all-h", t("games_title")));
+    if (GSTAT) box.appendChild(el("p", "ach-games-info", gameInfoLine(GSTAT)));
+  }
+  const row = el("div", "game-tiles");
+  MINI_GAMES.forEach(g => {
+    const open = r >= g.rank;
+    const tile = el(open ? "button" : "div", "game-tile" + (open ? "" : " locked"));
+    const ic = el("span", "game-tile-ic"); ic.innerHTML = open ? GAME_ICON[g.id] : rankSVG(g.rank); tile.appendChild(ic);
+    const tx = el("span", "game-tile-tx");
+    tx.appendChild(el("span", "game-tile-n", t(g.key)));
+    tx.appendChild(el("span", "game-tile-s", open ? t(g.sub) : tn("game_locked", Math.max(1, RANKS[g.rank].at - stars)).replace("{rank}", t(RANKS[g.rank].key))));
+    tile.appendChild(tx);
+    if (open) { tile.type = "button"; tile.onclick = () => openGame(g); tile.appendChild(el("span", "game-tile-go", t("game_play"))); }
+    row.appendChild(tile);
+  });
+  box.appendChild(row);
+}
+
+function showRankUp(i) {
+  document.querySelectorAll(".rankup").forEach(x => x.remove());
+  const n = starTotal(SUMMARY), next = RANKS[i + 1];
+  const info = { name: t(RANKS[i].key), next: next ? t(next.key) : "", left: next ? Math.max(1, next.at - n) : 0 };
+  const o = el("div", "rankup"); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  const card = el("div", "rankup-card");
+  const top = el("div", "rankup-top");
+  const lu = el("div", "ff rankup-luni"); lu.innerHTML = fireflySVG("celebrate"); top.appendChild(lu);
+  const em = el("div", "rankup-emblem"); em.innerHTML = rankSVG(i); top.appendChild(em);
+  // a burst of little diamonds in the award colours behind Luni and the medal
+  const burst = el("div", "rankup-burst");
+  const cols = ["#FCC419", "#C9603F", "#4E8A63", "#3E7FC0", "#7E4FA8", "#16233B"];
+  for (let k = 0; k < 18; k++) {
+    const p = el("i"), a = k / 18 * Math.PI * 2 + (k % 2) * 0.17, r = 110 + (k % 3) * 28;
+    p.style.cssText = "--x:" + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r * 0.8) + "px;--r:" + (k * 47 % 360) + "deg;background:" + cols[k % cols.length] + ";animation-delay:" + (0.08 + (k % 4) * 0.03).toFixed(2) + "s";
+    burst.appendChild(p);
+  }
+  top.appendChild(burst);
+  card.appendChild(top);
+  card.appendChild(el("div", "rankup-eye", t("rankup_eye")));
+  card.appendChild(el("h2", "rankup-name", info.name));
+  card.appendChild(el("p", "rankup-say", t("rankup_say").replace("{rank}", info.name)));
+  if (info.next) card.appendChild(el("p", "rankup-next", tn("rank_next", info.left).replace("{rank}", info.next)));
+  const close = () => { o.classList.remove("on"); setTimeout(() => o.remove(), 220); };
+  const g = MINI_GAMES.find(x => x.rank === i);
+  let btn;
+  if (g) {
+    const gu = el("div", "rankup-game");
+    const gi = el("span", "rankup-game-ic"); gi.innerHTML = GAME_ICON[g.id]; gu.appendChild(gi);
+    gu.appendChild(el("span", "rankup-game-tx", t("rankup_game").replace("{game}", t(g.key))));
+    card.appendChild(gu);
+    btn = el("button", "btn primary rankup-btn", t("game_play_now"));
+    btn.onclick = () => { close(); openGame(g); };
+    card.appendChild(btn);
+    const later = el("button", "rankup-later", t("game_later")); later.onclick = close; card.appendChild(later);
+  } else {
+    btn = el("button", "btn primary rankup-btn", t("rankup_btn")); btn.onclick = close; card.appendChild(btn);
+  }
+  o.onclick = e => { if (e.target === o) close(); };
+  o.appendChild(card); document.body.appendChild(o);
+  requestAnimationFrame(() => o.classList.add("on")); btn.focus();
+}
+
+/* Badges to work toward. Each track is a ladder of milestones from the child's real
+   counts: earned rungs show in colour, the next one shows how many are left, later
+   ones wait as grey shapes so there is always something just ahead. */
+const ACH_TRACKS = [
+  { kind: "mq", key: "goal_math", steps: [1, 5, 10, 25, 50] },
+  { kind: "vw", key: "goal_watch", steps: [1, 10, 25, 50, 100] },
+  { kind: "br", key: "goal_books", steps: [1, 3, 10, 25, 50] },
+  { kind: "bq", key: "goal_bookquiz", steps: [1, 5, 10, 25] }
+];
+function renderAchGoals(counts, showMath, showRead) {
+  const box = $("#achGoals"); if (!box) return;
+  box.innerHTML = "";
+  box.appendChild(el("h3", "ach-all-h", t("goals_title")));
+  const wrap = el("div", "goal-list");
+  ACH_TRACKS.forEach(tr => {
+    if ((tr.kind === "mq" || tr.kind === "vw") && !showMath) return;
+    if ((tr.kind === "br" || tr.kind === "bq") && !showRead) return;
+    const n = counts[tr.kind] || 0;
+    const next = tr.steps.find(x => x > n);
+    const row = el("div", "goal-row" + (next ? "" : " all"));
+    const head = el("div", "goal-head");
+    const nm = el("div", "goal-name");
+    nm.appendChild(el("span", "goal-count goal-" + tr.kind, String(n)));
+    nm.appendChild(document.createTextNode(t(tr.key)));
+    head.appendChild(nm);
+    // each rung of a track is a tier: Bronze, Silver, Gold, Platinum, Diamond
+    const tierIdx = tr.steps.filter(x => x <= n).length - 1;
+    if (tierIdx >= 0) nm.appendChild(el("span", "tier-chip tier-" + tierIdx, t("tier_" + tierIdx)));
+    head.appendChild(el("div", "goal-left", next ? t("goal_left_tier").replace("{n}", next - n).replace("{tier}", t("tier_" + (tierIdx + 1))) : t("goal_all")));
+    row.appendChild(head);
+    const bar = el("div", "goal-bar"); const fill = el("div", "goal-fill goal-" + tr.kind);
+    fill.style.width = (next ? Math.round(n / next * 100) : 100) + "%"; bar.appendChild(fill); row.appendChild(bar);
+    const rungs = el("div", "goal-rungs");
+    wrap.appendChild(row);
+  });
+  box.appendChild(wrap);
+  // the ladders now carry each count, so the separate stat tiles would say it twice
+  const st = $("#achStats"); if (st) st.classList.toggle("hidden", !!wrap.children.length);
+}
 async function openAchievements(scope) {
-  _achReturn = (CURRENT_SCREEN && CURRENT_SCREEN !== "achievements") ? CURRENT_SCREEN : "home";
+  if (CURRENT_SCREEN !== "game") _achReturn = (CURRENT_SCREEN && CURRENT_SCREEN !== "achievements") ? CURRENT_SCREEN : "home";
   _achScope = scope || "all";
-  try {
-    SUMMARY = await (await fetch("/api/home", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session: getSession() }) })).json();
-  } catch (e) {}
+  // draw from the cached summary at once; fetch only when there is none yet
+  if (!SUMMARY) { try { SUMMARY = await fetchHome(); } catch (e) {} }
+  else fetchHome().then(j => { if (j && typeof j === "object") SUMMARY = j; }).catch(() => {});
   show("achievements");
   renderAchievements(SUMMARY || { videos: {}, books: {} }, _achScope);
 }
@@ -1505,24 +2453,48 @@ function renderAchievements(sum, scope) {
   $("#achTitle").textContent = scope === "math" ? t("ach_math_title")
     : scope === "reading" ? t("reading_awards") : (getName() + " — " + t("ach_about_me_suffix"));
   stats.innerHTML = "";
-  const stat = (n, label) => { const d = el("div", "ach-stat"); d.appendChild(el("div", "num", String(n))); d.appendChild(el("div", "lbl2", label)); return d; };
-  if (scope === "all") stats.appendChild(stat(vpassed.length + bpassed.length, t("stat_gold_stars")));
-  if (showMath) { stats.appendChild(stat(vpassed.length, t("stat_math_quizzes"))); stats.appendChild(stat(vfin.size, t("stat_videos_watched"))); }
-  if (showRead) { stats.appendChild(stat(bpassed.length, t("stat_book_quizzes"))); stats.appendChild(stat(bread.size, t("stat_books_read"))); }
+  const stat = (n, label, kind) => {
+    const d = el("div", "ach-stat " + kind);
+    const ic = el("span", "ach-stat-ic"); ic.innerHTML = badgeSVG(kind, true); d.appendChild(ic);
+    const tx = el("div", "ach-stat-tx"); tx.appendChild(el("div", "num", String(n))); tx.appendChild(el("div", "lbl2", label)); d.appendChild(tx);
+    return d;
+  };
+  const stars = scope === "math" ? vpassed.length : scope === "reading" ? bpassed.length : vpassed.length + bpassed.length;
+  $("#achStarNum").textContent = String(stars);
+  $("#achStarLbl").textContent = t("stat_gold_stars");
+  renderAchGames(vpassed.length + bpassed.length);
+  gameStatus().then(() => { if (CURRENT_SCREEN === "achievements") renderAchGames(vpassed.length + bpassed.length); });
+  { const all = vpassed.length + bpassed.length, info = rankInfo(all), box = $("#achRank");
+    if (box) {
+      box.innerHTML = "";
+      const em = el("span", "ach-rank-em"); em.innerHTML = rankSVG(info.i); box.appendChild(em);
+      const tx = el("div", "ach-rank-tx");
+      tx.appendChild(el("div", "ach-rank-l", t("rank_lbl")));
+      tx.appendChild(el("div", "ach-rank-n", info.name));
+      const bar = el("div", "ach-rank-bar"); const f = el("i"); f.style.width = info.pct + "%"; bar.appendChild(f); tx.appendChild(bar);
+      tx.appendChild(el("div", "ach-rank-next", info.next ? tn("rank_next", info.left).replace("{rank}", info.next) : t("rank_top")));
+      box.appendChild(tx);
+    } }
+  const lu = $("#achLuni"); if (lu) { lu.className = "ff ach-luni"; lu.innerHTML = fireflySVG(stars ? "cheer" : "sleepy"); }
+  if (showMath) { stats.appendChild(stat(vpassed.length, t("stat_math_quizzes"), "mq")); stats.appendChild(stat(vfin.size, t("stat_videos_watched"), "vw")); }
+  if (showRead) { stats.appendChild(stat(bpassed.length, t("stat_book_quizzes"), "bq")); stats.appendChild(stat(bread.size, t("stat_books_read"), "br")); }
+  renderAchGoals({ mq: vpassed.length, vw: vfin.size, bq: bpassed.length, br: bread.size }, showMath, showRead);
   grid.innerHTML = "";
   const items = [];
   if (showMath) {
-    vpassed.forEach(id => { const v = byId(id); items.push({ badge: "⭐", stamp: false, title: v ? v.title : id, tag: t("tag_quiz_passed") }); });
-    vfin.forEach(id => { if (vpassed.indexOf(id) < 0) { const v = byId(id); items.push({ badge: "🎬", stamp: true, title: v ? v.title : id, tag: t("tag_watched") }); } });
+    vpassed.forEach(id => { const v = byId(id); items.push({ id, badge: "mq", stamp: false, title: v ? v.title : id, tag: t("tag_quiz_passed") }); });
+    vfin.forEach(id => { if (vpassed.indexOf(id) < 0) { const v = byId(id); items.push({ id, badge: "vw", stamp: true, title: v ? v.title : id, tag: t("tag_watched") }); } });
   }
   if (showRead) {
-    bpassed.forEach(id => items.push({ badge: "📖", stamp: false, title: (books[id] || {}).title || id, tag: t("tag_book_quiz_passed") + " ⭐" }));
-    bread.forEach(id => { if (bpassed.indexOf(id) < 0) items.push({ badge: "📚", stamp: true, title: (books[id] || {}).title || id, tag: t("tag_read") }); });
+    bpassed.forEach(id => items.push({ id, badge: "bq", stamp: false, title: (books[id] || {}).title || id, tag: t("tag_book_quiz_passed") }));
+    bread.forEach(id => { if (bpassed.indexOf(id) < 0) items.push({ id, badge: "br", stamp: true, title: (books[id] || {}).title || id, tag: t("tag_read") }); });
   }
   $("#achEmpty").classList.toggle("hidden", items.length > 0);
+  // the hero already shows Luni, so the empty list stays text only (one Luni per screen)
+  const ae = $("#achEmptyFF"); if (ae) ae.classList.add("hidden");
   items.forEach(it => {
     const card = el("div", "ach-item");
-    card.appendChild(el("div", "ach-badge" + (it.stamp ? " stamp" : ""), it.badge));
+    const bd = el("div", "ach-badge"); bd.innerHTML = awardSVG(it.id, it.badge); card.appendChild(bd);
     card.appendChild(el("div", "ach-name", it.title));
     card.appendChild(el("div", "ach-tag" + (it.stamp ? " watched" : ""), it.tag));
     grid.appendChild(card);
@@ -1531,7 +2503,7 @@ function renderAchievements(sum, scope) {
   // dashed slots so a brand-new learner sees what they're working toward
   showcase.innerHTML = "";
   const highlights = items.filter(it => !it.stamp).slice(0, 5);
-  highlights.forEach(it => showcase.appendChild(el("div", "showcase-slot", it.badge)));
+  highlights.forEach(it => { const sl = el("div", "showcase-slot"); sl.innerHTML = awardSVG(it.id, it.badge); showcase.appendChild(sl); });
   for (let i = highlights.length; i < 5; i++) showcase.appendChild(el("div", "showcase-slot empty", ""));
   const prevNote = showcase.parentNode.querySelector(".showcase-empty-note");
   if (prevNote) prevNote.remove();
@@ -1960,7 +2932,16 @@ async function collectAndCreateTest() {
    plus params rather than a finished sentence, so switching dashboard language
    re-renders history in the new language instead of freezing it in whatever language
    was active when the event happened. */
-let NOTIFS = [], NOTIF_UNREAD = 0, _notifPoll = null;
+let NOTIFS = [], NOTIF_UNREAD = 0, _notifPoll = null, _notifSeen = null;
+/* One quiet toast under the top bar for a new event; tapping it opens the test. */
+function notifToast(e, n) {
+  let box = document.getElementById("notifToast");
+  if (!box) { box = el("button", "notif-toast"); box.id = "notifToast"; box.type = "button"; document.body.appendChild(box); }
+  box.textContent = notifMsg(e) + (n > 1 ? "  (+" + (n - 1) + ")" : "");
+  box.onclick = () => { box.classList.remove("on"); if (e.unread) markNotifs({ ids: [e.id] }); if (e.test_id && window.TDash) TDash.openTest(e.test_id); };
+  box.classList.add("on");
+  clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove("on"), 6000);
+}
 
 function notifMsg(e) {
   let s = t(e.key || "");
@@ -1990,9 +2971,17 @@ async function loadNotifications() {
       encodeURIComponent(getSession()))).json();
   } catch (e) { return; }
   if (!j || !j.notifications) return;
-  const hadUnread = NOTIF_UNREAD;
+  const hadUnread = NOTIF_UNREAD, firstLoad = !_notifSeen;
+  const fresh = j.notifications.filter(e => e.unread && _notifSeen && !_notifSeen.has(e.id));
+  _notifSeen = new Set(j.notifications.map(e => e.id));
   NOTIFS = j.notifications; NOTIF_UNREAD = j.unread || 0;
   renderNotifications();
+  // a student handed a test in while the dashboard is open: say so, and refresh the
+  // numbers behind it (submitted counts, class average)
+  if (!firstLoad && fresh.length && CURRENT_SCREEN === "tdash" && window.TDash) {
+    notifToast(fresh[0], fresh.length);
+    TDash.refresh();
+  }
   // a brand-new submission changes the results the teacher is looking at, so refresh
   // the open Tests view too - this is what makes the class average recalculate without
   // anyone pressing refresh
@@ -2028,7 +3017,8 @@ function renderNotifications() {
       if (e.unread) markNotifs({ ids: [e.id] });
       if (e.test_id) {
         closeNotifPanel();
-        showDashView("tests"); showTestsTab("results"); openTestDetail(e.test_id);
+        if (CURRENT_SCREEN === "tdash" && window.TDash) TDash.openTest(e.test_id);
+        else { showDashView("tests"); showTestsTab("results"); openTestDetail(e.test_id); }
       }
     };
     list.appendChild(row);
@@ -2062,7 +3052,7 @@ function startNotifPoll() {
   loadNotifications();
   _notifPoll = setInterval(() => {
     if (!document.hidden) loadNotifications();
-  }, 25000);
+  }, CURRENT_SCREEN === "tdash" ? 10000 : 25000);
 }
 function stopNotifPoll() { if (_notifPoll) { clearInterval(_notifPoll); _notifPoll = null; } }
 
@@ -2698,8 +3688,32 @@ async function resetPassword(name) {
 let _dashPoll = null;
 function startDashPoll() { if (!_dashPoll) _dashPoll = setInterval(() => { if (!$("#dashboard").classList.contains("hidden")) renderDashboard(true); }, 8000); }
 function stopDashPoll() { if (_dashPoll) { clearInterval(_dashPoll); _dashPoll = null; } }
+// Screens already seen don't replay their list entrances when you come back to them
+// (going back from Browse used to re-stagger the whole home page at once, which read
+// as a glitch). The page also starts at the top on every screen change.
+const SEEN_SCREENS = new Set();
+// gold stars in the top bar: quizzes passed + book quizzes passed, from the summary
+function updateStarChip() {
+  const n = $("#starChipN"); if (!n) return;
+  const total = starTotal(SUMMARY), r = rankOf(total);
+  n.textContent = String(total);
+  const ic = document.querySelector("#starChip .star-chip-ic");
+  if (ic && ic.dataset.rank !== String(r)) { ic.innerHTML = rankSVG(r, "sm"); ic.dataset.rank = String(r); }
+  checkRankUp(300);
+}
 function show(screen) {
+  const changed = CURRENT_SCREEN !== screen;
+  setTimeout(updateStarChip, 0);
   CURRENT_SCREEN = screen;
+  const scr = $("#" + screen);
+  // first visit to a screen this session: lists and Luni may make an entrance for
+  // 450ms. Later visits and every re-render inside a screen appear at once.
+  if (scr && changed && !SEEN_SCREENS.has(screen)) {
+    scr.classList.add("enter"); clearTimeout(scr._enterT);
+    scr._enterT = setTimeout(() => scr.classList.remove("enter"), 450);
+  }
+  SEEN_SCREENS.add(screen);
+  if (changed && screen !== "reader") window.scrollTo(0, 0);
   SCREENS.forEach(s => $("#" + s).classList.toggle("hidden", s !== screen));
   // The helper sizes itself to the viewport and scrolls its own message list, so the
   // page behind it must not scroll as well - otherwise there is empty background to
@@ -2707,8 +3721,8 @@ function show(screen) {
   document.body.classList.toggle("screen-locked", screen === "helper");
   // teachers don't get a back arrow - Sign Out (with its own confirm) is the only
   // way off the dashboard, so there's no "go back" state to support
-  $("#backBtn").classList.toggle("hidden", screen === "role" || screen === "welcome" || screen === "login" || screen === "dashboard" || screen === "history");
-  const nm = getName(), studentScreen = ["subjects", "home", "reading", "reader", "browse", "helper", "lesson", "achievements", "test"].includes(screen);
+  $("#backBtn").classList.toggle("hidden", screen === "role" || screen === "welcome" || screen === "login" || screen === "dashboard" || screen === "history" || screen === "tdash");
+  const nm = getName(), studentScreen = ["subjects", "home", "reading", "reader", "browse", "helper", "lesson", "achievements", "test", "game", "games"].includes(screen);
   const showProfile = studentScreen && nm;
   $("#profName").textContent = nm;
   $("#profileWrap").classList.toggle("hidden", !showProfile);
@@ -2717,13 +3731,13 @@ function show(screen) {
   // instead of duplicating a picker in the top bar
   $("#lang").classList.toggle("hidden", showProfile);
   updateBell();
-  if (screen !== "lesson") speechSynthesis && speechSynthesis.cancel();
+  if (screen !== "lesson") stopSpeaking();
   // real-time dashboard refresh for the teacher
   if (screen === "dashboard") startDashPoll(); else stopDashPoll();
   // stop watching for class-join approval once the student has left the join screen
   if (screen !== "joincode") stopJoinPoll();
   // teacher-only topbar label ("Teacher dashboard") shown on dashboard + history
-  const teacherScreen = screen === "dashboard" || screen === "history";
+  const teacherScreen = screen === "dashboard" || screen === "history" || screen === "tdash";
   $("#topbarTeacherLabel").classList.toggle("hidden", !teacherScreen);
   $("#topbarDivider").classList.toggle("hidden", !teacherScreen);
   // the notification bell rides the shared top bar, so it is present on both teacher
@@ -2770,7 +3784,7 @@ function renderSidebarActive() {
 // session stays alive until logout() runs (e.g. the profile menu's Sign Out).
 function goHome() {
   if (SESSION && ME.username) {
-    if (ME.role === "teacher") { showDashView("overview"); show("dashboard"); renderDashboard(); loadPending(); startDashPoll(); archiveSweep(); }
+    if (ME.role === "teacher") { show("tdash"); TDash.open(); return; }
     else openSubjects();
   } else {
     show("role");
@@ -2789,6 +3803,8 @@ function goBack() {
   if (vis("welcome")) return;                 // first-run setup: stay put (never skip setup or leave)
   if (vis("helper")) { show(HELPER_MODE === "math" ? "home" : "subjects"); return; }
   if (vis("test")) { openSubjects(); return; }
+  if (vis("game")) { if (window.LGames) LGames.stop(); if (_gameReturn === "games") openGamesHub(); else openAchievements(_achScope); return; }
+  if (vis("games")) { show("subjects"); return; }
   if (vis("achievements")) { if (_achReturn === "reading") openReading(); else show(_achReturn || "home"); return; }
   if (vis("reader")) { openReading(); return; }
   if (vis("reading")) { show("subjects"); return; }
@@ -2804,7 +3820,7 @@ function goBack() {
   if (vis("browse")) {
     if (nav.topic) { nav.topic = null; renderBrowse(); }
     else if (nav.grade) { nav.grade = null; renderBrowse(); }
-    else show("home");
+    else openHome();
     return;
   }
   if (vis("home")) { show("subjects"); return; }
@@ -2844,14 +3860,30 @@ function pill(label, sub, icon, onclick, cls, extra) {
 }
 function vidDone(v) { const s = SUMMARY && SUMMARY.videos && SUMMARY.videos[v.id]; return !!(s && (s.finished || s.passed)); }
 function vidMastered(v) { const s = SUMMARY && SUMMARY.videos && SUMMARY.videos[v.id]; return !!(s && s.passed); }
+
+// a grade's badge: the award gem/hex shape with the grade written on it
+function gradeGem(code, kind) {
+  const k = BADGE_KIND[kind] || BADGE_KIND.mq, [a, b, c, d] = k.c;
+  const label = String(code) === "K" ? "K" : String(code);
+  const hex = kind === "vw" || kind === "br";
+  const body = hex
+    ? '<path d="M24 8l17 9.5v19L24 46 7 36.5v-19z" fill="' + k.lip + '"/><path d="M24 3L7 12.5V22h17z" fill="' + a + '"/><path d="M24 3l17 9.5V22H24z" fill="' + b + '"/><path d="M7 22v9.5L24 41V22z" fill="' + c + '"/><path d="M41 22v9.5L24 41V22z" fill="' + d + '"/>'
+    : '<path d="M24 8L44 26 24 46 4 26Z" fill="' + k.lip + '"/><path d="M24 3L4 22h20z" fill="' + a + '"/><path d="M24 3l20 19H24z" fill="' + b + '"/><path d="M4 22l20 20V22z" fill="' + c + '"/><path d="M44 22L24 42V22z" fill="' + d + '"/>';
+  return '<svg viewBox="0 0 48 48" class="badge-svg" aria-hidden="true">' + body
+    + '<text x="24" y="28.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="700" font-size="15" fill="' + k.ink + '">' + label + '</text></svg>';
+}
+// the four award colours, cycled so neighbouring tiles never match
+const KINDS = ["mq", "vw", "bq", "br"];
+function gradeKind(code) { return KINDS[Math.max(0, ["K", "1", "2", "3", "4", "5", "6", "7", "8"].indexOf(String(code))) % 4]; }
 function courseCard(gradeCode, items) {
   const done = items.filter(vidDone).length, pct = Math.round((done / items.length) * 100);
   const started = pct > 0;
-  const accent = GRADE_ACCENTS[gradeCode] || "#5A7593";
-  const b = el("button", "course-card");
-  b.style.borderTopColor = accent;
-  const ic = el("span", "cc-icon"); ic.style.background = hexToRgba(accent, .14); ic.style.color = accent;
-  ic.innerHTML = GRADE_ICONS[gradeCode] || GRADE_ICON;
+  // grades cycle through the four award colours so the whole app shares one palette
+  const ORDER = ["K", "1", "2", "3", "4", "5", "6", "7", "8"], kinds = ["mq", "vw", "bq", "br"];
+  const kind = kinds[Math.max(0, ORDER.indexOf(String(gradeCode))) % 4];
+  const accent = { mq: "#C99A00", vw: "#9A3B1F", bq: "#2F5A3E", br: "#16233B" }[kind];
+  const b = el("button", "course-card k-" + kind);
+  const ic = el("span", "cc-icon cc-gem"); ic.innerHTML = gradeGem(gradeCode, kind);
   b.appendChild(ic);
   const head = el("div");
   head.appendChild(el("div", "cc-title", t("grade_" + gradeCode)));
@@ -2860,18 +3892,58 @@ function courseCard(gradeCode, items) {
   const prog = el("div");
   const bar = el("div", "cc-bar");
   const fill = el("div", "cc-fill"); const barPct = started ? Math.max(pct, 4) : 0;
-  fill.style.width = barPct + "%"; fill.style.background = accent;
+  fill.style.width = barPct + "%"; fill.style.background = kind === "mq" ? "#FCC419" : accent;
   bar.appendChild(fill);
-  const dot = el("div", "cc-dot"); dot.style.left = barPct + "%"; dot.style.background = accent;
-  bar.appendChild(dot);
   prog.appendChild(bar);
   const status = el("div", "cc-status" + (started ? "" : " zero"));
   if (started) { status.style.color = accent; status.innerHTML = PLAY_CIRCLE_ICON; }
   else { status.innerHTML = CIRCLE_ICON; }
-  status.appendChild(document.createTextNode(started ? (pct + "% " + t("watched_word")) : t("not_started")));
+  status.appendChild(document.createTextNode(started ? (pct + (LANG === "fr" || LANG === "de" ? "\u00a0" : "") + "% " + t("watched_word")) : t("not_started")));
   prog.appendChild(status);
   b.appendChild(prog);
   b.onclick = () => { nav.grade = gradeCode; renderBrowse(); };
+  return b;
+}
+// A small picture of what the topic is about, so the topic list doesn't repeat the
+// award gems. Matched on words in the label; anything unknown gets its first letter.
+const TOPIC_GLYPHS = [
+  [/coordinate|slope|function/i, '<path d="M5 4v15h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 15.5L18 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],
+  [/exponent|factor/i, '<text x="10" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Lexend, sans-serif">x</text><text x="18" y="11" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" font-family="Lexend, sans-serif">2</text>'],
+  [/^operations/i, '<path d="M8 5v6M5 8h6M14 8h5M6 14.5l4 4M10 14.5l-4 4M14 15h5M14 18h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+  [/geometr|shape|angle|line/i, '<path d="M12 4l8 14H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'],
+  [/fraction|decimal|\bratio|percent|proportion/i, '<path d="M6 11h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="6.5" r="2" fill="currentColor"/><circle cx="12" cy="15.5" r="2" fill="currentColor"/>'],
+  [/multipl|divis|times/i, '<path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'],
+  [/area|perimeter|volume/i, '<rect x="5" y="5" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.6" opacity=".6"/>'],
+  [/add|subtract|sum|plus/i, '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'],
+  [/time|clock|hour/i, '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+  [/measure|length|ruler|unit/i, '<rect x="3.5" y="8" width="17" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 8v3M12 8v4M16 8v3" stroke="currentColor" stroke-width="1.8"/>'],
+  [/money|coin|dollar/i, '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v8M14 9.5h-3a1.5 1.5 0 000 3h2a1.5 1.5 0 010 3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'],
+  [/data|graph|chart|statist/i, '<path d="M6 18V12M12 18V7M18 18v-4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'],
+  [/place value|number|count|digit/i, '<text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Lexend, sans-serif">123</text>'],
+  [/pattern|algebra|equation|express/i, '<text x="12" y="17" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Lexend, sans-serif">x</text>'],
+];
+function topicGlyph(label) {
+  const m = TOPIC_GLYPHS.find(([re]) => re.test(label || ""));
+  if (m) return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">' + m[1] + '</svg>';
+  return '<span class="tt-letter">' + String(label || "?").trim().charAt(0).toUpperCase() + '</span>';
+}
+function topicTile(label, items, idx) {
+  const mastered = items.filter(vidMastered).length, done = items.filter(vidDone).length;
+  const kind = KINDS[idx % 4];
+  const b = el("button", "topic-tile k-" + kind); b.type = "button";
+  const ic = el("span", "tt-ic"); ic.innerHTML = topicGlyph((items[0] || {}).topic || label);
+  b.appendChild(ic);
+  const main = el("div", "tt-main");
+  main.appendChild(el("div", "tt-title", label));
+  // one bar, not a row of tiny gems: the gems already mean "lesson" on the home path
+  const bar = el("div", "tt-bar"); const fill = el("i");
+  fill.style.transform = "scaleX(" + (items.length ? done / items.length : 0) + ")"; bar.appendChild(fill);
+  main.appendChild(bar);
+  main.appendChild(el("div", "tt-sub",
+    mastered === items.length ? t("path_all_done")
+      : t("path_lights").replace("{n}", done).replace("{total}", items.length)));
+  b.appendChild(main);
+  const chev = el("span", "tr-chev"); chev.innerHTML = CHEV; b.appendChild(chev);
   return b;
 }
 function topicRow(label, items) {
@@ -2891,7 +3963,12 @@ function topicRow(label, items) {
 }
 function renderResume(gradeItems) {
   const box = el("div", "resume-section");
-  box.appendChild(el("h3", "side-h", "Resume Learning"));
+  const hd = el("div", "resume-head");
+  const ff = el("div", "ff resume-ff"); ff.innerHTML = fireflySVG("point"); hd.appendChild(ff);
+  const hx = el("div");
+  hx.appendChild(el("h3", "resume-h", t("resume_title")));
+  hx.appendChild(el("p", "resume-s", t("resume_sub")));
+  hd.appendChild(hx); box.appendChild(hd);
   const list = el("div", "thumb-list");
   const unfinished = gradeItems.filter(v => !vidDone(v));
   const picks = (unfinished.length ? unfinished : gradeItems).slice(0, 5);
@@ -2937,15 +4014,28 @@ async function renderBrowse() {
       const k = topicKey(v.id);
       if (seen[k]) seen[k].items.push(v); else { seen[k] = { label: v.topic_label, items: [v] }; order.push(k); }
     });
-    const card = el("div", "card topic-card");
-    order.forEach(k => {
-      const row = topicRow(seen[k].label, seen[k].items);
+    // grade hero: the grade's gem, how much is done, and a bar of it
+    const kind = gradeKind(nav.grade);
+    const doneN = gradeItems.filter(vidDone).length, pctG = Math.round(doneN / Math.max(1, gradeItems.length) * 100);
+    const hero = el("div", "grade-hero");
+    const gem = el("span", "grade-hero-gem"); gem.innerHTML = gradeGem(nav.grade, kind); hero.appendChild(gem);
+    const hm = el("div", "grade-hero-main");
+    hm.appendChild(el("div", "grade-hero-t", t("grade_" + nav.grade)));
+    hm.appendChild(el("div", "grade-hero-s", (order.length === 1 ? t("grade_hero_sub").split(" · ")[0] : t("grade_hero_sub")).replace("{n}", doneN).replace("{total}", gradeItems.length).replace("{topics}", order.length)));
+    const gb = el("div", "grade-hero-bar"); const gf = el("div", "grade-hero-fill"); gf.style.width = (doneN ? Math.max(pctG, 3) : 0) + "%"; gb.appendChild(gf); hm.appendChild(gb);
+    hero.appendChild(hm);
+    folders.appendChild(hero);
+    $("#browseTitle").textContent = "";
+    const resume = renderResume(gradeItems);
+    if (resume) folders.appendChild(resume);
+    folders.appendChild(el("h3", "topics-h", t("topics_title")));
+    const card = el("div", "topic-grid");
+    order.forEach((k, i) => {
+      const row = topicTile(seen[k].label, seen[k].items, i);
       row.onclick = () => { nav.topic = k; renderBrowse(); };
       card.appendChild(row);
     });
     folders.appendChild(card);
-    const resume = renderResume(gradeItems);
-    if (resume) folders.appendChild(resume);
     return;
   }
   const list = CATALOG.filter(v => v.grade === nav.grade && topicKey(v.id) === nav.topic);
@@ -3006,6 +4096,7 @@ function openLesson(id, from) {
   }, 6000);
   $("#chat").innerHTML = ""; botMsg(t("welcome")); switchTab("ask");
   renderStatusButtons(v.id);
+  { const ec = $("#endCard"); if (ec) ec.classList.add("hidden"); }
   ensureSummary().then(() => { renderStatusButtons(v.id); renderNextRelated(v); });
   renderNextRelated(v);
 }
@@ -3016,7 +4107,11 @@ function renderStatusButtons(vid) {
 }
 function thumbCard(v) {
   const c = el("button", "thumb-card");
-  const cov = el("div", "thumb-cover");
+  const ci = Math.abs([...String(v.id)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, 7)) % 4;
+  const h = Math.abs([...String(v.id)].reduce((a, ch) => a * 17 + ch.charCodeAt(0) | 0, 3));
+  const cov = el("div", "thumb-cover k-" + KINDS[ci] + " s" + (h % 3));
+  // the topic's own picture, large and faint, so a row of tiles isn't the same tile five times
+  const gl = el("span", "thumb-glyph"); gl.innerHTML = topicGlyph(v.topic || v.topic_label || v.title); cov.appendChild(gl);
   const img = el("img", "thumb-img"); img.src = "/api/thumb/" + v.id; img.alt = "";
   img.onerror = () => img.remove();   // no frame could be extracted - fall back to the plain tile
   cov.appendChild(img);
@@ -3028,7 +4123,80 @@ function thumbCard(v) {
   c.onclick = () => openNextVideo(v.id);
   return c;
 }
+/* ---- lesson page: step bar, topic rail, end card ----
+   Patterns from the UI research: a rail of the topic's lessons beside the player with
+   the current one marked; a short Watch -> Quiz -> Done step bar; and, when the video
+   ends, a card offering the quiz (no autoplay countdown). */
+function lessonState(v) {
+  const s = (SUMMARY && SUMMARY.videos && SUMMARY.videos[v.id]) || {};
+  // only a real watch to the end unlocks the quiz (marking it "complete" by hand doesn't)
+  return { watched: !!(s.finished || s.passed), passed: !!s.passed };
+}
+function renderLessonSteps(v) {
+  const box = $("#lsteps"); if (!box || !v) return;
+  const st = lessonState(v);
+  const steps = [["watch", t("step_watch"), st.watched], ["quiz", t("step_quiz"), st.passed], ["done", t("step_done"), st.passed]];
+  const curIdx = !st.watched ? 0 : !st.passed ? 1 : 2;
+  box.innerHTML = "";
+  steps.forEach(([k, label, done], i) => {
+    const li = el("li", "lstep" + (done ? " done" : "") + (i === curIdx && !done ? " cur" : ""));
+    const dot = el("span", "lstep-dot");
+    dot.innerHTML = done ? '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : String(i + 1);
+    li.appendChild(dot); li.appendChild(el("span", "lstep-t", label));
+    if (k === "quiz" || k === "watch") { li.classList.add("go"); li.onclick = () => switchTab(k === "quiz" ? "quiz" : "ask"); li.tabIndex = 0; li.setAttribute("role", "button"); }
+    box.appendChild(li);
+  });
+}
+function renderLessonRail(v) {
+  const list = $("#lrail"); if (!list || !v) return;
+  const topic = topicKey(v.id);
+  const items = CATALOG.filter(x => x.grade === v.grade && topicKey(x.id) === topic);
+  const t0 = $("#lrailTitle"); if (t0) t0.textContent = v.topic_label || t("in_this_topic");
+  list.innerHTML = "";
+  items.forEach((x, i) => {
+    const st = lessonState(x), cur = x.id === v.id;
+    const li = el("li", "lrail-row" + (cur ? " cur" : "") + (st.passed ? " passed" : st.watched ? " watched" : ""));
+    const b = el("button", "lrail-btn"); b.type = "button";
+    const mk = el("span", "lrail-mk");
+    if (st.passed || st.watched) mk.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    else if (cur) mk.innerHTML = PLAY; else mk.textContent = String(i + 1);
+    b.appendChild(mk);
+    const tx = el("span", "lrail-tx");
+    tx.appendChild(el("span", "lrail-t", x.title));
+    tx.appendChild(el("span", "lrail-s", Math.max(1, Math.round(x.duration_min || 0)) + " min" + (st.passed ? " · " + t("tag_quiz_passed") : "")));
+    b.appendChild(tx);
+    if (!cur) b.onclick = () => openNextVideo(x.id); else b.setAttribute("aria-current", "true");
+    li.appendChild(b); list.appendChild(li);
+  });
+}
+function showEndCard(v) {
+  const box = $("#endCard"); if (!box || !v) return;
+  const st = lessonState(v);
+  const topic = topicKey(v.id), idx = CATALOG.findIndex(x => x.id === v.id);
+  const nxt = CATALOG.find((x, i) => i > idx && x.grade === v.grade && topicKey(x.id) === topic);
+  box.innerHTML = "";
+  const inner = el("div", "end-inner");
+  inner.appendChild(el("div", "end-t", st.passed ? t("end_done_t") : t("end_t")));
+  inner.appendChild(el("div", "end-s", st.passed ? t("end_done_s") : t("end_s")));
+  const acts = el("div", "end-acts");
+  if (!st.passed) {
+    const q = el("button", "btn end-quiz"); q.type = "button"; q.textContent = t("end_quiz");
+    q.onclick = () => { box.classList.add("hidden"); switchTab("quiz"); const side = document.querySelector(".lesson-side"); if (side && innerWidth < 1024) side.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    acts.appendChild(q);
+  } else if (nxt) {
+    const n = el("button", "btn end-quiz"); n.type = "button"; n.textContent = t("end_next");
+    n.onclick = () => openLesson(nxt.id); acts.appendChild(n);
+  }
+  const again = el("button", "btn end-again"); again.type = "button"; again.textContent = t("end_again");
+  again.onclick = () => { box.classList.add("hidden"); const vd = $("#vid"); vd.currentTime = 0; vd.play(); };
+  acts.appendChild(again);
+  inner.appendChild(acts);
+  if (nxt && !st.passed) inner.appendChild(el("div", "end-next", t("end_up_next") + " " + nxt.title));
+  box.appendChild(inner);
+  box.classList.remove("hidden");
+}
 function renderNextRelated(v) {
+  renderLessonRail(v); renderLessonSteps(v);
   const topic = topicKey(v.id);
   const idx = CATALOG.findIndex(x => x.id === v.id);
   const next = CATALOG.filter((x, i) => x.grade === v.grade && topicKey(x.id) === topic && i > idx).slice(0, 2);
@@ -3037,12 +4205,32 @@ function renderNextRelated(v) {
   if (!next.length) nextBox.appendChild(el("p", "thumb-empty", t("topic_finished")));
   else next.forEach(n => nextBox.appendChild(thumbCard(n)));
 }
+/* The lesson is shown one step at a time: "watch" (video, title, one next button,
+   a question box only if asked for) or "quiz" (the quiz on its own). The step bar
+   at the top is the way between them. */
+function setLessonStep(step) {
+  const L = $("#lesson"); if (!L) return;
+  L.dataset.step = step;
+  if (step === "quiz") { const vd = $("#vid"); if (vd && !vd.paused) vd.pause(); }
+  else L.classList.remove("ask-open");
+  window.scrollTo(0, 0);
+}
 function switchTab(which) {
+  setLessonStep(which === "quiz" ? "quiz" : "watch");
   $("#tabAsk").classList.toggle("on", which === "ask");
   $("#tabQuiz").classList.toggle("on", which === "quiz");
   $("#ask").classList.toggle("hidden", which !== "ask");
   $("#quiz").classList.toggle("hidden", which !== "quiz");
-  if (which === "quiz") startQuiz();
+  if (which === "quiz") {
+    if (CUR && !lessonState(CUR).watched) {
+      const box = $("#qbox"); box.innerHTML = "";
+      box.appendChild(fireflyGuide("point", t("quiz_watch_first"), { cls: "ff-quizlock" }));
+      const b = el("button", "btn primary", t("quiz_back_to_video")); b.style.marginTop = "12px";
+      b.onclick = () => switchTab("ask"); box.appendChild(b);
+      return;
+    }
+    startQuiz();
+  }
 }
 /* ---- markdown + streaming chat rendering (shared) ---- */
 function escapeHtml(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -3092,7 +4280,7 @@ function addMsg(container, m, mine) {
   const av = el("div", "havatar" + (mine ? " me" : ""));
   // the AI wears the Lunis mark (gold dot on navy); the student wears their initial
   if (mine) av.textContent = (getName() || "?").trim().charAt(0).toUpperCase();
-  else av.innerHTML = LOGO_ICON;
+  else { av.innerHTML = FF_HEAD; av.classList.add("ff-av"); }
   av.setAttribute("aria-hidden", "true");
   const col = el("div", "hcol");
   col.appendChild(el("div", "hwho", mine ? t("helper_you") : BOT_NAME));
@@ -3132,7 +4320,7 @@ async function streamAsk(endpoint, payload, container, history) {
   try {
     const resp = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     if (!resp.body || !resp.body.getReader) { dropMsg(wait); botBubble(container, t("trouble")); return; }
-    const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "";
+    const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "", offtopic = false;
     for (;;) {
       const { done, value } = await reader.read(); if (done) break;
       buf += dec.decode(value, { stream: true });
@@ -3141,6 +4329,7 @@ async function streamAsk(endpoint, payload, container, history) {
         const evt = buf.slice(0, i); buf = buf.slice(i + 2);
         const dl = evt.split("\n").find(l => l.startsWith("data:")); if (!dl) continue;
         let o; try { o = JSON.parse(dl.slice(5).trim()); } catch (e) { continue; }
+        if (o.offtopic) offtopic = true;
         if (o.t) {
           const stick = atBottom();
           if (!m) { dropMsg(wait); m = el("div", "msg bot"); c = el("div", "md"); m.appendChild(c); addMsg(container, m, false); }
@@ -3152,7 +4341,12 @@ async function streamAsk(endpoint, payload, container, history) {
     dropMsg(wait);
     if (m && acc) {
       const s = spkBtn(); s.onclick = () => speak(acc); m.appendChild(s);
-      history.push({ role: "assistant", content: acc }); speak(acc);
+      if (offtopic) {
+        // the math helper only does math: offer the general helper right in the reply
+        const go = el("button", "btn accent sm offtopic-go", t("math_only_btn"));
+        go.type = "button"; go.onclick = () => openHelper("general"); m.appendChild(go);
+        container.scrollTop = container.scrollHeight;
+      } else history.push({ role: "assistant", content: acc });
     } else if (!m) botBubble(container, t("trouble"));
   } catch (e) { dropMsg(wait); if (!m) botBubble(container, t("trouble")); }
 }
@@ -3200,9 +4394,11 @@ let HSTR = {}, HSTR_LANG = "";
    is translated into four languages but Luni answers only in English for now.
    Re-enabling is this one line - but generate-in-English-then-LibreTranslate (the path
    the rest of the app already uses) is the safer way to add them. */
-const HELPER_LANGS = ["en"];
+const HELPER_LANGS = ["en", "fr", "es", "de"];
+// Luni answers in the child's own language: the one their account (and the app) is
+// set to. No separate picker - a second language control was one more thing to get wrong.
 function helperDefaults() {
-  if (!HLANG) HLANG = HELPER_LANGS.indexOf(LANG) >= 0 ? LANG : "en";
+  HLANG = HELPER_LANGS.indexOf(LANG) >= 0 ? LANG : "en";
 }
 // The grade we already know for this child (set by their teacher, and the same value
 // the reading hub and the browse screen use). It is a SUGGESTION for the grade step,
@@ -3232,7 +4428,7 @@ function renderHelperOpts() {
   fillSel(lng, langOpts.map(c => ({ value: c, label: LANGS[c] })), HLANG);
   // only offer the control when there is more than one verified answer language
   const langWrap = lng.closest(".hopt");
-  if (langWrap) langWrap.classList.toggle("hidden", langOpts.length < 2);
+  if (langWrap) langWrap.classList.add("hidden");
   // changing the answer language mid-conversation also re-greets in that language, so
   // the change is visible immediately rather than only on the next reply
   lng.onchange = async e => {
@@ -3266,11 +4462,11 @@ function helperWelcome() {
 const HELPER_SUBJECTS = [
   { key: "math", color: "#2D82A0",
     icon: '<svg viewBox="0 0 24 24" width="21" height="21"><rect x="4" y="3" width="16" height="18" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 12.5h1.6M11.2 12.5h1.6M14.4 12.5h1.6M8 16.5h1.6M11.2 16.5h1.6M14.4 16.5h1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' },
-  { key: "reading", color: "#68A64A",
+  { key: "reading", color: "#3F7F2E",
     icon: '<svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 6c-1.5-1.2-3.6-2-6-2v13c2.4 0 4.5.8 6 2 1.5-1.2 3.6-2 6-2V4c-2.4 0-4.5.8-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.8"/></svg>' },
-  { key: "science", color: "#C2664A",
+  { key: "science", color: "#B04F34",
     icon: '<svg viewBox="0 0 24 24" width="21" height="21"><path d="M10 3h4M10.5 3v6.2L5.6 17.4A2 2 0 0 0 7.3 20.5h9.4a2 2 0 0 0 1.7-3.1L13.5 9.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.3 14.5h7.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' },
-  { key: "writing", color: "#D19A1E",
+  { key: "writing", color: "#9A6A00",
     icon: '<svg viewBox="0 0 24 24" width="21" height="21"><path d="M15.5 4.5l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.4 6.6l4 4" stroke="currentColor" stroke-width="1.8"/></svg>' }
 ];
 // one card, whichever step we are on: same size, same icon tile, same hover/press, so
@@ -3285,6 +4481,31 @@ function pickCard(accent, iconHtml, label, onPick) {
   b.appendChild(el("span", "hsubj-lbl", label));
   b.onclick = onPick;
   return b;
+}
+/* Starter ideas above the message box, the way the big chat apps open a new
+   conversation: three tappable questions for the chosen subject. They leave as soon
+   as the child has asked anything. Plain buttons, nothing fetched. */
+const HELPER_STARTERS = {
+  math: ["starter_math_1", "starter_math_2", "starter_math_3"],
+  reading: ["starter_read_1", "starter_read_2", "starter_read_3"],
+  science: ["starter_sci_1", "starter_sci_2", "starter_sci_3"],
+  writing: ["starter_write_1", "starter_write_2", "starter_write_3"],
+};
+function renderHelperStarters(on) {
+  const bar = $("#hbar"); if (!bar) return;
+  let box = $("#hstarters");
+  if (!box) { box = el("div", "hstarters"); box.id = "hstarters"; bar.parentNode.insertBefore(box, bar); }
+  box.innerHTML = "";
+  const asked = !!document.querySelector("#hchat .hrow.me .msg:not(.pick)") && document.querySelectorAll("#hchat .hrow.me").length > (HELPER_MODE === "math" ? 1 : 2);
+  const keys = HELPER_STARTERS[HSUBJECT] || null;
+  box.classList.toggle("hidden", !on || asked || !keys);
+  if (!on || asked || !keys) return;
+  keys.forEach((k, i) => {
+    const b = el("button", "hstarter s" + i); b.type = "button";
+    b.appendChild(el("span", "hstarter-t", rt(k)));
+    b.onclick = () => { const q = $("#hq"); q.value = rt(k); box.classList.add("hidden"); askHelper(); };
+    box.appendChild(b);
+  });
 }
 /* The picker under the conversation renders whichever question Luni just asked.
    It is one function and one container for both steps precisely so the two steps
@@ -3312,6 +4533,7 @@ function renderHelperPicker() {
   // a text box while Luni is still asking a question invites a child to answer in
   // the wrong place, so it is hidden rather than merely disabled
   if (bar) bar.classList.toggle("hidden", asking);
+  renderHelperStarters(!asking);
   box.innerHTML = "";
   if (!asking) return;
   box.appendChild(el("div", "hsubj-head", HSTEP === "subject" ? t("subject_prompt") : t("choose_grade")));
@@ -3387,7 +4609,8 @@ function renderHelperSummary() {
 }
 // step 1. Also the "New question" state, and where "Change" sends the child back to.
 function startHelperFlow() {
-  HSUBJECT = ""; HGRADE = ""; HSTEP = "subject";
+  // the math helper is math only, so it never asks which subject
+  HSUBJECT = HELPER_MODE === "math" ? "math" : ""; HGRADE = ""; HSTEP = HELPER_MODE === "math" ? "grade" : "subject";
   $("#hchat").innerHTML = "";
   hbot(helperWelcome());
   renderHelperSummary();
@@ -3396,8 +4619,8 @@ function startHelperFlow() {
 // Re-asking mid-conversation. The chat and HHISTORY are left exactly as they are -
 // fixing a wrong grade must not cost a child the answer they were reading.
 function restartHelperPicks() {
-  HSTEP = "subject";
-  hbot(hsay("helper_subject_again"));
+  HSTEP = HELPER_MODE === "math" ? "grade" : "subject";
+  hbot(hsay(HELPER_MODE === "math" ? "helper_grade_prompt" : "helper_subject_again"));
   renderHelperPicker();
 }
 function chooseSubject(key) {
@@ -3423,10 +4646,12 @@ function chooseGrade(g) {
   setTimeout(() => { const q = $("#hq"); if (q) q.focus(); }, 60);
 }
 async function openHelper(mode) {
+  { const hm = $("#helperMark"); if (hm) hm.innerHTML = fireflySVG("idle"); }
   HELPER_MODE = (mode === "math") ? "math" : "general";
   HHISTORY = []; show("helper");
   const ttl = $("#helper .screen-title");
   if (ttl) ttl.textContent = HELPER_MODE === "math" ? t("math_helper") : t("helper_title");
+  { const sb = document.querySelector("#helper .helper-sub"); if (sb) sb.textContent = HELPER_MODE === "math" ? t("math_helper_sub") : t("helper_sub"); }
   // the suggested grade comes from the student's profile, so it has to be loaded before
   // the grade step can mark it - otherwise a child with a known grade is asked blind
   await ensureSummary();
@@ -3444,8 +4669,12 @@ async function askHelper(preset) {
   $("#hq").value = ""; userBubble($("#hchat"), q); HHISTORY.push({ role: "user", content: q });
   // subject/grade/language travel with every message; the server composes them into
   // one system prompt rather than trusting a client-supplied prompt
-  await streamAsk("/api/chat", { question: q, history: HHISTORY, lang: HLANG || LANG,
-    subject: HSUBJECT, grade: HGRADE, session: getSession(), mode: HELPER_MODE }, $("#hchat"), HHISTORY);
+  // Luni thinks only while an answer is being written, then goes back to idle
+  const hm = $("#helperMark"); if (hm) hm.innerHTML = fireflySVG("think");
+  try {
+    await streamAsk("/api/chat", { question: q, history: HHISTORY, lang: HLANG || LANG,
+      subject: HSUBJECT, grade: HGRADE, session: getSession(), mode: HELPER_MODE }, $("#hchat"), HHISTORY);
+  } finally { if (hm) hm.innerHTML = fireflySVG("idle"); }
 }
 
 /* ---------- quiz (bank-based, anti-memorization) ---------- */
@@ -3456,7 +4685,7 @@ async function startQuiz(retry) {
   if (!retry) QSEEN = [];
   let data;
   try {
-    data = await (await fetch("/api/quiz/" + CUR.id + "?lang=" + LANG + "&seen=" + encodeURIComponent(QSEEN.join(",")))).json();
+    data = await (await fetch("/api/quiz/" + CUR.id + "?lang=" + LANG + "&seen=" + encodeURIComponent(QSEEN.join(",")) + "&session=" + encodeURIComponent(getSession()))).json();
   } catch (e) { $("#qbox").textContent = "—"; return; }
   if (!data || !data.questions || !data.questions.length) {
     $("#qbox").innerHTML = "<div class='qhead'>" + t("quiz_preparing") + "</div>";   // no questions yet
@@ -3472,6 +4701,9 @@ function renderQ() {
   const box = $("#qbox"); box.innerHTML = "";
   if (QI >= QUIZ.questions.length) return finishQuiz();
   const item = QUIZ.questions[QI];
+  const prog = el("div", "qprog"); prog.setAttribute("aria-hidden", "true");
+  QUIZ.questions.forEach((q, i) => prog.appendChild(el("i", i < QI ? "done" : i === QI ? "now" : "")));
+  box.appendChild(prog);
   box.appendChild(el("div", "qhead", t("question") + " " + (QI + 1) + " / " + QUIZ.questions.length));
   const qc = el("div", "qcard"); qc.appendChild(document.createTextNode(item.q));
   const s = spkBtn(); s.onclick = () => speak(item.q); qc.appendChild(s); box.appendChild(qc);
@@ -3493,35 +4725,45 @@ async function gradeMC(btn, idx) {
   const d = await grade({ answer: idx });
   if (d.correct) { btn.classList.add("correct"); SCORE++; }
   else { btn.classList.add("wrong"); const all = document.querySelectorAll(".choice"); if (all[d.answerIndex]) all[d.answerIndex].classList.add("correct"); }
-  showFeedback(d.feedback);
+  showFeedback(d.feedback, d.correct);
 }
 async function gradeOpen(text, btn) {
   if (!text.trim()) return;
   btn.disabled = true; btn.textContent = t("thinking");
-  const d = await grade({ answer: text }); if (d.correct) SCORE++; showFeedback(d.feedback);
+  const d = await grade({ answer: text }); if (d.correct) SCORE++; showFeedback(d.feedback, d.correct);
 }
-function showFeedback(fb) {
+function showFeedback(fb, ok) {
   const box = $("#qbox");
-  const f = el("div", "feedback"); const fc = el("div", "md"); fc.innerHTML = mdToHtml(fb || ""); f.appendChild(fc);
-  const s = spkBtn(); s.onclick = () => speak(fb); f.appendChild(s); box.appendChild(f); speak(fb);
+  const f = el("div", "feedback " + (ok ? "ok" : "no"));
+  const ff = el("div", "ff ff-react"); ff.innerHTML = fireflySVG(ok ? "cheer" : "oops"); f.appendChild(ff);
+  const fc = el("div", "md"); fc.innerHTML = mdToHtml(fb || ""); f.appendChild(fc);
+  const s = spkBtn(); s.onclick = () => speak(fb); f.appendChild(s); box.appendChild(f);
   const next = el("button", "btn primary", QI + 1 < QUIZ.questions.length ? t("next") : t("see_stars"));
   next.style.marginTop = "12px"; next.onclick = () => { QI++; renderQ(); }; box.appendChild(next);
 }
-function finishQuiz() {
-  const box = $("#qbox"); box.innerHTML = "";
-  const total = QUIZ.questions.length, passed = total >= 1 && SCORE * 3 >= total * 2;   // >= 2 of 3
-  fetch("/api/quiz_done", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ session: getSession(), id: CUR.id, correct: SCORE, total }) }).catch(() => {});
+async function finishQuiz() {
+  const box = $("#qbox"); box.innerHTML = "<div class='qhead'>" + t("loading") + "</div>";
+  let total = QUIZ.questions.length, passed = false, pct = 80;
+  // the server counts the answers it graded and applies the class pass mark
+  try {
+    const r = await (await fetch("/api/quiz_done", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session: getSession(), id: CUR.id }) })).json();
+    passed = !!r.passed; pct = r.pass_pct || pct; if (r.total) { total = r.total; SCORE = r.correct; }
+  } catch (e) {}
+  box.innerHTML = "";
   if (SUMMARY && SUMMARY.videos) { const vv = SUMMARY.videos[CUR.id] = SUMMARY.videos[CUR.id] || {}; vv.finished = true; if (passed) vv.passed = true; }
+  if (passed) { updateStarChip(); checkRankUp(1400); }
+  renderLessonSteps(CUR); renderLessonRail(CUR);
   const d = el("div", "qresult");
+  const rf = el("div", "ff ff-react ff-result"); rf.innerHTML = fireflySVG(passed ? "celebrate" : "idle"); d.appendChild(rf);
   d.appendChild(el("div", "stars", "★".repeat(SCORE) + "☆".repeat(Math.max(0, total - SCORE))));
   d.appendChild(el("div", "qscore", t("you_got") + " " + SCORE + " / " + total));
-  d.appendChild(el("div", null, passed ? t("amazing") : t("effort"))); speak(passed ? t("amazing") : t("effort"));
+  d.appendChild(el("div", null, passed ? t("amazing") : t("quiz_need").replace("{p}", pct)));
   const retry = el("button", "btn " + (passed ? "ghost" : "primary"), t("again"));
   retry.style.marginTop = "14px"; retry.onclick = () => startQuiz(true);   // retry pulls a NEW random set
   d.appendChild(retry);
   if (passed) {
-    const star = el("button", "btn primary", "My Math Awards"); star.style.marginTop = "10px";
+    const star = el("button", "btn primary", t("ach_math_title")); star.style.marginTop = "10px";
     star.onclick = () => openAchievements("math");
     d.appendChild(star);
   }
@@ -3539,6 +4781,7 @@ function setupPlayer() {
   // On touch devices a tap on the video just reveals the controls (so kids can reach the
   // playback/caption settings) instead of instantly toggling play. The play button still toggles.
   v.addEventListener("click", () => { if (TOUCH) { player.classList.add("show"); kickHide(); } else toggle(); });
+  v.addEventListener("play", () => { const ec = $("#endCard"); if (ec) ec.classList.add("hidden"); });
   v.addEventListener("play", () => { player.classList.add("playing", "show"); setPlayIcon(true); kickHide(); });
   v.addEventListener("pause", () => { player.classList.remove("playing"); player.classList.add("show"); setPlayIcon(false); });
   v.addEventListener("ended", () => {
@@ -3550,9 +4793,19 @@ function setupPlayer() {
       // watching a video to the end marks it complete automatically - no manual click needed
       setVideoStatus(CUR.id, "complete");
       renderStatusButtons(CUR.id);
+      if (SUMMARY) { SUMMARY.videos = SUMMARY.videos || {}; (SUMMARY.videos[CUR.id] = SUMMARY.videos[CUR.id] || {}).finished = true; }
+      renderLessonSteps(CUR); renderLessonRail(CUR); showEndCard(CUR);
     }
   });
-  v.addEventListener("timeupdate", updateProg);
+  v.addEventListener("timeupdate", () => { if (!v.seeking && v.currentTime <= MAX_T + 2) MAX_T = Math.max(MAX_T, v.currentTime); updateProg(); });
+  v.addEventListener("seeking", () => { if (!canSkip() && v.currentTime > MAX_T + 1) v.currentTime = MAX_T; });
+  v.addEventListener("play", () => {
+    if (CUR && _viewSent !== CUR.id) {
+      _viewSent = CUR.id;
+      fetch("/api/event", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: getSession(), id: CUR.id, kind: "view" }) }).catch(() => {});
+    }
+  });
   v.addEventListener("loadedmetadata", () => { $("#dur").textContent = fmt(v.duration); updateProg(); });
   v.addEventListener("volumechange", setMuteIcon);
   const seek = $("#seek");
@@ -3593,8 +4846,12 @@ function setupPlayer() {
   });
   applyCueSize();
 }
+// Furthest point actually played. Until a video has been watched to the end once, the
+// child can rewind but not jump ahead of this point (seek bar, keys or anything else).
+let MAX_T = 0, _viewSent = "";
+function canSkip() { const s = CUR && SUMMARY && SUMMARY.videos && SUMMARY.videos[CUR.id]; return !!(s && (s.finished || s.passed)); }
 function resetPlayer() {
-  watchedFrac = 0;
+  watchedFrac = 0; MAX_T = 0;
   $("#player").classList.remove("playing", "show"); setPlayIcon(false);
   $("#prog").style.width = "0%"; $("#knob").style.left = "0%";
   $("#cur").textContent = "0:00"; $("#dur").textContent = "0:00";
@@ -3618,13 +4875,18 @@ function setMuteIcon() {
 function updateProg() {
   const v = $("#vid"); const p = v.duration ? v.currentTime / v.duration : 0;
   if (p > watchedFrac) watchedFrac = p;
+  const mx = $("#seekMax"); if (mx) mx.style.width = (canSkip() ? 100 : (v.duration ? MAX_T / v.duration * 100 : 0)) + "%";
   $("#prog").style.width = (p * 100) + "%"; $("#knob").style.left = (p * 100) + "%";
   $("#cur").textContent = fmt(v.currentTime);
 }
 function doSeek(e) {
   const v = $("#vid"); const r = $("#seek").getBoundingClientRect();
   let x = (e.clientX - r.left) / r.width; x = Math.max(0, Math.min(1, x));
-  if (v.duration) { v.currentTime = x * v.duration; updateProg(); }
+  if (v.duration) {
+    let to = x * v.duration;
+    if (!canSkip() && to > MAX_T) { to = MAX_T; const sk = $("#seek"); sk.classList.remove("nope"); void sk.offsetWidth; sk.classList.add("nope"); }
+    v.currentTime = to; updateProg();
+  }
 }
 function fmt(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 /* ---------- captions ----------

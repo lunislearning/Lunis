@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Tita's mother do after hearing she was going to the neighbouring village?", "choices": ["washed clothes", "ironed clothes", "folded clothes", "cleaned clothes"], "answer": 1, "explain": "Tita ironed all her clothes to please her mother."}, {"type": "mc", "q": "Why did Tita's mother praise her after she ironed the clothes?", "choices": ["she didn't like ironing", "she was pleased with her work", "she was angry at Tita", "she was sad about the clothes"], "answer": 1, "explain": "Tita's mother praised her for ironing her clothes."}, {"type": "mc", "q": "What did Tita do with her saree?", "choices": ["played with it", "hid it in a cupboard", "washed it", "folded it"], "answer": 0, "explain": "Tita was playing with her mother's saree."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What was Tita playing with?",
+   "choices": [
+    "A ball",
+    "A doll",
+    "Her mother's saree"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec quoi Tita jouait-elle ?",
+     "choices": [
+      "Un ballon",
+      "Une poupée",
+      "Le sari de sa mère"
+     ]
+    },
+    "es": {
+     "q": "¿Con qué jugaba Tita?",
+     "choices": [
+      "Con una pelota",
+      "Con una muñeca",
+      "Con el sari de su madre"
+     ]
+    },
+    "de": {
+     "q": "Womit spielte Tita?",
+     "choices": [
+      "Mit einem Ball",
+      "Mit einer Puppe",
+      "Mit dem Sari ihrer Mutter"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did Tita help her mother?",
+   "choices": [
+    "She cooked dinner",
+    "She swept the floor",
+    "She ironed the clothes"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment Tita a-t-elle aidé sa mère ?",
+     "choices": [
+      "Elle a préparé le dîner",
+      "Elle a balayé",
+      "Elle a repassé les vêtements"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo ayudó Tita a su madre?",
+     "choices": [
+      "Preparó la cena",
+      "Barrió el piso",
+      "Planchó la ropa"
+     ]
+    },
+    "de": {
+     "q": "Wie half Tita ihrer Mutter?",
+     "choices": [
+      "Sie kochte das Abendessen",
+      "Sie fegte den Boden",
+      "Sie bügelte die Kleider"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Tita's mother do at the end?",
+   "choices": [
+    "She scolded Tita",
+    "She cried",
+    "She praised Tita"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait la mère de Tita à la fin ?",
+     "choices": [
+      "Elle a grondé Tita",
+      "Elle a pleuré",
+      "Elle a félicité Tita"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo la madre de Tita al final?",
+     "choices": [
+      "Regañó a Tita",
+      "Lloró",
+      "Felicitó a Tita"
+     ]
+    },
+    "de": {
+     "q": "Was machte Titas Mutter am Ende?",
+     "choices": [
+      "Sie schimpfte mit Tita",
+      "Sie weinte",
+      "Sie lobte Tita"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

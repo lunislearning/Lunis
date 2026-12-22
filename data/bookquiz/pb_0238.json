@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "How did Ama get to Hathipur?", "choices": ["walk", "fly", "ride a horse"], "answer": 2, "explain": "Ama rode a horse to Hathipur."}, {"type": "mc", "q": "Who was the first to arrive at the party?", "choices": ["Ama", "Kiran", "Hemant"], "answer": 1, "explain": "Kiran was the first to arrive at the party."}, {"type": "mc", "q": "What did Ama do before the party?", "choices": ["read a book", "played chess", "ate lunch"], "answer": 2, "explain": "Ama ate lunch before the party."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What kind of animals are Mumbu and Jumbu?",
+   "choices": [
+    "Elephants",
+    "Dogs",
+    "Monkeys"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quels animaux sont Mumbu et Jumbu ?",
+     "choices": [
+      "Des éléphants",
+      "Des chiens",
+      "Des singes"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animales son Mumbu y Jumbu?",
+     "choices": [
+      "Elefantes",
+      "Perros",
+      "Monos"
+     ]
+    },
+    "de": {
+     "q": "Was für Tiere sind Mumbu und Jumbu?",
+     "choices": [
+      "Elefanten",
+      "Hunde",
+      "Affen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour was the football?",
+   "choices": [
+    "Yellow",
+    "Red",
+    "Blue"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur était le ballon ?",
+     "choices": [
+      "Jaune",
+      "Rouge",
+      "Bleu"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color era el balón?",
+     "choices": [
+      "Amarillo",
+      "Rojo",
+      "Azul"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe hatte der Fußball?",
+     "choices": [
+      "Gelb",
+      "Rot",
+      "Blau"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why did they go to the doctor?",
+   "choices": [
+    "They hurt their legs",
+    "They had a stomach ache",
+    "They had a cold"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi sont-ils allés chez le docteur ?",
+     "choices": [
+      "Ils s'étaient fait mal aux jambes",
+      "Ils avaient mal au ventre",
+      "Ils avaient un rhume"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué fueron al doctor?",
+     "choices": [
+      "Se lastimaron las patas",
+      "Les dolía la barriga",
+      "Tenían un resfriado"
+     ]
+    },
+    "de": {
+     "q": "Warum gingen sie zum Arzt?",
+     "choices": [
+      "Sie hatten sich die Beine verletzt",
+      "Sie hatten Bauchweh",
+      "Sie hatten eine Erkältung"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

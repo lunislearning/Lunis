@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the suitcase contain when Mudduawulira picked it up?", "choices": ["money", "toys", "snake", "book"], "answer": 2, "explain": "The suitcase contained a snake which scared Mudduawulira."}, {"type": "mc", "q": "What did Mudduawulira do after his father asked him to pick up the suitcase?", "choices": ["walked away", "hid", "carried it on his head", "ran away"], "answer": 2, "explain": "Mudduawulira put the suitcase on his head and carried it home."}, {"type": "mc", "q": "Who got scared when the snake slithered out of the suitcase?", "choices": ["Father", "Mudduawulira", "Both father and son", "Mother"], "answer": 2, "explain": "Both father and son were scared when the snake landed on Mudduawulira's feet."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did the father and son find on their walk?",
+   "choices": [
+    "A bicycle",
+    "A suitcase",
+    "A dog"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'ont trouvé le père et le fils en se promenant ?",
+     "choices": [
+      "Un vélo",
+      "Une valise",
+      "Un chien"
+     ]
+    },
+    "es": {
+     "q": "¿Qué encontraron el padre y el hijo en su paseo?",
+     "choices": [
+      "Una bicicleta",
+      "Una maleta",
+      "Un perro"
+     ]
+    },
+    "de": {
+     "q": "Was fanden Vater und Sohn beim Spazierengehen?",
+     "choices": [
+      "Ein Fahrrad",
+      "Einen Koffer",
+      "Einen Hund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What came out of the suitcase?",
+   "choices": [
+    "A snake",
+    "Money",
+    "A cat"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui est sorti de la valise ?",
+     "choices": [
+      "Un serpent",
+      "De l'argent",
+      "Un chat"
+     ]
+    },
+    "es": {
+     "q": "¿Qué salió de la maleta?",
+     "choices": [
+      "Una serpiente",
+      "Dinero",
+      "Un gato"
+     ]
+    },
+    "de": {
+     "q": "Was kam aus dem Koffer heraus?",
+     "choices": [
+      "Eine Schlange",
+      "Geld",
+      "Eine Katze"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the father and son do at the end?",
+   "choices": [
+    "They took the suitcase home",
+    "They ran away",
+    "They laughed"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'ont fait le père et le fils à la fin ?",
+     "choices": [
+      "Ils ont ramené la valise à la maison",
+      "Ils se sont enfuis",
+      "Ils ont ri"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hicieron el padre y el hijo al final?",
+     "choices": [
+      "Se llevaron la maleta a casa",
+      "Salieron corriendo",
+      "Se rieron"
+     ]
+    },
+    "de": {
+     "q": "Was machten Vater und Sohn am Ende?",
+     "choices": [
+      "Sie nahmen den Koffer mit nach Hause",
+      "Sie liefen weg",
+      "Sie lachten"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

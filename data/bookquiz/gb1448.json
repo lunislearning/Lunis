@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who does Heidi go to live with in the mountains?",
+   "choices": [
+    "Her teacher",
+    "Her mother",
+    "Her grandfather"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec qui Heidi va-t-elle vivre à la montagne ?",
+     "choices": [
+      "Son professeur",
+      "Sa mère",
+      "Son grand-père"
+     ]
+    },
+    "es": {
+     "q": "¿Con quién va a vivir Heidi en las montañas?",
+     "choices": [
+      "Con su maestro",
+      "Con su madre",
+      "Con su abuelo"
+     ]
+    },
+    "de": {
+     "q": "Zu wem zieht Heidi in die Berge?",
+     "choices": [
+      "Zu ihrem Lehrer",
+      "Zu ihrer Mutter",
+      "Zu ihrem Großvater"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Peter look after?",
+   "choices": [
+    "Chickens",
+    "Cows",
+    "Goats"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que garde Peter ?",
+     "choices": [
+      "Des poules",
+      "Des vaches",
+      "Des chèvres"
+     ]
+    },
+    "es": {
+     "q": "¿Qué cuida Peter?",
+     "choices": [
+      "Gallinas",
+      "Vacas",
+      "Cabras"
+     ]
+    },
+    "de": {
+     "q": "Worauf passt Peter auf?",
+     "choices": [
+      "Auf Hühner",
+      "Auf Kühe",
+      "Auf Ziegen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which city is Heidi taken to?",
+   "choices": [
+    "London",
+    "Paris",
+    "Frankfurt"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Dans quelle ville emmène-t-on Heidi ?",
+     "choices": [
+      "Londres",
+      "Paris",
+      "Francfort"
+     ]
+    },
+    "es": {
+     "q": "¿A qué ciudad llevan a Heidi?",
+     "choices": [
+      "A Londres",
+      "A París",
+      "A Fráncfort"
+     ]
+    },
+    "de": {
+     "q": "In welche Stadt wird Heidi gebracht?",
+     "choices": [
+      "Nach London",
+      "Nach Paris",
+      "Nach Frankfurt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Heidi save for Peter's grandmother?",
+   "choices": [
+    "Gold coins",
+    "Flowers",
+    "Soft white rolls"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que garde Heidi pour la grand-mère de Peter ?",
+     "choices": [
+      "Des pièces d'or",
+      "Des fleurs",
+      "Des petits pains blancs"
+     ]
+    },
+    "es": {
+     "q": "¿Qué guarda Heidi para la abuela de Peter?",
+     "choices": [
+      "Monedas de oro",
+      "Flores",
+      "Panecillos blancos"
+     ]
+    },
+    "de": {
+     "q": "Was hebt Heidi für Peters Großmutter auf?",
+     "choices": [
+      "Goldmünzen",
+      "Blumen",
+      "Weiche weiße Brötchen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What can Clara do at the end?",
+   "choices": [
+    "Walk",
+    "Fly",
+    "Speak French"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que peut faire Clara à la fin ?",
+     "choices": [
+      "Marcher",
+      "Voler",
+      "Parler français"
+     ]
+    },
+    "es": {
+     "q": "¿Qué puede hacer Clara al final?",
+     "choices": [
+      "Caminar",
+      "Volar",
+      "Hablar francés"
+     ]
+    },
+    "de": {
+     "q": "Was kann Clara am Ende?",
+     "choices": [
+      "Gehen",
+      "Fliegen",
+      "Französisch sprechen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

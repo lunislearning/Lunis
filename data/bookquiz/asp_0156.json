@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the crocodile do after finding food?", "choices": ["slept", "ate", "searched"], "answer": 1, "explain": "The crocodile found food and ate it next."}, {"type": "mc", "q": "How did the crocodile feel after eating?", "choices": ["happy", "sad", "angry"], "answer": 0, "explain": "The crocodile was no longer hungry and felt happy after eating."}, {"type": "mc", "q": "What happened to the crocodile after he got hungry again?", "choices": ["he slept", "he ate again", "he searched"], "answer": 1, "explain": "The crocodile got hungry again and ate after searching for food."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What was the crocodile looking for?",
+   "choices": [
+    "A friend",
+    "Food",
+    "His home"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que cherchait le crocodile ?",
+     "choices": [
+      "Un ami",
+      "À manger",
+      "Sa maison"
+     ]
+    },
+    "es": {
+     "q": "¿Qué buscaba el cocodrilo?",
+     "choices": [
+      "Un amigo",
+      "Comida",
+      "Su casa"
+     ]
+    },
+    "de": {
+     "q": "Was suchte das Krokodil?",
+     "choices": [
+      "Einen Freund",
+      "Etwas zu fressen",
+      "Sein Zuhause"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did the crocodile search?",
+   "choices": [
+    "Slowly and quietly",
+    "Singing",
+    "Fast and loudly"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment le crocodile cherchait-il ?",
+     "choices": [
+      "Lentement et sans bruit",
+      "En chantant",
+      "Vite et bruyamment"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo buscaba el cocodrilo?",
+     "choices": [
+      "Despacio y en silencio",
+      "Cantando",
+      "Rápido y con ruido"
+     ]
+    },
+    "de": {
+     "q": "Wie suchte das Krokodil?",
+     "choices": [
+      "Langsam und leise",
+      "Singend",
+      "Schnell und laut"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did the crocodile feel after he struck?",
+   "choices": [
+    "Happy",
+    "Scared",
+    "Sad"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment se sentait le crocodile après avoir attaqué ?",
+     "choices": [
+      "Heureux",
+      "Effrayé",
+      "Triste"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se sintió el cocodrilo después de atacar?",
+     "choices": [
+      "Feliz",
+      "Asustado",
+      "Triste"
+     ]
+    },
+    "de": {
+     "q": "Wie fühlte sich das Krokodil, nachdem es zugeschnappt hatte?",
+     "choices": [
+      "Glücklich",
+      "Ängstlich",
+      "Traurig"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

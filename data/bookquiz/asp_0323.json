@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What grows down into the soil first?", "choices": ["root", "stem", "leaves"], "answer": 0, "explain": "The root grows first."}, {"type": "mc", "q": "What comes out first after the leaves?", "choices": ["stem", "flowers", "seeds"], "answer": 1, "explain": "The first leaves come out, followed by flowers."}, {"type": "mc", "q": "What do the flowers turn into?", "choices": ["seeds", "leaves", "beans"], "answer": 2, "explain": "The flowers turn into beans."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What grows first?",
+   "choices": [
+    "The root",
+    "The stem",
+    "The flowers"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui pousse en premier ?",
+     "choices": [
+      "La racine",
+      "La tige",
+      "Les fleurs"
+     ]
+    },
+    "es": {
+     "q": "¿Qué crece primero?",
+     "choices": [
+      "La raíz",
+      "El tallo",
+      "Las flores"
+     ]
+    },
+    "de": {
+     "q": "Was wächst zuerst?",
+     "choices": [
+      "Die Wurzel",
+      "Der Stängel",
+      "Die Blüten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which way does the stem grow?",
+   "choices": [
+    "Down into the soil",
+    "Up towards the sun",
+    "It does not grow"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Vers où pousse la tige ?",
+     "choices": [
+      "Vers le bas, dans la terre",
+      "Vers le haut, vers le soleil",
+      "Elle ne pousse pas"
+     ]
+    },
+    "es": {
+     "q": "¿Hacia dónde crece el tallo?",
+     "choices": [
+      "Hacia abajo, en la tierra",
+      "Hacia arriba, hacia el sol",
+      "No crece"
+     ]
+    },
+    "de": {
+     "q": "Wohin wächst der Stängel?",
+     "choices": [
+      "Nach unten in die Erde",
+      "Nach oben zur Sonne",
+      "Er wächst nicht"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do the flowers turn into?",
+   "choices": [
+    "Beans",
+    "Roots",
+    "Leaves"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "En quoi les fleurs se transforment-elles ?",
+     "choices": [
+      "En haricots",
+      "En racines",
+      "En feuilles"
+     ]
+    },
+    "es": {
+     "q": "¿En qué se convierten las flores?",
+     "choices": [
+      "En vainas",
+      "En raíces",
+      "En hojas"
+     ]
+    },
+    "de": {
+     "q": "Was wird aus den Blüten?",
+     "choices": [
+      "Bohnen",
+      "Wurzeln",
+      "Blätter"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

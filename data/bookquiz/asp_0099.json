@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does Azizi always do?", "choices": ["smile", "sleep", "eat"], "answer": 0, "explain": "Azizi always smiles."}, {"type": "mc", "q": "What does Azizi do when Azizi’s owner gives him a flower?", "choices": ["talk", "play", "say thank you"], "answer": 2, "explain": "Azizi never says 'thank you'."}, {"type": "mc", "q": "What does Azizi like to wear?", "choices": ["green", "red", "blue"], "answer": 1, "explain": "Azizi likes to wear red."}, {"type": "mc", "q": "What does Azizi do after Azizi's owner wakes up?", "choices": ["Washes Azizi", "Looks for Azizi", "Brushes Azizi's hair"], "answer": 1, "explain": "Azizi is looked for after the owner wakes up."}, {"type": "mc", "q": "Azizi's owner gives Azizi a flower, but Azizi never says what?", "choices": ["Thank you", "Good morning", "Goodbye"], "answer": 0, "explain": "Azizi does not say 'thank you' when a flower is given to him."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is Azizi?",
+   "choices": [
+    "A doll",
+    "A baby",
+    "A dog"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est Azizi ?",
+     "choices": [
+      "Une poupée",
+      "Un bébé",
+      "Un chien"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Azizi?",
+     "choices": [
+      "Un muñeco",
+      "Un bebé",
+      "Un perro"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Azizi?",
+     "choices": [
+      "Eine Puppe",
+      "Ein Baby",
+      "Ein Hund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does the child like Azizi?",
+   "choices": [
+    "Azizi is very big",
+    "Azizi sings",
+    "Azizi always smiles"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi l'enfant aime-t-elle Azizi ?",
+     "choices": [
+      "Azizi est très grande",
+      "Azizi chante",
+      "Azizi sourit toujours"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué le gusta Azizi a la niña?",
+     "choices": [
+      "Azizi es muy grande",
+      "Azizi canta",
+      "Azizi siempre sonríe"
+     ]
+    },
+    "de": {
+     "q": "Warum mag das Kind Azizi?",
+     "choices": [
+      "Azizi ist sehr groß",
+      "Azizi singt",
+      "Azizi lächelt immer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Azizi never do with his sweet?",
+   "choices": [
+    "Eat it",
+    "Hold it",
+    "Lose it"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que ne fait jamais Azizi avec son bonbon ?",
+     "choices": [
+      "Il ne le mange jamais",
+      "Il ne le tient jamais",
+      "Il ne le perd jamais"
+     ]
+    },
+    "es": {
+     "q": "¿Qué no hace nunca Azizi con su dulce?",
+     "choices": [
+      "Comérselo",
+      "Sujetarlo",
+      "Perderlo"
+     ]
+    },
+    "de": {
+     "q": "Was macht Azizi nie mit seiner Süßigkeit?",
+     "choices": [
+      "Sie essen",
+      "Sie halten",
+      "Sie verlieren"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour does the child dress Azizi in?",
+   "choices": [
+    "Green",
+    "Blue",
+    "Red"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur l'enfant habille-t-elle Azizi ?",
+     "choices": [
+      "En vert",
+      "En bleu",
+      "En rouge"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color viste la niña a Azizi?",
+     "choices": [
+      "De verde",
+      "De azul",
+      "De rojo"
+     ]
+    },
+    "de": {
+     "q": "In welcher Farbe zieht das Kind Azizi an?",
+     "choices": [
+      "Grün",
+      "Blau",
+      "Rot"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where is Azizi when the child sleeps?",
+   "choices": [
+    "Beside the child",
+    "Outside",
+    "In a box"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où est Azizi quand l'enfant dort ?",
+     "choices": [
+      "À côté de l'enfant",
+      "Dehors",
+      "Dans une boîte"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde está Azizi cuando la niña duerme?",
+     "choices": [
+      "Al lado de la niña",
+      "Afuera",
+      "En una caja"
+     ]
+    },
+    "de": {
+     "q": "Wo ist Azizi, wenn das Kind schläft?",
+     "choices": [
+      "Neben dem Kind",
+      "Draußen",
+      "In einer Kiste"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

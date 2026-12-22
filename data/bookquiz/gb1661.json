@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What is Holmes' opinion of the woman he refers to in the story?", "choices": ["loves her", "eclipses the whole of her sex", "ignores her completely", "feels no emotion for her"], "answer": 1, "explain": "The woman is more important to Holmes than other women."}, {"type": "mc", "q": "How does Holmes view the softer passions, like love and emotion?", "choices": ["admires them", "feels them strongly", "tries to avoid them", "sees them as distractions"], "answer": 2, "explain": "Holmes avoids softer passions to maintain his logical and precise mind."}, {"type": "mc", "q": "What is the reason Holmes and the woman in the story are not in touch anymore?", "choices": ["they had a falling out", "Holmes got married", "the woman had a scandal", "Holmes was busy with his work"], "answer": 1, "explain": "Holmes' marriage caused a distance between him and the woman."}, {"type": "mc", "q": "What was Holmes' opinion of women in general?", "choices": ["all emotions are abhorrent", "they are admirable", "they were distracting", "they were sensitive"], "answer": 2, "explain": "Holmes avoided softer passions as they could interfere with his balanced reasoning."}, {"type": "mc", "q": "Who did Holmes consider to be the most important woman in his life?", "choices": ["Irene Adler", "Sherlock Holmes", "Sherlock Holmes' wife", "Sherlock Holmes' client"], "answer": 0, "explain": "Irene Adler was the only woman Holmes truly considered in his life."}, {"type": "mc", "q": "What did Holmes find problematic about his marriage?", "choices": ["it was too close to Holmes' work", "it made him focus on home and family", "it gave him too much free time to think", "it made him doubt his reasoning abilities"], "answer": 1, "explain": "Holmes felt his marriage made him focus on his home and family, which took attention away from his work."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who tells the stories about Sherlock Holmes?",
+   "choices": [
+    "Irene Adler",
+    "Dr. Watson",
+    "A policeman"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui raconte les histoires de Sherlock Holmes ?",
+     "choices": [
+      "Irene Adler",
+      "Le docteur Watson",
+      "Un policier"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cuenta las historias de Sherlock Holmes?",
+     "choices": [
+      "Irene Adler",
+      "El doctor Watson",
+      "Un policía"
+     ]
+    },
+    "de": {
+     "q": "Wer erzählt die Geschichten über Sherlock Holmes?",
+     "choices": [
+      "Irene Adler",
+      "Dr. Watson",
+      "Ein Polizist"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "In which street does Holmes live?",
+   "choices": [
+    "Baker Street",
+    "Oxford Street",
+    "Fleet Street"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Dans quelle rue habite Holmes ?",
+     "choices": [
+      "Baker Street",
+      "Oxford Street",
+      "Fleet Street"
+     ]
+    },
+    "es": {
+     "q": "¿En qué calle vive Holmes?",
+     "choices": [
+      "Baker Street",
+      "Oxford Street",
+      "Fleet Street"
+     ]
+    },
+    "de": {
+     "q": "In welcher Straße wohnt Holmes?",
+     "choices": [
+      "Baker Street",
+      "Oxford Street",
+      "Fleet Street"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What must you have to join the Red-Headed League?",
+   "choices": [
+    "A red house",
+    "Red hair",
+    "A red coat"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que faut-il avoir pour entrer dans la Ligue des rouquins ?",
+     "choices": [
+      "Une maison rouge",
+      "Les cheveux roux",
+      "Un manteau rouge"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hay que tener para entrar en la Liga de los Pelirrojos?",
+     "choices": [
+      "Una casa roja",
+      "El pelo rojo",
+      "Un abrigo rojo"
+     ]
+    },
+    "de": {
+     "q": "Was braucht man, um in den Bund der Rothaarigen zu kommen?",
+     "choices": [
+      "Ein rotes Haus",
+      "Rote Haare",
+      "Einen roten Mantel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where is the blue carbuncle jewel found?",
+   "choices": [
+    "In a shoe",
+    "In the river",
+    "Inside a goose"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où trouve-t-on le joyau, l'escarboucle bleue ?",
+     "choices": [
+      "Dans une chaussure",
+      "Dans la rivière",
+      "Dans une oie"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde aparece la joya, el carbunclo azul?",
+     "choices": [
+      "En un zapato",
+      "En el río",
+      "Dentro de un ganso"
+     ]
+    },
+    "de": {
+     "q": "Wo wird das Juwel, der blaue Karfunkel, gefunden?",
+     "choices": [
+      "In einem Schuh",
+      "Im Fluss",
+      "In einer Gans"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is the \"speckled band\"?",
+   "choices": [
+    "A group of thieves",
+    "A snake",
+    "A scarf"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que la « bande mouchetée » ?",
+     "choices": [
+      "Une bande de voleurs",
+      "Un serpent",
+      "Un foulard"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es la «banda de lunares»?",
+     "choices": [
+      "Un grupo de ladrones",
+      "Una serpiente",
+      "Una bufanda"
+     ]
+    },
+    "de": {
+     "q": "Was ist das „gefleckte Band“?",
+     "choices": [
+      "Eine Diebesbande",
+      "Eine Schlange",
+      "Ein Schal"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

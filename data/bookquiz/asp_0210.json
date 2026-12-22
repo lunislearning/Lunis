@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did Tingi and his grandmother do after the soldiers took the cows?", "choices": ["ran away", "hid in a bush", "asked for the cows back"], "answer": 1, "explain": "They hid to avoid the soldiers."}, {"type": "mc", "q": "What did Tingi’s grandmother do to protect him from the soldier who stepped on him?", "choices": ["hid him in a bush", "put him under a leaf", "asked him to stay quiet"], "answer": 1, "explain": "She hid him under the leaves to protect him from the soldier."}, {"type": "mc", "q": "What did Tingi and his grandmother do after the soldiers left?", "choices": ["looked for the cows", "crept home quietly", "went to find the soldiers"], "answer": 1, "explain": "They came out of hiding very quietly."}, {"type": "mc", "q": "How did Tingi's grandmother help him when the soldiers returned?", "choices": ["hid Tingi in a bush", "hid Tingi under the leaves", "hid Tingi in a tree"], "answer": 1, "explain": "Tingi's grandmother hid him under the leaves to protect him from the soldiers."}, {"type": "mc", "q": "What happened when the soldiers came back?", "choices": ["soldiers found Tingi", "soldiers were nice to Tingi", "soldiers hurt Tingi"], "answer": 2, "explain": "One of the soldiers put his foot on Tingi, but he kept quiet."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who did Tingi live with?",
+   "choices": [
+    "His uncle",
+    "His grandmother",
+    "His father"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Avec qui vivait Tingi ?",
+     "choices": [
+      "Avec son oncle",
+      "Avec sa grand-mère",
+      "Avec son père"
+     ]
+    },
+    "es": {
+     "q": "¿Con quién vivía Tingi?",
+     "choices": [
+      "Con su tío",
+      "Con su abuela",
+      "Con su padre"
+     ]
+    },
+    "de": {
+     "q": "Bei wem lebte Tingi?",
+     "choices": [
+      "Bei seinem Onkel",
+      "Bei seiner Großmutter",
+      "Bei seinem Vater"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the soldiers take?",
+   "choices": [
+    "The cows",
+    "The food",
+    "The house"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'ont pris les soldats ?",
+     "choices": [
+      "Les vaches",
+      "La nourriture",
+      "La maison"
+     ]
+    },
+    "es": {
+     "q": "¿Qué se llevaron los soldados?",
+     "choices": [
+      "Las vacas",
+      "La comida",
+      "La casa"
+     ]
+    },
+    "de": {
+     "q": "Was nahmen die Soldaten mit?",
+     "choices": [
+      "Die Kühe",
+      "Das Essen",
+      "Das Haus"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where did Tingi and his grandmother hide?",
+   "choices": [
+    "In a school",
+    "In the river",
+    "In the bush"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où Tingi et sa grand-mère se sont-ils cachés ?",
+     "choices": [
+      "Dans une école",
+      "Dans la rivière",
+      "Dans la brousse"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde se escondieron Tingi y su abuela?",
+     "choices": [
+      "En una escuela",
+      "En el río",
+      "Entre los arbustos"
+     ]
+    },
+    "de": {
+     "q": "Wo versteckten sich Tingi und seine Großmutter?",
+     "choices": [
+      "In einer Schule",
+      "Im Fluss",
+      "Im Busch"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Tingi do when a soldier stepped on him?",
+   "choices": [
+    "He kept quiet",
+    "He shouted",
+    "He ran away"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait Tingi quand un soldat a marché sur lui ?",
+     "choices": [
+      "Il n'a pas fait de bruit",
+      "Il a crié",
+      "Il s'est enfui"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo Tingi cuando un soldado lo pisó?",
+     "choices": [
+      "Se quedó callado",
+      "Gritó",
+      "Salió corriendo"
+     ]
+    },
+    "de": {
+     "q": "Was machte Tingi, als ein Soldat auf ihn trat?",
+     "choices": [
+      "Er blieb still",
+      "Er schrie",
+      "Er lief weg"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did they go home?",
+   "choices": [
+    "On a cow",
+    "Very quietly",
+    "Singing"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment sont-ils rentrés à la maison ?",
+     "choices": [
+      "Sur une vache",
+      "Sans faire de bruit",
+      "En chantant"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo volvieron a casa?",
+     "choices": [
+      "Montados en una vaca",
+      "Muy en silencio",
+      "Cantando"
+     ]
+    },
+    "de": {
+     "q": "Wie gingen sie nach Hause?",
+     "choices": [
+      "Auf einer Kuh",
+      "Ganz leise",
+      "Singend"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

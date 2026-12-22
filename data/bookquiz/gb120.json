@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who tells most of the story?",
+   "choices": [
+    "Long John Silver",
+    "Ben Gunn",
+    "Jim Hawkins"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui raconte la plus grande partie de l'histoire ?",
+     "choices": [
+      "Long John Silver",
+      "Ben Gunn",
+      "Jim Hawkins"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cuenta la mayor parte de la historia?",
+     "choices": [
+      "Long John Silver",
+      "Ben Gunn",
+      "Jim Hawkins"
+     ]
+    },
+    "de": {
+     "q": "Wer erzählt den größten Teil der Geschichte?",
+     "choices": [
+      "Long John Silver",
+      "Ben Gunn",
+      "Jim Hawkins"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is special about Long John Silver?",
+   "choices": [
+    "He cannot speak",
+    "He is very small",
+    "He has only one leg"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Long John Silver a de particulier ?",
+     "choices": [
+      "Il ne peut pas parler",
+      "Il est tout petit",
+      "Il n'a qu'une jambe"
+     ]
+    },
+    "es": {
+     "q": "¿Qué tiene de especial Long John Silver?",
+     "choices": [
+      "No puede hablar",
+      "Es muy bajito",
+      "Solo tiene una pierna"
+     ]
+    },
+    "de": {
+     "q": "Was ist das Besondere an Long John Silver?",
+     "choices": [
+      "Er kann nicht sprechen",
+      "Er ist sehr klein",
+      "Er hat nur ein Bein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where is Jim hiding when he hears the pirates' plan?",
+   "choices": [
+    "In an apple barrel",
+    "Under a bed",
+    "Up a tree"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où Jim est-il caché quand il entend le plan des pirates ?",
+     "choices": [
+      "Dans un tonneau de pommes",
+      "Sous un lit",
+      "Dans un arbre"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde está escondido Jim cuando oye el plan de los piratas?",
+     "choices": [
+      "En un barril de manzanas",
+      "Debajo de una cama",
+      "En un árbol"
+     ]
+    },
+    "de": {
+     "q": "Wo ist Jim versteckt, als er den Plan der Piraten hört?",
+     "choices": [
+      "In einem Apfelfass",
+      "Unter einem Bett",
+      "Auf einem Baum"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What has Ben Gunn been dreaming of?",
+   "choices": [
+    "Cheese",
+    "Cake",
+    "Milk"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "De quoi rêve Ben Gunn ?",
+     "choices": [
+      "De fromage",
+      "De gâteau",
+      "De lait"
+     ]
+    },
+    "es": {
+     "q": "¿Con qué sueña Ben Gunn?",
+     "choices": [
+      "Con queso",
+      "Con pastel",
+      "Con leche"
+     ]
+    },
+    "de": {
+     "q": "Wovon träumt Ben Gunn?",
+     "choices": [
+      "Von Käse",
+      "Von Kuchen",
+      "Von Milch"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What animal does Silver keep?",
+   "choices": [
+    "A parrot",
+    "A monkey",
+    "A dog"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel animal Silver a-t-il ?",
+     "choices": [
+      "Un perroquet",
+      "Un singe",
+      "Un chien"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal tiene Silver?",
+     "choices": [
+      "Un loro",
+      "Un mono",
+      "Un perro"
+     ]
+    },
+    "de": {
+     "q": "Welches Tier hat Silver?",
+     "choices": [
+      "Einen Papagei",
+      "Einen Affen",
+      "Einen Hund"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

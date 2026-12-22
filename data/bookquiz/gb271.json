@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did Black Beauty do while her mother worked in the daytime?", "choices": ["lay down by her side", "run with the colts", "stand by the pond in the shade", "gallop all together round and round the field"], "answer": 0, "explain": "Black Beauty lay close by her mother's side when it was cold."}, {"type": "mc", "q": "Which of these activities did Black Beauty NOT do with her mother and brothers in the meadow?", "choices": ["run by her side", "play with the colts", "stand by the pond", "gallop all together round and round the field"], "answer": 2, "explain": "Black Beauty stood by the pond in the shade of the trees with her mother."}, {"type": "mc", "q": "What did Black Beauty's mother teach her important lesson about the colts in the meadow?", "choices": ["to pay attention and be gentle", "to eat more grass", "to gallop all together", "to play rough"], "answer": 0, "explain": "Black Beauty's mother wanted her to learn to be careful and gentle around the colts."}, {"type": "mc", "q": "What did the colts in the meadow do when they were older?", "choices": ["Play rough and kick each other", "Stay in the meadow all day", "Eat grass and rest all day", "Run around the field as hard as they could"], "answer": 0, "explain": "The colts in the meadow played together but sometimes had rough play."}, {"type": "mc", "q": "Why did Black Beauty stand in the pond on a hot day?", "choices": ["For a drink of water", "To play with the colts", "To rest in the shade", "To cool off in the water"], "answer": 3, "explain": "Black Beauty stood in the pond on a hot day to cool off in the water."}, {"type": "mc", "q": "What did Black Beauty's mother do for a living when she wasn't with the colts?", "choices": ["Work in the fields", "Take care of Black Beauty", "Feed the colts", "Work in the grove"], "answer": 0, "explain": "Black Beauty's mother went out to work in the fields when she wasn't with the colts."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who tells the story?",
+   "choices": [
+    "A groom",
+    "The horse, Black Beauty",
+    "A little girl"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui raconte l'histoire ?",
+     "choices": [
+      "Un palefrenier",
+      "Le cheval, Black Beauty",
+      "Une petite fille"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cuenta la historia?",
+     "choices": [
+      "Un mozo de cuadra",
+      "El caballo, Black Beauty",
+      "Una niña"
+     ]
+    },
+    "de": {
+     "q": "Wer erzählt die Geschichte?",
+     "choices": [
+      "Ein Stallknecht",
+      "Das Pferd Black Beauty",
+      "Ein kleines Mädchen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does Black Beauty refuse to cross the bridge?",
+   "choices": [
+    "The bridge is broken",
+    "He sees a dog",
+    "He is hungry"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Black Beauty refuse-t-il de traverser le pont ?",
+     "choices": [
+      "Le pont est cassé",
+      "Il voit un chien",
+      "Il a faim"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué Black Beauty no quiere cruzar el puente?",
+     "choices": [
+      "El puente está roto",
+      "Ve un perro",
+      "Tiene hambre"
+     ]
+    },
+    "de": {
+     "q": "Warum will Black Beauty nicht über die Brücke gehen?",
+     "choices": [
+      "Die Brücke ist kaputt",
+      "Er sieht einen Hund",
+      "Er hat Hunger"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Ginger?",
+   "choices": [
+    "Another horse",
+    "The farmer's wife",
+    "A cat"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est Ginger ?",
+     "choices": [
+      "Une autre jument",
+      "La femme du fermier",
+      "Un chat"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Ginger?",
+     "choices": [
+      "Otra yegua",
+      "La esposa del granjero",
+      "Un gato"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Ginger?",
+     "choices": [
+      "Ein anderes Pferd",
+      "Die Frau des Bauern",
+      "Eine Katze"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Black Beauty pull for Jerry in London?",
+   "choices": [
+    "A plough",
+    "A boat",
+    "A cab"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que tire Black Beauty pour Jerry à Londres ?",
+     "choices": [
+      "Une charrue",
+      "Un bateau",
+      "Un fiacre"
+     ]
+    },
+    "es": {
+     "q": "¿De qué tira Black Beauty para Jerry en Londres?",
+     "choices": [
+      "De un arado",
+      "De un barco",
+      "De un coche de alquiler"
+     ]
+    },
+    "de": {
+     "q": "Was zieht Black Beauty für Jerry in London?",
+     "choices": [
+      "Einen Pflug",
+      "Ein Boot",
+      "Eine Droschke"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the bearing rein do to horses?",
+   "choices": [
+    "It hurts them",
+    "It feeds them",
+    "It keeps them warm"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que fait la fausse rêne aux chevaux ?",
+     "choices": [
+      "Elle leur fait mal",
+      "Elle les nourrit",
+      "Elle leur tient chaud"
+     ]
+    },
+    "es": {
+     "q": "¿Qué les hace el engalle a los caballos?",
+     "choices": [
+      "Les hace daño",
+      "Los alimenta",
+      "Les da calor"
+     ]
+    },
+    "de": {
+     "q": "Was macht der Aufsatzzügel mit den Pferden?",
+     "choices": [
+      "Er tut ihnen weh",
+      "Er füttert sie",
+      "Er hält sie warm"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What game did Maya and her sister play?", "choices": ["hide-and-seek", "card game", "chess"], "answer": 0, "explain": "Maya and her sister played hide-and-seek."}, {"type": "mc", "q": "Who was upset when Maya forgot her sister's birthday?", "choices": ["Maya's parents", "Maya's sister", "Maya's friend"], "answer": 1, "explain": "Maya's sister was upset because Maya forgot her birthday."}, {"type": "mc", "q": "Why did Maya's sister feel happy at the end?", "choices": ["Because Maya gave her a card", "Because Maya made her a card", "Because Maya helped her look for a card"], "answer": 1, "explain": "Maya made her a card at the end."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What are the two kingdoms called?",
+   "choices": [
+    "North and South",
+    "Fire and Ice",
+    "Dark and Light"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment s'appellent les deux royaumes ?",
+     "choices": [
+      "Nord et Sud",
+      "Feu et Glace",
+      "Ombre et Lumière"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se llaman los dos reinos?",
+     "choices": [
+      "Norte y Sur",
+      "Fuego y Hielo",
+      "Oscuridad y Luz"
+     ]
+    },
+    "de": {
+     "q": "Wie heißen die zwei Königreiche?",
+     "choices": [
+      "Nord und Süd",
+      "Feuer und Eis",
+      "Dunkel und Licht"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What kind of animal is Maya's friend Indigo?",
+   "choices": [
+    "A monkey",
+    "A peacock",
+    "A lion"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel animal est Indigo, l'ami de Maya ?",
+     "choices": [
+      "Un singe",
+      "Un paon",
+      "Un lion"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal es Indigo, el amigo de Maya?",
+     "choices": [
+      "Un mono",
+      "Un pavo real",
+      "Un león"
+     ]
+    },
+    "de": {
+     "q": "Was für ein Tier ist Mayas Freund Indigo?",
+     "choices": [
+      "Ein Affe",
+      "Ein Pfau",
+      "Ein Löwe"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How many heads does the snake Ska have at first?",
+   "choices": [
+    "1",
+    "2",
+    "9"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Combien de têtes le serpent Ska a-t-il au début ?",
+     "choices": [
+      "1",
+      "2",
+      "9"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántas cabezas tiene al principio la serpiente Ska?",
+     "choices": [
+      "1",
+      "2",
+      "9"
+     ]
+    },
+    "de": {
+     "q": "Wie viele Köpfe hat die Schlange Ska am Anfang?",
+     "choices": [
+      "1",
+      "2",
+      "9"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did Sara whisper to her father?", "choices": ["Is it dark inside?", "Are we going home soon?", "Is this the place we're at?"], "answer": 2, "explain": "This is the only place Sara whispers this during the voyage."}, {"type": "mc", "q": "What did Sara often try to make some young officers' wives do?", "choices": ["Laugh at her jokes", "Talk to her about grown-up things", "Play with the Lascars on the deck"], "answer": 1, "explain": "Sara often talked to young officers' wives about the world they belonged to."}, {"type": "mc", "q": "What did Sara think was a puzzling thing about their journey?", "choices": ["The hot deck on the ship", "The strange vehicles they drove", "The differences in the weather and places they visited"], "answer": 2, "explain": "Sara found it confusing to go from India to sea to a new place."}, {"type": "mc", "q": "What did Sara whisper to her father at the end of the voyage?", "choices": ["Is this the place?", "Why are we traveling?", "What is India like?"], "answer": 0, "explain": "Sara was unsure if they had reached their destination."}, {"type": "mc", "q": "How did Sara feel about the journey from Bombay to the new place?", "choices": ["Excited", "Curious", "Annoyed"], "answer": 1, "explain": "Sara found the journey from Bombay to the new place puzzling."}, {"type": "mc", "q": "What did Sara dream about during the voyage?", "choices": ["Children playing on the ship", "Lascars passing silently", "The big ship", "The strange new place"], "answer": 3, "explain": "Sara dreamed about the new place they were about to reach."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who runs the school where Sara lives?",
+   "choices": [
+    "Becky",
+    "Captain Crewe",
+    "Miss Minchin"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui dirige l'école où vit Sara ?",
+     "choices": [
+      "Becky",
+      "Le capitaine Crewe",
+      "Miss Minchin"
+     ]
+    },
+    "es": {
+     "q": "¿Quién dirige la escuela donde vive Sara?",
+     "choices": [
+      "Becky",
+      "El capitán Crewe",
+      "La señorita Minchin"
+     ]
+    },
+    "de": {
+     "q": "Wer leitet die Schule, in der Sara lebt?",
+     "choices": [
+      "Becky",
+      "Hauptmann Crewe",
+      "Miss Minchin"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is Sara's doll called?",
+   "choices": [
+    "Lavinia",
+    "Lottie",
+    "Emily"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment s'appelle la poupée de Sara ?",
+     "choices": [
+      "Lavinia",
+      "Lottie",
+      "Emily"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se llama la muñeca de Sara?",
+     "choices": [
+      "Lavinia",
+      "Lottie",
+      "Emily"
+     ]
+    },
+    "de": {
+     "q": "Wie heißt Saras Puppe?",
+     "choices": [
+      "Lavinia",
+      "Lottie",
+      "Emily"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What happens to Sara after her father dies?",
+   "choices": [
+    "She becomes a teacher",
+    "She goes back to India",
+    "She must work as a servant"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'arrive-t-il à Sara après la mort de son père ?",
+     "choices": [
+      "Elle devient professeure",
+      "Elle retourne en Inde",
+      "Elle doit travailler comme servante"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le pasa a Sara tras la muerte de su padre?",
+     "choices": [
+      "Se hace maestra",
+      "Vuelve a la India",
+      "Tiene que trabajar como sirvienta"
+     ]
+    },
+    "de": {
+     "q": "Was geschieht mit Sara nach dem Tod ihres Vaters?",
+     "choices": [
+      "Sie wird Lehrerin",
+      "Sie kehrt nach Indien zurück",
+      "Sie muss als Dienstmädchen arbeiten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where does Sara sleep then?",
+   "choices": [
+    "In the kitchen",
+    "In the attic",
+    "In the garden"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où Sara dort-elle alors ?",
+     "choices": [
+      "Dans la cuisine",
+      "Au grenier",
+      "Dans le jardin"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde duerme Sara entonces?",
+     "choices": [
+      "En la cocina",
+      "En el desván",
+      "En el jardín"
+     ]
+    },
+    "de": {
+     "q": "Wo schläft Sara dann?",
+     "choices": [
+      "In der Küche",
+      "Auf dem Dachboden",
+      "Im Garten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animal comes to Sara's room over the roof?",
+   "choices": [
+    "A monkey",
+    "A cat",
+    "An owl"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel animal arrive par le toit dans la chambre de Sara ?",
+     "choices": [
+      "Un singe",
+      "Un chat",
+      "Un hibou"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal llega por el tejado al cuarto de Sara?",
+     "choices": [
+      "Un mono",
+      "Un gato",
+      "Un búho"
+     ]
+    },
+    "de": {
+     "q": "Welches Tier kommt über das Dach in Saras Zimmer?",
+     "choices": [
+      "Ein Affe",
+      "Eine Katze",
+      "Eine Eule"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

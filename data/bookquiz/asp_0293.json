@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Which activity does the narrator like the most?", "choices": ["reading", "walking", "washing", "listening"], "answer": 3, "explain": "The narrator likes listening to stories the most."}, {"type": "mc", "q": "What activity does the narrator prefer to do with a friend?", "choices": ["skipping", "eating", "writing", "walking"], "answer": 0, "explain": "The narrator enjoys skipping more with a friend."}, {"type": "mc", "q": "Which activity does the narrator do alone?", "choices": ["eating", "writing", "washing", "skipping alone"], "answer": 3, "explain": "The narrator skips alone at times."}, {"type": "mc", "q": "What does the child like to do alone?", "choices": ["skip", "read", "write", "wash dishes"], "answer": 0, "explain": "Skipping is mentioned as something the child does alone."}, {"type": "mc", "q": "What does the child like to do with friends?", "choices": ["skip", "read", "write", "walk in the field"], "answer": 0, "explain": "Skipping is mentioned as something the child does with friends."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who does the child skip with?",
+   "choices": [
+    "Grandfather",
+    "A dog",
+    "A friend"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec qui l'enfant saute-t-il à la corde ?",
+     "choices": [
+      "Avec son grand-père",
+      "Avec un chien",
+      "Avec un ami"
+     ]
+    },
+    "es": {
+     "q": "¿Con quién salta la cuerda el niño?",
+     "choices": [
+      "Con su abuelo",
+      "Con un perro",
+      "Con un amigo"
+     ]
+    },
+    "de": {
+     "q": "Mit wem hüpft das Kind Seil?",
+     "choices": [
+      "Mit dem Großvater",
+      "Mit einem Hund",
+      "Mit einem Freund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does the child help at home?",
+   "choices": [
+    "By sweeping",
+    "By washing dishes",
+    "By cooking"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment l'enfant aide-t-il à la maison ?",
+     "choices": [
+      "En balayant",
+      "En faisant la vaisselle",
+      "En cuisinant"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo ayuda el niño en casa?",
+     "choices": [
+      "Barriendo",
+      "Lavando los platos",
+      "Cocinando"
+     ]
+    },
+    "de": {
+     "q": "Wie hilft das Kind zu Hause?",
+     "choices": [
+      "Es fegt",
+      "Es wäscht ab",
+      "Es kocht"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does the child write big letters?",
+   "choices": [
+    "They are easy to read",
+    "The paper is big",
+    "The teacher is angry"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi l'enfant écrit-il de grandes lettres ?",
+     "choices": [
+      "Elles sont faciles à lire",
+      "La feuille est grande",
+      "Le maître est fâché"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué el niño escribe letras grandes?",
+     "choices": [
+      "Son fáciles de leer",
+      "El papel es grande",
+      "El maestro está enojado"
+     ]
+    },
+    "de": {
+     "q": "Warum schreibt das Kind große Buchstaben?",
+     "choices": [
+      "Sie sind leicht zu lesen",
+      "Das Papier ist groß",
+      "Der Lehrer ist böse"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the child enjoy eating?",
+   "choices": [
+    "Cake",
+    "Soup",
+    "Different fruits"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que l'enfant aime manger ?",
+     "choices": [
+      "Du gâteau",
+      "De la soupe",
+      "Différents fruits"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta comer al niño?",
+     "choices": [
+      "Pastel",
+      "Sopa",
+      "Frutas distintas"
+     ]
+    },
+    "de": {
+     "q": "Was isst das Kind gern?",
+     "choices": [
+      "Kuchen",
+      "Suppe",
+      "Verschiedenes Obst"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Whose stories does the child listen to?",
+   "choices": [
+    "Mother's",
+    "Grandfather's",
+    "The teacher's"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "De qui l'enfant écoute-t-il les histoires ?",
+     "choices": [
+      "De sa mère",
+      "De son grand-père",
+      "De son maître d'école"
+     ]
+    },
+    "es": {
+     "q": "¿Quién le cuenta historias al niño?",
+     "choices": [
+      "Su madre",
+      "Su abuelo",
+      "Su maestro"
+     ]
+    },
+    "de": {
+     "q": "Wessen Geschichten hört das Kind gern?",
+     "choices": [
+      "Die der Mutter",
+      "Die des Großvaters",
+      "Die des Lehrers"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

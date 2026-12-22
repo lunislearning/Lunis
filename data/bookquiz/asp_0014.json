@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Norah do with her doll after finding it?", "choices": ["laughed loudly", "hugged her doll", "danced"], "answer": 2, "explain": "Norah was very happy after finding her doll."}, {"type": "mc", "q": "How did Norah's mother feel when she gave Selah back to Norah?", "choices": ["happy", "sad", "angry"], "answer": 0, "explain": "Norah's mother gave Selah back to Norah to make her happy."}, {"type": "mc", "q": "What did Norah do every night?", "choices": ["played with her doll", "ate snacks", "slept with her doll"], "answer": 2, "explain": "Norah slept with her doll every night."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is Selah?",
+   "choices": [
+    "Norah's sister",
+    "Norah's cat",
+    "Norah's doll"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui est Selah ?",
+     "choices": [
+      "La sœur de Norah",
+      "Le chat de Norah",
+      "La poupée de Norah"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Selah?",
+     "choices": [
+      "La hermana de Norah",
+      "La gata de Norah",
+      "La muñeca de Norah"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Selah?",
+     "choices": [
+      "Norahs Schwester",
+      "Norahs Katze",
+      "Norahs Puppe"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why could Norah not find Selah?",
+   "choices": [
+    "A dog took Selah",
+    "Norah left Selah at school",
+    "Her mother took Selah to wash her"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Norah ne trouvait-elle pas Selah ?",
+     "choices": [
+      "Un chien l'avait prise",
+      "Norah l'avait laissée à l'école",
+      "Sa mère l'avait prise pour la laver"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué Norah no encontraba a Selah?",
+     "choices": [
+      "Un perro se la llevó",
+      "Norah la dejó en la escuela",
+      "Su madre se la llevó para lavarla"
+     ]
+    },
+    "de": {
+     "q": "Warum konnte Norah Selah nicht finden?",
+     "choices": [
+      "Ein Hund hatte Selah geholt",
+      "Norah hatte Selah in der Schule gelassen",
+      "Ihre Mutter hatte Selah zum Waschen geholt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did Norah feel when she got Selah back?",
+   "choices": [
+    "Tired",
+    "Very happy",
+    "Angry"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment se sentait Norah quand elle a retrouvé Selah ?",
+     "choices": [
+      "Fatiguée",
+      "Très heureuse",
+      "Fâchée"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se sintió Norah cuando recuperó a Selah?",
+     "choices": [
+      "Cansada",
+      "Muy feliz",
+      "Enojada"
+     ]
+    },
+    "de": {
+     "q": "Wie fühlte sich Norah, als sie Selah zurückbekam?",
+     "choices": [
+      "Müde",
+      "Sehr glücklich",
+      "Wütend"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

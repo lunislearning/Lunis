@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the monkey do?", "choices": ["ate up the fruits", "play with the fruits", "run away from the fruits"], "answer": 0, "explain": "The monkey ate the fruits first, then the cat ate them later."}, {"type": "mc", "q": "Where did the cat eat the fruits?", "choices": ["the garden", "the window", "the kitchen"], "answer": 0, "explain": "The cat ate the fruits in the garden, not through the window or in the kitchen."}, {"type": "mc", "q": "Who was sneaking through the window?", "choices": ["the cat", "the granny", "the monkey"], "answer": 2, "explain": "The monkey sneaked through the window to eat the fruits, not the cat or the granny."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How did the monkey get into the house?",
+   "choices": [
+    "Down the chimney",
+    "Through the window",
+    "Through the door"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment le singe est-il entré dans la maison ?",
+     "choices": [
+      "Par la cheminée",
+      "Par la fenêtre",
+      "Par la porte"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo entró el mono en la casa?",
+     "choices": [
+      "Por la chimenea",
+      "Por la ventana",
+      "Por la puerta"
+     ]
+    },
+    "de": {
+     "q": "Wie kam der Affe ins Haus?",
+     "choices": [
+      "Durch den Schornstein",
+      "Durch das Fenster",
+      "Durch die Tür"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the monkey eat?",
+   "choices": [
+    "Fish",
+    "Bread",
+    "Fruits"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a mangé le singe ?",
+     "choices": [
+      "Du poisson",
+      "Du pain",
+      "Des fruits"
+     ]
+    },
+    "es": {
+     "q": "¿Qué comió el mono?",
+     "choices": [
+      "Pescado",
+      "Pan",
+      "Fruta"
+     ]
+    },
+    "de": {
+     "q": "Was hat der Affe gefressen?",
+     "choices": [
+      "Fisch",
+      "Brot",
+      "Obst"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where did the cat eat?",
+   "choices": [
+    "In the garden",
+    "On the roof",
+    "In the kitchen"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où le chat a-t-il mangé ?",
+     "choices": [
+      "Dans le jardin",
+      "Sur le toit",
+      "Dans la cuisine"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde comió el gato?",
+     "choices": [
+      "En el jardín",
+      "En el tejado",
+      "En la cocina"
+     ]
+    },
+    "de": {
+     "q": "Wo hat die Katze gefressen?",
+     "choices": [
+      "Im Garten",
+      "Auf dem Dach",
+      "In der Küche"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

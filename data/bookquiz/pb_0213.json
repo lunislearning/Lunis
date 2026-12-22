@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the cat do to Kalaywani's test paper?", "choices": ["ate it", "tore it", "hid it", "threw it"], "answer": 1, "explain": "The cat tore the test paper and threw it."}, {"type": "mc", "q": "Who asked the question in the class?", "choices": ["Kalaywani", "The teacher", "The cat", "The principal"], "answer": 1, "explain": "The teacher asked the question on Maths."}, {"type": "mc", "q": "What did Kalaywani do when told he didn't know the answer?", "choices": ["ran away", "shook his head", "gave up", "told a joke"], "answer": 2, "explain": "Kalaywani told the teacher he didn't know the answer."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What was the teacher's question about?",
+   "choices": [
+    "Animals",
+    "Maths",
+    "Music"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Sur quoi portait la question du professeur ?",
+     "choices": [
+      "Les animaux",
+      "Les maths",
+      "La musique"
+     ]
+    },
+    "es": {
+     "q": "¿De qué era la pregunta del maestro?",
+     "choices": [
+      "De animales",
+      "De matemáticas",
+      "De música"
+     ]
+    },
+    "de": {
+     "q": "Worum ging es bei der Frage des Lehrers?",
+     "choices": [
+      "Um Tiere",
+      "Um Mathe",
+      "Um Musik"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the cat tear?",
+   "choices": [
+    "A shirt",
+    "The test paper",
+    "A school bag"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le chat a déchiré ?",
+     "choices": [
+      "Une chemise",
+      "La feuille de contrôle",
+      "Un cartable"
+     ]
+    },
+    "es": {
+     "q": "¿Qué rompió el gato?",
+     "choices": [
+      "Una camisa",
+      "La hoja del examen",
+      "Una mochila"
+     ]
+    },
+    "de": {
+     "q": "Was hat die Katze zerrissen?",
+     "choices": [
+      "Ein Hemd",
+      "Das Testblatt",
+      "Eine Schultasche"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "When must the answer be brought?",
+   "choices": [
+    "Next month",
+    "On Sunday",
+    "Tomorrow"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quand faut-il apporter la réponse ?",
+     "choices": [
+      "Le mois prochain",
+      "Dimanche",
+      "Demain"
+     ]
+    },
+    "es": {
+     "q": "¿Cuándo hay que llevar la respuesta?",
+     "choices": [
+      "El mes que viene",
+      "El domingo",
+      "Mañana"
+     ]
+    },
+    "de": {
+     "q": "Wann soll die Antwort mitgebracht werden?",
+     "choices": [
+      "Nächsten Monat",
+      "Am Sonntag",
+      "Morgen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

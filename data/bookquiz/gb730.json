@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What place in the town was birthed in for Oliver Twist?", "choices": ["workhouse", "church", "market", "hospital"], "answer": 0, "explain": "Oliver Twist was born in a workhouse in the town."}, {"type": "mc", "q": "Why was it uncertain if Oliver Twist would survive?", "choices": ["his birthplace", "his parents", "his name", "his health"], "answer": 3, "explain": "Oliver was in doubt if he would survive due to his health."}, {"type": "mc", "q": "What was the reason for the birth being of considerable doubt?", "choices": ["health", "parents", "birthplace", "name"], "answer": 0, "explain": "The birth of Oliver Twist was of considerable doubt due to his fragile health."}, {"type": "mc", "q": "What was the reason the author refrained from mentioning the town's name?", "choices": ["to make it more interesting", "to avoid confusion", "to protect privacy", "to focus on the story"], "answer": 2, "explain": "The author wanted to keep the town's identity private."}, {"type": "mc", "q": "What did the parish surgeon doubt about Oliver Twist's survival?", "choices": ["the town's safety", "his parents' health", "his own health", "whether he would receive a name"], "answer": 3, "explain": "There was a doubt about if Oliver would survive and get a name."}, {"type": "mc", "q": "Why is Oliver Twist considered the best thing that could have happened to him?", "choices": ["he was born in a workhouse", "he was healthy from birth", "he had a loving family", "he was given a good education"], "answer": 0, "explain": "Being born in a workhouse was the best thing for Oliver in this context."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where is Oliver born?",
+   "choices": [
+    "On a ship",
+    "In a workhouse",
+    "In a palace"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où naît Oliver ?",
+     "choices": [
+      "Sur un bateau",
+      "Dans un hospice pour pauvres",
+      "Dans un palais"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde nace Oliver?",
+     "choices": [
+      "En un barco",
+      "En un asilo para pobres",
+      "En un palacio"
+     ]
+    },
+    "de": {
+     "q": "Wo wird Oliver geboren?",
+     "choices": [
+      "Auf einem Schiff",
+      "In einem Armenhaus",
+      "In einem Palast"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Oliver famously ask for?",
+   "choices": [
+    "More food",
+    "A book",
+    "A new bed"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que demande Oliver, dans une scène célèbre ?",
+     "choices": [
+      "Encore à manger",
+      "Un livre",
+      "Un nouveau lit"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pide Oliver en una escena famosa?",
+     "choices": [
+      "Más comida",
+      "Un libro",
+      "Una cama nueva"
+     ]
+    },
+    "de": {
+     "q": "Worum bittet Oliver in einer berühmten Szene?",
+     "choices": [
+      "Um mehr Essen",
+      "Um ein Buch",
+      "Um ein neues Bett"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Fagin teach the boys?",
+   "choices": [
+    "To read",
+    "To make shoes",
+    "To pick pockets"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'apprend Fagin aux garçons ?",
+     "choices": [
+      "À lire",
+      "À faire des chaussures",
+      "À voler dans les poches"
+     ]
+    },
+    "es": {
+     "q": "¿Qué les enseña Fagin a los niños?",
+     "choices": [
+      "A leer",
+      "A hacer zapatos",
+      "A robar de los bolsillos"
+     ]
+    },
+    "de": {
+     "q": "Was bringt Fagin den Jungen bei?",
+     "choices": [
+      "Lesen",
+      "Schuhe machen",
+      "Taschendiebstahl"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who takes Oliver to Fagin?",
+   "choices": [
+    "Mr. Bumble",
+    "The Artful Dodger",
+    "Mr. Brownlow"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui amène Oliver chez Fagin ?",
+     "choices": [
+      "M. Bumble",
+      "Artful Dodger",
+      "M. Brownlow"
+     ]
+    },
+    "es": {
+     "q": "¿Quién lleva a Oliver con Fagin?",
+     "choices": [
+      "El señor Bumble",
+      "Artful Dodger",
+      "El señor Brownlow"
+     ]
+    },
+    "de": {
+     "q": "Wer bringt Oliver zu Fagin?",
+     "choices": [
+      "Mr. Bumble",
+      "Artful Dodger",
+      "Mr. Brownlow"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who gives Oliver a home at the end?",
+   "choices": [
+    "Mr. Brownlow",
+    "Bill Sikes",
+    "Fagin"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui offre un foyer à Oliver à la fin ?",
+     "choices": [
+      "M. Brownlow",
+      "Bill Sikes",
+      "Fagin"
+     ]
+    },
+    "es": {
+     "q": "¿Quién le da un hogar a Oliver al final?",
+     "choices": [
+      "El señor Brownlow",
+      "Bill Sikes",
+      "Fagin"
+     ]
+    },
+    "de": {
+     "q": "Wer gibt Oliver am Ende ein Zuhause?",
+     "choices": [
+      "Mr. Brownlow",
+      "Bill Sikes",
+      "Fagin"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

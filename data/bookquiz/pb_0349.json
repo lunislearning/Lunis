@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What was Chulli's reaction when he saw the cow on the tracks?", "choices": ["frightened", "excited", "happy"], "answer": 0, "explain": "Chulli got scared when he saw the cow."}, {"type": "mc", "q": "Why was Chulli fascinated with cows?", "choices": ["because they were colorful", "because they were smart", "because they were gentle"], "answer": 2, "explain": "Chulli was fascinated with cows because they were gentle."}, {"type": "mc", "q": "How did Chulli feel before seeing the cow on the tracks?", "choices": ["scared", "happy", "excited"], "answer": 0, "explain": "Chulli was shy before he saw the cow."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is Chulli?",
+   "choices": [
+    "A boy",
+    "A cow",
+    "A train"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Chulli ?",
+     "choices": [
+      "Un garçon",
+      "Une vache",
+      "Un train"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es Chulli?",
+     "choices": [
+      "Un niño",
+      "Una vaca",
+      "Un tren"
+     ]
+    },
+    "de": {
+     "q": "Was ist Chulli?",
+     "choices": [
+      "Ein Junge",
+      "Eine Kuh",
+      "Ein Zug"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What was Chulli like?",
+   "choices": [
+    "Very lazy",
+    "Very angry",
+    "Very shy"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment était Chulli ?",
+     "choices": [
+      "Très paresseux",
+      "Très fâché",
+      "Très timide"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo era Chulli?",
+     "choices": [
+      "Muy perezoso",
+      "Muy enojón",
+      "Muy tímido"
+     ]
+    },
+    "de": {
+     "q": "Wie war Chulli?",
+     "choices": [
+      "Sehr faul",
+      "Sehr wütend",
+      "Sehr schüchtern"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What scared Chulli?",
+   "choices": [
+    "A dark tunnel",
+    "A cow on the tracks",
+    "A loud noise"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui a fait peur à Chulli ?",
+     "choices": [
+      "Un tunnel sombre",
+      "Une vache sur les rails",
+      "Un grand bruit"
+     ]
+    },
+    "es": {
+     "q": "¿Qué asustó a Chulli?",
+     "choices": [
+      "Un túnel oscuro",
+      "Una vaca en las vías",
+      "Un ruido fuerte"
+     ]
+    },
+    "de": {
+     "q": "Was machte Chulli Angst?",
+     "choices": [
+      "Ein dunkler Tunnel",
+      "Eine Kuh auf den Gleisen",
+      "Ein lautes Geräusch"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

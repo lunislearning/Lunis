@@ -1,0 +1,1613 @@
+{
+ "fr": {
+  "topics": {
+   "Addition & subtraction concepts": "Addition et soustraction",
+   "Area & perimeter": "Aire et périmètre",
+   "Counting & comparing numbers": "Compter et comparer les nombres",
+   "Decimals": "Nombres décimaux",
+   "Exponents, roots & scientific notation": "Puissances, racines et notation scientifique",
+   "Expressions & equations": "Expressions et équations",
+   "Factors & multiples": "Diviseurs et multiples",
+   "Fractions concepts": "Fractions",
+   "Functions": "Fonctions",
+   "Geometry & shapes": "Géométrie et formes",
+   "Linear equations & slope": "Équations linéaires et pente",
+   "Measurement, data, time & money": "Mesures, données, heure et monnaie",
+   "Multi-digit multiplication & division": "Multiplication et division à plusieurs chiffres",
+   "Multiplication & division concepts": "Multiplication et division",
+   "Negative numbers & integers": "Nombres négatifs et entiers relatifs",
+   "Operations & order of operations": "Opérations et priorités de calcul",
+   "Percentages": "Pourcentages",
+   "Place value (tens, hundreds)": "Valeur des chiffres (dizaines, centaines)",
+   "Proportional relationships": "Proportionnalité",
+   "Ratios & rates": "Rapports et taux",
+   "Statistics & probability": "Statistiques et probabilités",
+   "The coordinate plane": "Le repère du plan",
+   "Volume & measurement": "Volumes et mesures"
+  },
+  "lessons": {
+   "CO1": {
+    "title": "Comparer des quantités d'objets",
+    "note": "6 est plus grand que 4, donc la boîte de 6 pommes en contient plus."
+   },
+   "CO2": {
+    "title": "Comparer de petits nombres sur la droite numérique",
+    "note": "Sur une droite numérique, les nombres deviennent plus grands quand on va vers la droite."
+   },
+   "CO3": {
+    "title": "Compter dans l'ordre",
+    "note": "Après 8 vient 9."
+   },
+   "CO4": {
+    "title": "Compter avec de petits nombres",
+    "note": "Il y a 3 pommes."
+   },
+   "CO5": {
+    "title": "Nombres manquants entre 0 et 120",
+    "note": "Après 11 vient 12."
+   },
+   "CO6": {
+    "title": "Tableau de nombres",
+    "note": "Descendre d'une ligne ajoute 10, car chaque ligne contient dix nombres."
+   },
+   "PV1": {
+    "title": "Comparer des nombres entiers",
+    "note": "52 a 5 dizaines et 25 a 2 dizaines. 5 dizaines, c'est plus, donc 52 est plus grand."
+   },
+   "PV2": {
+    "title": "Les symboles plus grand que et plus petit que",
+    "note": "> veut dire « plus grand que ». Le côté ouvert est tourné vers le plus grand nombre."
+   },
+   "PV3": {
+    "title": "Introduction à la valeur des chiffres",
+    "note": "Dans 34, le 3 est à la place des dizaines : il vaut 3 dizaines = 30."
+   },
+   "PV4": {
+    "title": "Valeur des chiffres : l'exemple de 25",
+    "note": "25 = 2 dizaines (20) + 5 unités (5)."
+   },
+   "PV5": {
+    "title": "Les nombres de 11 à 19 comme sommes avec 10",
+    "note": "13 = 10 + 3."
+   },
+   "AS1": {
+    "title": "Ajouter 1 ou ajouter 10",
+    "note": "Ajouter 10 à 23 donne 33 : le chiffre des dizaines augmente de 1."
+   },
+   "AS2": {
+    "title": "Additionner en passant d'abord par 10",
+    "note": "8 + 2 = 10, puis ajoute les 3 qui restent pour faire 13."
+   },
+   "AS3": {
+    "title": "Ajouter dix ou cent",
+    "note": "345 + 100 = 445."
+   },
+   "AS4": {
+    "title": "Additionner et soustraire sur la droite numérique",
+    "note": "Quand on ajoute, on va à droite (plus grand) ; quand on soustrait, on va à gauche (plus petit)."
+   },
+   "AS5": {
+    "title": "Additions et soustractions jusqu'à 10",
+    "note": "7 - 2 = 5."
+   },
+   "AS6": {
+    "title": "Additionner avec des groupes de 10 et de 100",
+    "note": "200 + 30 + 4 = 234."
+   },
+   "AS7": {
+    "title": "Introduction : additionner avec des groupes de 10",
+    "note": "3 dizaines + 4 dizaines = 7 dizaines = 70."
+   },
+   "AS8": {
+    "title": "Addition avec retenue",
+    "note": "12 = 1 dizaine + 2 unités : on écrit 2 et on retient 1 dizaine."
+   },
+   "AS9": {
+    "title": "Décomposer des additions à 2 chiffres",
+    "note": "30 + 7 = 37."
+   },
+   "AS10": {
+    "title": "Décomposer des additions à 3 chiffres",
+    "note": "100 + 100 = 200 ; ajoute ensuite les dizaines et les unités."
+   },
+   "AS11": {
+    "title": "Exemples pour compter de dix en dix",
+    "note": "Après 30 vient 40 quand on compte de dix en dix."
+   },
+   "AS12": {
+    "title": "Le signe égal",
+    "note": "= veut dire que les deux côtés ont la même valeur, comme une balance en équilibre."
+   },
+   "AS13": {
+    "title": "Introduction à l'addition",
+    "note": "Additionner, c'est réunir des groupes pour trouver le total."
+   },
+   "AS14": {
+    "title": "Introduction à la soustraction",
+    "note": "Soustraire, c'est enlever, ou trouver combien il en reste."
+   },
+   "AS15": {
+    "title": "Faire 5",
+    "note": "4 + 1 = 5."
+   },
+   "AS16": {
+    "title": "Nombres manquants dans les additions et les soustractions",
+    "note": "4 + 3 = 7, donc le nombre manquant est 4."
+   },
+   "AS17": {
+    "title": "Le lien entre addition et soustraction",
+    "note": "Elles vont ensemble : si 3 + 4 = 7, alors 7 - 4 = 3."
+   },
+   "AS18": {
+    "title": "Exemple d'addition répétée",
+    "note": "Il y a quatre fois le nombre 3, donc 4 groupes de 3 = 12."
+   },
+   "AS19": {
+    "title": "Exemple pour compter de 5 en 5",
+    "note": "Après 15 vient 20 quand on compte de cinq en cinq."
+   },
+   "AS20": {
+    "title": "Stratégies pour additionner des nombres à 2 chiffres",
+    "note": "Ajoute les dizaines (20 + 30 = 50), ajoute les unités (8 + 4 = 12), puis réunis le tout : 62."
+   },
+   "AS21": {
+    "title": "Soustraire 1 ou soustraire 10",
+    "note": "56 - 10 = 46."
+   },
+   "AS22": {
+    "title": "Soustraire dix ou cent",
+    "note": "530 - 100 = 430."
+   },
+   "AS23": {
+    "title": "Soustraction avec retenue",
+    "note": "Prends 1 dizaine : 32 devient 2 dizaines + 12 unités ; 12 - 7 = 5, donc la réponse est 25."
+   },
+   "AS24": {
+    "title": "Comprendre la valeur des chiffres en ajoutant des unités",
+    "note": "11 contient une dizaine, qui passe à la place des dizaines."
+   },
+   "AS25": {
+    "title": "Comprendre la valeur des chiffres en soustrayant des dizaines",
+    "note": "7 dizaines - 3 dizaines = 4 dizaines = 40."
+   },
+   "AS26": {
+    "title": "Comprendre la valeur des chiffres en ajoutant des dizaines",
+    "note": "4 dizaines + 2 dizaines = 6 dizaines = 60."
+   },
+   "AS27": {
+    "title": "Comprendre la valeur des chiffres en soustrayant des unités",
+    "note": "8 unités - 3 unités = 5 unités, donc 45."
+   },
+   "MD1": {
+    "title": "Comparer des longueurs",
+    "note": "Aligne une extrémité de chaque objet pour mesurer à partir du même point."
+   },
+   "MD2": {
+    "title": "Compter des pièces américaines",
+    "note": "Un « dime » vaut 10 cents."
+   },
+   "MD3": {
+    "title": "Estimer des longueurs",
+    "note": "Estimer, c'est donner une réponse raisonnable, proche de la vraie mesure."
+   },
+   "MD4": {
+    "title": "Introduction aux diagrammes à points",
+    "note": "Chaque X représente un objet ; plus la colonne est haute, plus il y en a."
+   },
+   "MD5": {
+    "title": "Mesurer des longueurs avec différentes unités",
+    "note": "Il faut plus de petites unités (des trombones) pour couvrir la même longueur."
+   },
+   "MD6": {
+    "title": "Pictogrammes",
+    "note": "Chaque image représente une quantité ; compte les images pour lire le graphique."
+   },
+   "MD7": {
+    "title": "Lire l'heure : exemple d'exercice 1",
+    "note": "La petite aiguille montre les heures ; la grande aiguille montre les minutes."
+   },
+   "GE1": {
+    "title": "Parts égales de cercles et de rectangles",
+    "note": "Des parts égales ont toutes la même taille."
+   },
+   "GE2": {
+    "title": "Demis et quarts",
+    "note": "S'il y a 2 parts égales, chacune est un demi."
+   },
+   "GE3": {
+    "title": "Introduction aux types de quadrilatères",
+    "note": "Un quadrilatère a 4 côtés, comme les carrés et les rectangles."
+   },
+   "GE4": {
+    "title": "Reconnaître les formes",
+    "note": "Un triangle a 3 côtés et 3 coins."
+   },
+   "MU1": {
+    "title": "Exemples : le lien entre multiplication et division",
+    "note": "Elles vont ensemble : si 3 × 4 = 12, alors 12 divisé par 4 = 3."
+   },
+   "MU2": {
+    "title": "Introduction à la multiplication",
+    "note": "3 × 4 veut dire 3 groupes de 4, ce qui fait 12."
+   },
+   "MU3": {
+    "title": "Mieux comprendre la multiplication",
+    "note": "5 × 2 = cinq groupes de 2 = 2 + 2 + 2 + 2 + 2 = 10."
+   },
+   "MU4": {
+    "title": "La multiplication comme des groupes d'objets",
+    "note": "4 groupes de 2 = 4 × 2 = 8 pommes."
+   },
+   "MU5": {
+    "title": "Stratégies de multiplication",
+    "note": "Compte de 5 en 5 : 5, 10, 15, 20, 25, 30, donc 6 × 5 = 30."
+   },
+   "MU6": {
+    "title": "Multiplier par des multiples de 10",
+    "note": "3 × 2 = 6, puis fois dix = 60."
+   },
+   "MU7": {
+    "title": "Les régularités dans une table de multiplication",
+    "note": "Les multiples de 10 se terminent tous par 0."
+   },
+   "MU8": {
+    "title": "L'idée de la division",
+    "note": "12 divisé par 3 = partager 12 en 3 groupes égaux de 4."
+   },
+   "FR1": {
+    "title": "Comparer des fractions avec des dessins et la droite numérique",
+    "note": "Les demis sont plus grands que les quarts, donc 1/2 est plus grand que 1/4."
+   },
+   "FR2": {
+    "title": "Différentes façons d'écrire 1 sous forme de fraction",
+    "note": "Quand le numérateur est égal au dénominateur (4/4), on a un entier."
+   },
+   "FR3": {
+    "title": "Modèles de fractions équivalentes",
+    "note": "2/4 couvre la même quantité que 1/2, donc ces fractions sont équivalentes."
+   },
+   "FR4": {
+    "title": "Les bases des fractions",
+    "note": "1 part sur 4 parts égales = 1/4."
+   },
+   "FR5": {
+    "title": "Les fractions sur la droite numérique",
+    "note": "La première marque est à 1/4 du chemin entre 0 et 1."
+   },
+   "FR6": {
+    "title": "Plus d'une part égale",
+    "note": "3 parts coloriées sur 4 parts égales = 3/4."
+   },
+   "FR7": {
+    "title": "Numérateur et dénominateur d'une fraction",
+    "note": "Le dénominateur est le nombre du bas (5) : le nombre total de parts égales."
+   },
+   "FR8": {
+    "title": "Les nombres entiers sous forme de fractions",
+    "note": "3 = 3/1, c'est-à-dire 3 entiers."
+   },
+   "AP1": {
+    "title": "Introduction à l'aire et aux carrés unités",
+    "note": "L'aire est le nombre de carrés unités qui remplissent l'intérieur d'une forme."
+   },
+   "AP2": {
+    "title": "Introduction au périmètre",
+    "note": "Le périmètre est la longueur totale du tour d'une forme."
+   },
+   "MA1": {
+    "title": "Multiplier des nombres à 2 chiffres",
+    "note": "Décompose chaque nombre en dizaines et en unités, multiplie les parties, puis additionne les produits partiels. Exemple : 24 × 13 = (24 × 10) + (24 × 3) = 240 + 72 = 312."
+   },
+   "MA2": {
+    "title": "Introduction à la division posée",
+    "note": "La division posée découpe une grande division en étapes : diviser, multiplier, soustraire, abaisser, puis recommencer. Elle montre combien de fois un nombre entre dans un autre, parfois avec un reste."
+   },
+   "MA3": {
+    "title": "Comparer avec la multiplication",
+    "note": "Comparer avec la multiplication, c'est demander « combien de fois plus ? ». Si une quantité est 4 fois plus grande qu'une autre, on multiplie. 24 est 4 fois plus grand que 6, car 6 × 4 = 24."
+   },
+   "FM1": {
+    "title": "Trouver les diviseurs et les multiples",
+    "note": "Un diviseur partage un nombre exactement, sans reste ; un multiple s'obtient en multipliant un nombre par 1, 2, 3, etc. Diviseurs de 12 : 1, 2, 3, 4, 6, 12. Multiples de 3 : 3, 6, 9, 12, 15."
+   },
+   "FM2": {
+    "title": "Nombres premiers et nombres composés",
+    "note": "Un nombre premier a exactement deux diviseurs : 1 et lui-même (comme 2, 3, 5, 7, 11). Un nombre composé en a plus de deux (comme 4, 6, 8, 9). Le nombre 1 n'est ni premier ni composé."
+   },
+   "FR9": {
+    "title": "Introduction aux fractions équivalentes",
+    "note": "Des fractions équivalentes représentent la même quantité avec des nombres différents. Pour en trouver, multiplie (ou divise) le haut et le bas par le même nombre. 1/2 = 2/4 = 3/6."
+   },
+   "FR10": {
+    "title": "Comparer des fractions de dénominateurs différents",
+    "note": "Pour comparer des fractions de dénominateurs différents, donne-leur un dénominateur commun (ou compare-les à un repère comme 1/2), puis compare les numérateurs. Avec des parts de même taille, on voit laquelle est la plus grande."
+   },
+   "FR11": {
+    "title": "Additionner des fractions de même dénominateur",
+    "note": "Pour additionner ou soustraire des fractions de même dénominateur, additionne ou soustrais les numérateurs et garde le dénominateur. 2/5 + 1/5 = 3/5."
+   },
+   "FR12": {
+    "title": "Multiplier une fraction par un nombre entier",
+    "note": "Multiplier une fraction par un nombre entier, c'est additionner la fraction plusieurs fois. 3 × 2/5 = 2/5 + 2/5 + 2/5 = 6/5. Multiplie le nombre entier par le numérateur et garde le dénominateur."
+   },
+   "DE1": {
+    "title": "Introduction aux nombres décimaux",
+    "note": "Les nombres décimaux montrent des parties d'un entier après la virgule : dixièmes, centièmes, etc. 0,3 veut dire 3 dixièmes (3/10) ; 0,30 est égal à 0,3."
+   },
+   "DE2": {
+    "title": "Comparer des nombres décimaux",
+    "note": "Pour comparer des nombres décimaux, aligne les virgules et compare les chiffres en commençant par la plus grande place (d'abord les dixièmes, puis les centièmes). 0,7 est plus grand que 0,65, car 7 dixièmes, c'est plus que 6 dixièmes."
+   },
+   "GE5": {
+    "title": "Mesurer des angles avec un rapporteur",
+    "note": "Un angle se mesure en degrés avec un rapporteur. Place le centre du rapporteur sur le sommet et la ligne du zéro sur un côté, puis lis où passe l'autre côté. Un angle droit mesure 90 degrés et un angle plat 180 degrés."
+   },
+   "DE3": {
+    "title": "La valeur des chiffres décimaux",
+    "note": "Chaque place à droite de la virgule est dix fois plus petite : dixièmes, puis centièmes, puis millièmes. Dans 3,142, le 1 vaut un dixième, le 4 vaut quatre centièmes et le 2 vaut deux millièmes."
+   },
+   "DE4": {
+    "title": "Additionner des nombres décimaux",
+    "note": "Pour additionner ou soustraire des nombres décimaux, aligne les virgules, puis calcule colonne par colonne comme avec des nombres entiers. 0,3 + 0,45 = 0,75."
+   },
+   "DE5": {
+    "title": "Multiplier des nombres décimaux",
+    "note": "Multiplie comme si c'étaient des nombres entiers, puis compte tous les chiffres après la virgule dans les deux facteurs : la réponse doit en avoir autant. 0,3 × 0,2 = 0,06."
+   },
+   "DE6": {
+    "title": "Diviser des nombres décimaux",
+    "note": "Quand tu divises un nombre décimal par un nombre entier, divise comme d'habitude et place la virgule de la réponse au-dessus de celle du nombre que tu divises. 4,8 ÷ 4 = 1,2."
+   },
+   "FR13": {
+    "title": "Additionner des fractions de dénominateurs différents",
+    "note": "Pour additionner des fractions de dénominateurs différents, écris-les d'abord avec un dénominateur commun (un multiple commun), puis additionne les numérateurs. 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+   },
+   "FR14": {
+    "title": "Multiplier deux fractions",
+    "note": "Pour multiplier deux fractions, multiplie les numérateurs entre eux et les dénominateurs entre eux. 2/3 × 4/5 = 8/15. Multiplier par une fraction plus petite que 1 donne un résultat plus petit."
+   },
+   "FR15": {
+    "title": "Diviser une fraction unitaire par un nombre entier",
+    "note": "Diviser une fraction unitaire par un nombre entier, c'est la couper en autant de parts égales : chaque part est plus petite. 1/2 ÷ 3 = 1/6, car un tiers d'un demi est un sixième."
+   },
+   "OP1": {
+    "title": "Multiplier et diviser par des puissances de 10",
+    "note": "Multiplier par 10, 100 ou 1000 déplace la virgule vers la droite ; diviser la déplace vers la gauche. 4,2 × 100 = 420 ; 4,2 ÷ 10 = 0,42."
+   },
+   "OP2": {
+    "title": "Les priorités de calcul",
+    "note": "Les priorités disent quoi calculer en premier : les parenthèses, puis les puissances, puis les multiplications et divisions (de gauche à droite), puis les additions et soustractions (de gauche à droite). Pour 2 + 3 × 4, multiplie d'abord : 2 + 12 = 14."
+   },
+   "VO1": {
+    "title": "Le volume avec des cubes unités",
+    "note": "Le volume est la place qu'occupe un solide, mesurée en cubes unités. Pour une boîte rectangulaire, multiplie longueur × largeur × hauteur. Une boîte de 2 × 3 × 4 contient 24 cubes unités."
+   },
+   "VO2": {
+    "title": "Convertir des unités de mesure",
+    "note": "Pour passer d'une unité à une autre, utilise le lien entre elles. Dans le système métrique, on multiplie ou on divise par des puissances de 10. 1 mètre = 100 centimètres, donc 3 mètres = 300 centimètres."
+   },
+   "CP1": {
+    "title": "Introduction au repère du plan",
+    "note": "Le repère utilise deux droites numériques : un axe horizontal (x) et un axe vertical (y), qui se croisent à l'origine (0, 0). Un point se note avec un couple (x, y) : avance de x, puis monte de y."
+   },
+   "RT1": {
+    "title": "Introduction aux rapports",
+    "note": "Un rapport compare deux quantités. Si une recette demande 2 tasses de farine pour 3 tasses de sucre, le rapport farine-sucre est de 2 pour 3 (on écrit 2:3). On peut agrandir ou réduire un rapport en multipliant ou en divisant les deux parties par le même nombre."
+   },
+   "RT2": {
+    "title": "Introduction aux taux",
+    "note": "Un taux est un rapport entre deux quantités de nature différente, comme des kilomètres et des heures. Un taux unitaire donne la quantité pour une unité, par exemple 60 kilomètres par heure. Divise pour trouver un taux unitaire."
+   },
+   "PC1": {
+    "title": "Que veut dire pourcentage ?",
+    "note": "Pour cent veut dire « sur cent ». 25 % veut dire 25 sur 100, soit la fraction 25/100 et le nombre décimal 0,25. Pour trouver un pourcentage d'un nombre, utilise sa forme fractionnaire ou décimale."
+   },
+   "FR16": {
+    "title": "Comprendre la division de fractions",
+    "note": "Diviser par une fraction, c'est demander combien de fois cette fraction entre dans le nombre. 1 divisé par 1/4 donne 4, car quatre quarts entrent dans un entier. Diviser par une fraction revient à multiplier par son inverse (la fraction retournée)."
+   },
+   "IN1": {
+    "title": "Introduction aux nombres négatifs",
+    "note": "Les nombres négatifs sont plus petits que zéro et se trouvent à gauche de zéro sur la droite numérique. Ils décrivent par exemple des températures sous zéro ou de l'argent dû. -3 est plus petit que -1, qui est plus petit que 0."
+   },
+   "IN2": {
+    "title": "La valeur absolue",
+    "note": "La valeur absolue d'un nombre est sa distance à zéro sur la droite numérique : elle n'est donc jamais négative. La valeur absolue de -4 est 4, et celle de 4 est aussi 4."
+   },
+   "CP2": {
+    "title": "Le repère du plan : quatre quadrants",
+    "note": "Quand les axes x et y se prolongent des deux côtés, ils partagent le plan en quatre quadrants. Les coordonnées peuvent être négatives : le signe de x indique la gauche ou la droite, celui de y le haut ou le bas."
+   },
+   "EE1": {
+    "title": "Qu'est-ce qu'une variable ?",
+    "note": "Une variable est une lettre ou un symbole qui remplace un nombre que l'on ne connaît pas encore, comme x ou n. L'expression x + 5 contient une variable ; quand on connaît x, on peut calculer sa valeur."
+   },
+   "EE2": {
+    "title": "Calculer la valeur d'une expression",
+    "note": "Pour calculer une expression avec une variable, remplace la variable par sa valeur, puis fais le calcul. Si x = 3, alors 2x + 1 = 2(3) + 1 = 7."
+   },
+   "EE3": {
+    "title": "Résoudre des équations en une étape",
+    "note": "Une équation dit que deux choses sont égales. Pour la résoudre, fais la même opération des deux côtés pour isoler la variable. Pour x + 4 = 10, soustrais 4 des deux côtés : x = 6."
+   },
+   "GE6": {
+    "title": "L'aire des triangles",
+    "note": "L'aire d'un triangle est la moitié de la base fois la hauteur : A = (1/2) × base × hauteur. La hauteur est la distance, à angle droit, entre la base et le sommet opposé. Un triangle de base 6 et de hauteur 4 a une aire de 12."
+   },
+   "ST1": {
+    "title": "Moyenne, médiane et mode",
+    "note": "Ils décrivent le centre d'une série de données. La moyenne : on additionne les valeurs, puis on divise par leur nombre. La médiane : la valeur du milieu quand les données sont rangées dans l'ordre. Le mode : la valeur qui revient le plus souvent."
+   },
+   "PR1": {
+    "title": "Introduction à la proportionnalité",
+    "note": "Deux quantités sont proportionnelles si leur rapport reste toujours le même. Si une pomme coûte 2 dollars, 2 pommes coûtent 4 dollars et 3 pommes 6 dollars : toujours 2 dollars par pomme."
+   },
+   "PR2": {
+    "title": "Le coefficient de proportionnalité",
+    "note": "Dans une relation proportionnelle y = kx, le nombre k est le coefficient de proportionnalité : il relie les deux quantités. Si y = 3x, alors k = 3 : y vaut toujours 3 fois x."
+   },
+   "PR3": {
+    "title": "La proportionnalité sur un graphique",
+    "note": "Le graphique d'une relation proportionnelle est une droite qui passe par l'origine (0, 0). Le coefficient de proportionnalité est la valeur de y quand x = 1 ; c'est aussi la pente de la droite."
+   },
+   "IN3": {
+    "title": "Additionner et soustraire des nombres négatifs",
+    "note": "Sur la droite numérique, ajouter un nombre positif fait aller à droite et ajouter un nombre négatif fait aller à gauche. Soustraire un nombre revient à ajouter son opposé. 3 + (-5) = -2, et 3 - (-2) = 3 + 2 = 5."
+   },
+   "IN4": {
+    "title": "Multiplier des nombres négatifs",
+    "note": "Quand on multiplie deux nombres de même signe, le résultat est positif ; de signes différents, il est négatif. Donc (-3) × (-4) = 12, mais (-3) × 4 = -12."
+   },
+   "EE4": {
+    "title": "Résoudre des équations en deux étapes",
+    "note": "Il faut deux opérations pour résoudre ces équations. Annule d'abord l'addition ou la soustraction, puis la multiplication ou la division. Pour 2x + 3 = 11, soustrais 3 : 2x = 8, puis divise par 2 : x = 4."
+   },
+   "EE5": {
+    "title": "La distributivité",
+    "note": "La distributivité dit que a(b + c) = ab + ac : multiplie le nombre extérieur par chaque terme entre parenthèses. Donc 3(x + 2) = 3x + 6."
+   },
+   "PC2": {
+    "title": "Résoudre des problèmes de pourcentages",
+    "note": "Pour trouver un pourcentage d'un nombre, écris-le en nombre décimal ou en fraction, puis multiplie. 20 % de 50 = 0,20 × 50 = 10. C'est ainsi qu'on calcule les pourboires, les réductions et les taxes."
+   },
+   "GE7": {
+    "title": "Les dessins à l'échelle",
+    "note": "Un dessin à l'échelle représente un objet réel dans une autre taille, par exemple 1 cm = 2 m. Pour trouver une longueur réelle, multiplie la longueur du dessin par l'échelle."
+   },
+   "GE8": {
+    "title": "L'aire d'un disque",
+    "note": "L'aire d'un disque est égale à pi fois le rayon au carré : A = pi × r × r. Le rayon est la distance entre le centre et le bord. Avec pi ≈ 3,14, un disque de rayon 2 a une aire d'environ 12,56."
+   },
+   "GE9": {
+    "title": "Angles complémentaires et supplémentaires",
+    "note": "Deux angles sont complémentaires si leur somme est 90 degrés, et supplémentaires si leur somme est 180 degrés. Si un angle mesure 30 degrés, son complémentaire mesure 60 degrés et son supplémentaire 150 degrés."
+   },
+   "ST2": {
+    "title": "Probabilité théorique et expérimentale",
+    "note": "La probabilité théorique est ce qui devrait arriver quand tous les résultats ont la même chance (une pièce équilibrée a 1 chance sur 2 de tomber sur face). La probabilité expérimentale est ce qui arrive vraiment. Avec beaucoup d'essais, elle se rapproche de la théorie."
+   },
+   "EX1": {
+    "title": "Les propriétés des puissances",
+    "note": "Un exposant montre une multiplication répétée : 2^3 = 2 × 2 × 2 = 8. Pour multiplier des puissances de même base, additionne les exposants : x^2 × x^3 = x^5. Pour les diviser, soustrais les exposants."
+   },
+   "SR1": {
+    "title": "Introduction aux racines carrées",
+    "note": "La racine carrée d'un nombre est la valeur qui, multipliée par elle-même, donne ce nombre. La racine carrée de 9 est 3, car 3 × 3 = 9. Les carrés parfaits comme 1, 4, 9, 16 et 25 ont une racine carrée entière."
+   },
+   "SN1": {
+    "title": "La notation scientifique",
+    "note": "La notation scientifique écrit les très grands ou très petits nombres comme un nombre entre 1 et 10 multiplié par une puissance de 10. 4000 = 4 × 10^3 et 0,004 = 4 × 10^-3. Ils deviennent plus faciles à écrire et à comparer."
+   },
+   "LE1": {
+    "title": "Équations avec la variable des deux côtés",
+    "note": "Quand la variable est des deux côtés, regroupe les termes avec la variable d'un côté et les nombres de l'autre, en faisant la même opération des deux côtés. Pour 3x = x + 4, soustrais x : 2x = 4, donc x = 2."
+   },
+   "LE2": {
+    "title": "Introduction à la pente",
+    "note": "La pente mesure l'inclinaison d'une droite : le déplacement vertical divisé par le déplacement horizontal. Une pente de 2 veut dire que la droite monte de 2 quand on avance de 1. Si la droite descend, la pente est négative."
+   },
+   "LE3": {
+    "title": "L'équation réduite d'une droite",
+    "note": "L'équation réduite est y = mx + b, où m est la pente et b l'ordonnée à l'origine (l'endroit où la droite coupe l'axe des y). Pour y = 2x + 3, la pente est 2 et la droite coupe l'axe des y à 3."
+   },
+   "FN1": {
+    "title": "Introduction aux fonctions",
+    "note": "Une fonction est une règle qui donne exactement une sortie pour chaque entrée, comme une machine : un nombre entre, un nombre sort. Si la règle est « ajouter 2 », l'entrée 5 donne toujours 7."
+   },
+   "FN2": {
+    "title": "Reconnaître les fonctions linéaires",
+    "note": "Le graphique d'une fonction linéaire est une droite, et elle change toujours de la même quantité. Si y augmente du même nombre chaque fois que x augmente de 1, la fonction est linéaire."
+   },
+   "GE10": {
+    "title": "Introduction au théorème de Pythagore",
+    "note": "Dans un triangle rectangle, le théorème de Pythagore dit que a^2 + b^2 = c^2, où c est l'hypoténuse (le côté le plus long, en face de l'angle droit). Si les deux autres côtés mesurent 3 et 4, alors c^2 = 9 + 16 = 25, donc c = 5."
+   },
+   "GE11": {
+    "title": "Introduction aux transformations",
+    "note": "Une transformation déplace ou change une forme. Une translation la fait glisser, une réflexion la retourne par rapport à une droite et une rotation la fait tourner autour d'un point. Ces trois transformations gardent la même taille."
+   },
+   "GE12": {
+    "title": "Le volume des cylindres",
+    "note": "Le volume d'un cylindre est l'aire de sa base circulaire fois sa hauteur : V = pi × r^2 × h. Un cylindre de rayon 2 et de hauteur 5 a un volume d'environ 3,14 × 4 × 5 = 62,8 unités cubes."
+   },
+   "ST3": {
+    "title": "Construire un nuage de points",
+    "note": "Un nuage de points montre la relation entre deux variables. Si les points montent, les variables augmentent ensemble (association positive) ; s'ils descendent, l'association est négative."
+   }
+  }
+ },
+ "es": {
+  "topics": {
+   "Addition & subtraction concepts": "Suma y resta",
+   "Area & perimeter": "Área y perímetro",
+   "Counting & comparing numbers": "Contar y comparar números",
+   "Decimals": "Decimales",
+   "Exponents, roots & scientific notation": "Exponentes, raíces y notación científica",
+   "Expressions & equations": "Expresiones y ecuaciones",
+   "Factors & multiples": "Factores y múltiplos",
+   "Fractions concepts": "Fracciones",
+   "Functions": "Funciones",
+   "Geometry & shapes": "Geometría y figuras",
+   "Linear equations & slope": "Ecuaciones lineales y pendiente",
+   "Measurement, data, time & money": "Medidas, datos, hora y dinero",
+   "Multi-digit multiplication & division": "Multiplicación y división de varias cifras",
+   "Multiplication & division concepts": "Multiplicación y división",
+   "Negative numbers & integers": "Números negativos y enteros",
+   "Operations & order of operations": "Operaciones y su orden",
+   "Percentages": "Porcentajes",
+   "Place value (tens, hundreds)": "Valor posicional (decenas, centenas)",
+   "Proportional relationships": "Relaciones proporcionales",
+   "Ratios & rates": "Razones y tasas",
+   "Statistics & probability": "Estadística y probabilidad",
+   "The coordinate plane": "El plano de coordenadas",
+   "Volume & measurement": "Volumen y medidas"
+  },
+  "lessons": {
+   "CO1": {
+    "title": "Comparar cantidades de objetos",
+    "note": "6 es más que 4, así que la caja con 6 manzanas tiene más."
+   },
+   "CO2": {
+    "title": "Comparar números pequeños en la recta numérica",
+    "note": "En una recta numérica, los números son mayores cuanto más a la derecha están."
+   },
+   "CO3": {
+    "title": "Contar en orden",
+    "note": "Después del 8 viene el 9."
+   },
+   "CO4": {
+    "title": "Contar con números pequeños",
+    "note": "Hay 3 manzanas."
+   },
+   "CO5": {
+    "title": "Números que faltan entre 0 y 120",
+    "note": "Después del 11 viene el 12."
+   },
+   "CO6": {
+    "title": "Tabla de números",
+    "note": "Bajar una fila suma 10, porque cada fila tiene diez números."
+   },
+   "PV1": {
+    "title": "Comparar números naturales",
+    "note": "52 tiene 5 decenas y 25 tiene 2 decenas. 5 decenas es más, así que 52 es mayor."
+   },
+   "PV2": {
+    "title": "Los símbolos mayor que y menor que",
+    "note": "> significa «mayor que». El lado abierto mira hacia el número más grande."
+   },
+   "PV3": {
+    "title": "Introducción al valor posicional",
+    "note": "En 34, el 3 está en el lugar de las decenas, así que vale 3 decenas = 30."
+   },
+   "PV4": {
+    "title": "Valor posicional: el ejemplo de 25",
+    "note": "25 = 2 decenas (20) + 5 unidades (5)."
+   },
+   "PV5": {
+    "title": "Los números del 11 al 19 como sumas con 10",
+    "note": "13 = 10 + 3."
+   },
+   "AS1": {
+    "title": "Sumar 1 o sumar 10",
+    "note": "Sumar 10 a 23 da 33: la cifra de las decenas aumenta en 1."
+   },
+   "AS2": {
+    "title": "Sumar llegando primero a 10",
+    "note": "8 + 2 = 10; luego suma los otros 3 para llegar a 13."
+   },
+   "AS3": {
+    "title": "Sumar diez o cien",
+    "note": "345 + 100 = 445."
+   },
+   "AS4": {
+    "title": "Sumar y restar en la recta numérica",
+    "note": "Al sumar vas a la derecha (mayor); al restar vas a la izquierda (menor)."
+   },
+   "AS5": {
+    "title": "Sumas y restas hasta 10",
+    "note": "7 - 2 = 5."
+   },
+   "AS6": {
+    "title": "Sumar con grupos de 10 y de 100",
+    "note": "200 + 30 + 4 = 234."
+   },
+   "AS7": {
+    "title": "Introducción: sumar con grupos de 10",
+    "note": "3 decenas + 4 decenas = 7 decenas = 70."
+   },
+   "AS8": {
+    "title": "Suma llevando",
+    "note": "12 = 1 decena + 2 unidades, así que escribes 2 y llevas 1 decena."
+   },
+   "AS9": {
+    "title": "Descomponer sumas de 2 cifras",
+    "note": "30 + 7 = 37."
+   },
+   "AS10": {
+    "title": "Descomponer sumas de 3 cifras",
+    "note": "100 + 100 = 200; luego suma las decenas y las unidades."
+   },
+   "AS11": {
+    "title": "Ejemplos para contar de diez en diez",
+    "note": "Después del 30 viene el 40 cuando cuentas de diez en diez."
+   },
+   "AS12": {
+    "title": "El signo igual",
+    "note": "= significa que los dos lados valen lo mismo, como una balanza en equilibrio."
+   },
+   "AS13": {
+    "title": "Introducción a la suma",
+    "note": "Sumar es juntar grupos para saber cuántos hay en total."
+   },
+   "AS14": {
+    "title": "Introducción a la resta",
+    "note": "Restar es quitar, o averiguar cuántos quedan."
+   },
+   "AS15": {
+    "title": "Formar 5",
+    "note": "4 + 1 = 5."
+   },
+   "AS16": {
+    "title": "Números que faltan en sumas y restas",
+    "note": "4 + 3 = 7, así que el número que falta es 4."
+   },
+   "AS17": {
+    "title": "La relación entre la suma y la resta",
+    "note": "Van juntas: si 3 + 4 = 7, entonces 7 - 4 = 3."
+   },
+   "AS18": {
+    "title": "Ejemplo de suma repetida",
+    "note": "El número 3 aparece cuatro veces, así que son 4 grupos de 3 = 12."
+   },
+   "AS19": {
+    "title": "Ejemplo para contar de 5 en 5",
+    "note": "Después del 15 viene el 20 cuando cuentas de cinco en cinco."
+   },
+   "AS20": {
+    "title": "Estrategias para sumar números de 2 cifras",
+    "note": "Suma las decenas (20 + 30 = 50), suma las unidades (8 + 4 = 12) y júntalo todo: 62."
+   },
+   "AS21": {
+    "title": "Restar 1 o restar 10",
+    "note": "56 - 10 = 46."
+   },
+   "AS22": {
+    "title": "Restar diez o cien",
+    "note": "530 - 100 = 430."
+   },
+   "AS23": {
+    "title": "Resta con reagrupación (pedir prestado)",
+    "note": "Pide prestada 1 decena: 32 se convierte en 2 decenas + 12 unidades; 12 - 7 = 5, así que la respuesta es 25."
+   },
+   "AS24": {
+    "title": "Entender el valor posicional al sumar unidades",
+    "note": "11 tiene una decena, que pasa al lugar de las decenas."
+   },
+   "AS25": {
+    "title": "Entender el valor posicional al restar decenas",
+    "note": "7 decenas - 3 decenas = 4 decenas = 40."
+   },
+   "AS26": {
+    "title": "Entender el valor posicional al sumar decenas",
+    "note": "4 decenas + 2 decenas = 6 decenas = 60."
+   },
+   "AS27": {
+    "title": "Entender el valor posicional al restar unidades",
+    "note": "8 unidades - 3 unidades = 5 unidades, así que queda 45."
+   },
+   "MD1": {
+    "title": "Comparar longitudes",
+    "note": "Alinea un extremo de cada objeto para medir desde el mismo punto."
+   },
+   "MD2": {
+    "title": "Contar monedas de Estados Unidos",
+    "note": "Un «dime» vale 10 centavos."
+   },
+   "MD3": {
+    "title": "Estimar longitudes",
+    "note": "Estimar es dar una respuesta razonable, cercana a la medida real."
+   },
+   "MD4": {
+    "title": "Introducción a los diagramas de puntos",
+    "note": "Cada X representa un objeto; cuanto más alta es la columna, más hay."
+   },
+   "MD5": {
+    "title": "Medir longitudes con distintas unidades",
+    "note": "Se necesitan más unidades pequeñas (como clips) para cubrir la misma longitud."
+   },
+   "MD6": {
+    "title": "Pictogramas",
+    "note": "Cada dibujo representa una cantidad; cuenta los dibujos para leer la gráfica."
+   },
+   "MD7": {
+    "title": "Leer la hora: ejemplo de ejercicio 1",
+    "note": "La aguja corta marca la hora; la aguja larga marca los minutos."
+   },
+   "GE1": {
+    "title": "Partes iguales de círculos y rectángulos",
+    "note": "Las partes iguales tienen todas el mismo tamaño."
+   },
+   "GE2": {
+    "title": "Mitades y cuartos",
+    "note": "Si hay 2 partes iguales, cada una es una mitad."
+   },
+   "GE3": {
+    "title": "Introducción a los tipos de cuadriláteros",
+    "note": "Un cuadrilátero tiene 4 lados, como los cuadrados y los rectángulos."
+   },
+   "GE4": {
+    "title": "Reconocer figuras",
+    "note": "Un triángulo tiene 3 lados y 3 esquinas."
+   },
+   "MU1": {
+    "title": "Ejemplos: la relación entre multiplicar y dividir",
+    "note": "Van juntas: si 3 × 4 = 12, entonces 12 dividido entre 4 = 3."
+   },
+   "MU2": {
+    "title": "Introducción a la multiplicación",
+    "note": "3 × 4 significa 3 grupos de 4, que son 12."
+   },
+   "MU3": {
+    "title": "Más sobre la idea de multiplicar",
+    "note": "5 × 2 = cinco grupos de 2 = 2 + 2 + 2 + 2 + 2 = 10."
+   },
+   "MU4": {
+    "title": "La multiplicación como grupos de objetos",
+    "note": "4 grupos de 2 = 4 × 2 = 8 manzanas."
+   },
+   "MU5": {
+    "title": "Estrategias para multiplicar",
+    "note": "Cuenta de 5 en 5: 5, 10, 15, 20, 25, 30, así que 6 × 5 = 30."
+   },
+   "MU6": {
+    "title": "Multiplicar por múltiplos de 10",
+    "note": "3 × 2 = 6, y por diez = 60."
+   },
+   "MU7": {
+    "title": "Patrones en una tabla de multiplicar",
+    "note": "Todos los múltiplos de 10 terminan en 0."
+   },
+   "MU8": {
+    "title": "La idea de la división",
+    "note": "12 dividido entre 3 = repartir 12 en 3 grupos iguales de 4."
+   },
+   "FR1": {
+    "title": "Comparar fracciones con dibujos y en la recta numérica",
+    "note": "Las mitades son más grandes que los cuartos, así que 1/2 es mayor que 1/4."
+   },
+   "FR2": {
+    "title": "Distintas formas de escribir 1 como fracción",
+    "note": "Cuando el numerador es igual al denominador (4/4), es un entero."
+   },
+   "FR3": {
+    "title": "Modelos de fracciones equivalentes",
+    "note": "2/4 cubre la misma cantidad que 1/2, así que son equivalentes."
+   },
+   "FR4": {
+    "title": "Lo básico de las fracciones",
+    "note": "1 parte de 4 partes iguales = 1/4."
+   },
+   "FR5": {
+    "title": "Fracciones en la recta numérica",
+    "note": "La primera marca está a 1/4 del camino entre 0 y 1."
+   },
+   "FR6": {
+    "title": "Más de una parte igual",
+    "note": "3 partes coloreadas de 4 partes iguales = 3/4."
+   },
+   "FR7": {
+    "title": "Numerador y denominador de una fracción",
+    "note": "El denominador es el número de abajo (5): el total de partes iguales."
+   },
+   "FR8": {
+    "title": "Números enteros como fracciones",
+    "note": "3 = 3/1, es decir, 3 enteros."
+   },
+   "AP1": {
+    "title": "Introducción al área y a los cuadrados unitarios",
+    "note": "El área es el número de cuadrados unitarios que llenan el interior de una figura."
+   },
+   "AP2": {
+    "title": "Introducción al perímetro",
+    "note": "El perímetro es la distancia total alrededor de una figura."
+   },
+   "MA1": {
+    "title": "Multiplicar números de 2 cifras",
+    "note": "Separa cada número en decenas y unidades, multiplica las partes y suma los productos parciales. Ejemplo: 24 × 13 = (24 × 10) + (24 × 3) = 240 + 72 = 312."
+   },
+   "MA2": {
+    "title": "Introducción a la división larga",
+    "note": "La división larga separa una división grande en pasos: dividir, multiplicar, restar, bajar y repetir. Muestra cuántas veces cabe un número en otro, a veces con un residuo."
+   },
+   "MA3": {
+    "title": "Comparar con la multiplicación",
+    "note": "Comparar con la multiplicación es preguntar «¿cuántas veces más?». Si una cantidad es 4 veces otra, multiplicas. 24 es 4 veces 6, porque 6 × 4 = 24."
+   },
+   "FM1": {
+    "title": "Encontrar factores y múltiplos",
+    "note": "Un factor divide un número exactamente, sin residuo; un múltiplo se obtiene al multiplicar un número por 1, 2, 3, etc. Factores de 12: 1, 2, 3, 4, 6, 12. Múltiplos de 3: 3, 6, 9, 12, 15."
+   },
+   "FM2": {
+    "title": "Números primos y compuestos",
+    "note": "Un número primo tiene exactamente dos factores: 1 y él mismo (como 2, 3, 5, 7, 11). Un número compuesto tiene más de dos (como 4, 6, 8, 9). El número 1 no es primo ni compuesto."
+   },
+   "FR9": {
+    "title": "Introducción a las fracciones equivalentes",
+    "note": "Las fracciones equivalentes representan la misma cantidad con números distintos. Para formarlas, multiplica (o divide) arriba y abajo por el mismo número. 1/2 = 2/4 = 3/6."
+   },
+   "FR10": {
+    "title": "Comparar fracciones con distinto denominador",
+    "note": "Para comparar fracciones con distinto denominador, dales un denominador común (o compáralas con una referencia como 1/2) y luego compara los numeradores. Con partes del mismo tamaño se ve cuál es mayor."
+   },
+   "FR11": {
+    "title": "Sumar fracciones con el mismo denominador",
+    "note": "Para sumar o restar fracciones con el mismo denominador, suma o resta los numeradores y deja igual el denominador. 2/5 + 1/5 = 3/5."
+   },
+   "FR12": {
+    "title": "Multiplicar fracciones por números enteros",
+    "note": "Multiplicar una fracción por un número entero es sumar la fracción varias veces. 3 × 2/5 = 2/5 + 2/5 + 2/5 = 6/5. Multiplica el entero por el numerador y deja igual el denominador."
+   },
+   "DE1": {
+    "title": "Introducción a los decimales",
+    "note": "Los decimales muestran partes de un entero después del punto decimal: décimas, centésimas, etc. 0.3 significa 3 décimas (3/10); 0.30 es igual a 0.3."
+   },
+   "DE2": {
+    "title": "Comparar decimales",
+    "note": "Para comparar decimales, alinea los puntos decimales y compara las cifras desde el lugar de mayor valor (primero las décimas, luego las centésimas). 0.7 es mayor que 0.65 porque 7 décimas es más que 6 décimas."
+   },
+   "GE5": {
+    "title": "Medir ángulos con un transportador",
+    "note": "Los ángulos se miden en grados con un transportador. Pon el centro del transportador en el vértice y la línea del cero sobre un lado, y lee por dónde pasa el otro lado. Un ángulo recto mide 90 grados y uno llano, 180 grados."
+   },
+   "DE3": {
+    "title": "El valor posicional de los decimales",
+    "note": "Cada lugar a la derecha del punto decimal es diez veces más pequeño: décimas, centésimas y milésimas. En 3.142, el 1 vale una décima, el 4 vale cuatro centésimas y el 2 vale dos milésimas."
+   },
+   "DE4": {
+    "title": "Sumar decimales",
+    "note": "Para sumar o restar decimales, alinea los puntos decimales y calcula columna por columna, igual que con números enteros. 0.3 + 0.45 = 0.75."
+   },
+   "DE5": {
+    "title": "Multiplicar decimales",
+    "note": "Multiplica como si fueran números enteros y luego cuenta todas las cifras después del punto en los dos factores: la respuesta debe tener esas mismas cifras decimales. 0.3 × 0.2 = 0.06."
+   },
+   "DE6": {
+    "title": "Dividir decimales",
+    "note": "Cuando divides un decimal entre un número entero, divide como siempre y pon el punto de la respuesta justo encima del punto del número que divides. 4.8 ÷ 4 = 1.2."
+   },
+   "FR13": {
+    "title": "Sumar fracciones con distinto denominador",
+    "note": "Para sumar fracciones con distinto denominador, primero escríbelas con un denominador común (un múltiplo de los dos) y luego suma los numeradores. 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+   },
+   "FR14": {
+    "title": "Multiplicar dos fracciones",
+    "note": "Para multiplicar dos fracciones, multiplica los numeradores entre sí y los denominadores entre sí. 2/3 × 4/5 = 8/15. Multiplicar por una fracción menor que 1 da un resultado más pequeño."
+   },
+   "FR15": {
+    "title": "Dividir una fracción unitaria entre un número entero",
+    "note": "Dividir una fracción unitaria entre un número entero es partirla en esa cantidad de partes iguales, cada una más pequeña. 1/2 ÷ 3 = 1/6, porque un tercio de un medio es un sexto."
+   },
+   "OP1": {
+    "title": "Multiplicar y dividir por potencias de 10",
+    "note": "Al multiplicar por 10, 100 o 1000, el punto decimal se mueve a la derecha; al dividir, se mueve a la izquierda. 4.2 × 100 = 420; 4.2 ÷ 10 = 0.42."
+   },
+   "OP2": {
+    "title": "El orden de las operaciones",
+    "note": "El orden dice qué hacer primero: paréntesis, luego exponentes, luego multiplicaciones y divisiones (de izquierda a derecha) y al final sumas y restas (de izquierda a derecha). En 2 + 3 × 4, multiplica primero: 2 + 12 = 14."
+   },
+   "VO1": {
+    "title": "El volumen con cubos unitarios",
+    "note": "El volumen es el espacio que ocupa un cuerpo, medido en cubos unitarios. En una caja rectangular, multiplica largo × ancho × alto. Una caja de 2 × 3 × 4 contiene 24 cubos unitarios."
+   },
+   "VO2": {
+    "title": "Convertir unidades de medida",
+    "note": "Para cambiar de unidad, usa la relación entre las dos. En el sistema métrico se multiplica o se divide por potencias de 10. 1 metro = 100 centímetros, así que 3 metros = 300 centímetros."
+   },
+   "CP1": {
+    "title": "Introducción al plano de coordenadas",
+    "note": "El plano de coordenadas usa dos rectas numéricas: un eje x horizontal y un eje y vertical que se cruzan en el origen (0, 0). Un punto se nombra con un par ordenado (x, y): avanza x y luego sube y."
+   },
+   "RT1": {
+    "title": "Introducción a las razones",
+    "note": "Una razón compara dos cantidades. Si una receta lleva 2 tazas de harina por cada 3 tazas de azúcar, la razón de harina a azúcar es de 2 a 3 (se escribe 2:3). Puedes ampliar o reducir una razón multiplicando o dividiendo las dos partes por el mismo número."
+   },
+   "RT2": {
+    "title": "Introducción a las tasas",
+    "note": "Una tasa es una razón que compara dos cantidades de distinto tipo, como kilómetros y horas. Una tasa unitaria da la cantidad por cada unidad, por ejemplo 60 kilómetros por hora. Divide para encontrarla."
+   },
+   "PC1": {
+    "title": "Qué significa porcentaje",
+    "note": "Por ciento significa «de cada cien». 25% significa 25 de 100, que es la fracción 25/100 y el decimal 0.25. Para hallar un porcentaje de un número, usa su forma de fracción o de decimal."
+   },
+   "FR16": {
+    "title": "Entender la división de fracciones",
+    "note": "Dividir entre una fracción es preguntar cuántas veces cabe esa fracción en el número. 1 dividido entre 1/4 es 4, porque en un entero caben cuatro cuartos. Dividir entre una fracción es lo mismo que multiplicar por su recíproco (la fracción al revés)."
+   },
+   "IN1": {
+    "title": "Introducción a los números negativos",
+    "note": "Los números negativos son menores que cero y están a la izquierda del cero en la recta numérica. Sirven para describir temperaturas bajo cero o dinero que se debe. -3 es menor que -1, y -1 es menor que 0."
+   },
+   "IN2": {
+    "title": "El valor absoluto",
+    "note": "El valor absoluto de un número es su distancia al cero en la recta numérica, así que nunca es negativo. El valor absoluto de -4 es 4, y el de 4 también es 4."
+   },
+   "CP2": {
+    "title": "El plano de coordenadas: cuatro cuadrantes",
+    "note": "Cuando los ejes x e y se extienden en las dos direcciones, dividen el plano en cuatro cuadrantes. Las coordenadas pueden ser negativas: el signo de x indica izquierda o derecha, y el de y, arriba o abajo."
+   },
+   "EE1": {
+    "title": "¿Qué es una variable?",
+    "note": "Una variable es una letra o símbolo que representa un número que aún no conocemos, como x o n. La expresión x + 5 usa una variable; cuando sabemos x, podemos hallar su valor."
+   },
+   "EE2": {
+    "title": "Evaluar expresiones",
+    "note": "Para evaluar una expresión, cambia la variable por su valor y haz la cuenta. Si x = 3, entonces 2x + 1 = 2(3) + 1 = 7."
+   },
+   "EE3": {
+    "title": "Resolver ecuaciones de un paso",
+    "note": "Una ecuación dice que dos cosas son iguales. Para resolverla, haz la misma operación en los dos lados hasta dejar sola la variable. En x + 4 = 10, resta 4 en los dos lados: x = 6."
+   },
+   "GE6": {
+    "title": "El área de los triángulos",
+    "note": "El área de un triángulo es la mitad de la base por la altura: A = (1/2) × base × altura. La altura es la distancia, en ángulo recto, de la base al vértice opuesto. Un triángulo de base 6 y altura 4 tiene un área de 12."
+   },
+   "ST1": {
+    "title": "Media, mediana y moda",
+    "note": "Describen el centro de un grupo de datos. La media es el promedio: suma los valores y divide entre cuántos hay. La mediana es el valor del medio cuando los datos están en orden. La moda es el valor que más se repite."
+   },
+   "PR1": {
+    "title": "Introducción a las relaciones proporcionales",
+    "note": "Dos cantidades son proporcionales si su razón es siempre la misma. Si cada manzana cuesta 2 dólares, 2 manzanas cuestan 4 y 3 cuestan 6: siempre 2 dólares por manzana."
+   },
+   "PR2": {
+    "title": "La constante de proporcionalidad",
+    "note": "En una relación proporcional y = kx, el número k es la constante de proporcionalidad: la tasa unitaria que une las dos cantidades. Si y = 3x, entonces k = 3, es decir, y siempre es 3 veces x."
+   },
+   "PR3": {
+    "title": "La proporcionalidad en una gráfica",
+    "note": "La gráfica de una relación proporcional es una recta que pasa por el origen (0, 0). La constante de proporcionalidad es el valor de y cuando x = 1, y también indica qué tan inclinada está la recta."
+   },
+   "IN3": {
+    "title": "Sumar y restar números negativos",
+    "note": "En la recta numérica, sumar un número positivo te mueve a la derecha y sumar uno negativo, a la izquierda. Restar un número es lo mismo que sumar su opuesto. 3 + (-5) = -2, y 3 - (-2) = 3 + 2 = 5."
+   },
+   "IN4": {
+    "title": "Multiplicar números negativos",
+    "note": "Al multiplicar dos números del mismo signo, el resultado es positivo; con signos distintos, es negativo. Así, (-3) × (-4) = 12, pero (-3) × 4 = -12."
+   },
+   "EE4": {
+    "title": "Resolver ecuaciones de dos pasos",
+    "note": "Estas ecuaciones necesitan dos operaciones. Primero deshaz la suma o la resta, y luego la multiplicación o la división. En 2x + 3 = 11, resta 3 para tener 2x = 8 y divide entre 2: x = 4."
+   },
+   "EE5": {
+    "title": "La propiedad distributiva",
+    "note": "La propiedad distributiva dice que a(b + c) = ab + ac: multiplica el número de afuera por cada término del paréntesis. Así, 3(x + 2) = 3x + 6."
+   },
+   "PC2": {
+    "title": "Resolver problemas de porcentajes",
+    "note": "Para hallar un porcentaje de un número, cambia el porcentaje a decimal o fracción y multiplica. 20% de 50 = 0.20 × 50 = 10. Así se calculan las propinas, los descuentos y los impuestos."
+   },
+   "GE7": {
+    "title": "Dibujos a escala",
+    "note": "Un dibujo a escala representa un objeto real en otro tamaño, por ejemplo 1 cm = 2 m. Para hallar una longitud real, multiplica la longitud del dibujo por el factor de escala."
+   },
+   "GE8": {
+    "title": "El área de un círculo",
+    "note": "El área de un círculo es pi por el radio al cuadrado: A = pi × r × r. El radio es la distancia del centro al borde. Con pi ≈ 3.14, un círculo de radio 2 tiene un área de unos 12.56."
+   },
+   "GE9": {
+    "title": "Ángulos complementarios y suplementarios",
+    "note": "Dos ángulos son complementarios si suman 90 grados y suplementarios si suman 180 grados. Si un ángulo mide 30 grados, su complemento mide 60 grados y su suplemento, 150 grados."
+   },
+   "ST2": {
+    "title": "Probabilidad teórica y experimental",
+    "note": "La probabilidad teórica es lo que debería pasar cuando todos los resultados son igual de probables (una moneda justa tiene 1/2 de probabilidad de caer en cara). La experimental es lo que pasa de verdad al probar. Con muchos intentos, se acerca a la teórica."
+   },
+   "EX1": {
+    "title": "Propiedades de los exponentes",
+    "note": "Un exponente indica una multiplicación repetida: 2^3 = 2 × 2 × 2 = 8. Al multiplicar potencias con la misma base, suma los exponentes: x^2 × x^3 = x^5. Al dividirlas, resta los exponentes."
+   },
+   "SR1": {
+    "title": "Introducción a las raíces cuadradas",
+    "note": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número. La raíz cuadrada de 9 es 3 porque 3 × 3 = 9. Los cuadrados perfectos como 1, 4, 9, 16 y 25 tienen raíces cuadradas enteras."
+   },
+   "SN1": {
+    "title": "Notación científica",
+    "note": "La notación científica escribe números muy grandes o muy pequeños como un número entre 1 y 10 por una potencia de 10. 4000 = 4 × 10^3 y 0.004 = 4 × 10^-3. Así es más fácil escribirlos y compararlos."
+   },
+   "LE1": {
+    "title": "Ecuaciones con variables en los dos lados",
+    "note": "Cuando la variable está en los dos lados, junta los términos con variable en un lado y los números en el otro, haciendo la misma operación en ambos. En 3x = x + 4, resta x para tener 2x = 4, así que x = 2."
+   },
+   "LE2": {
+    "title": "Introducción a la pendiente",
+    "note": "La pendiente mide qué tan inclinada está una recta: el cambio vertical dividido entre el cambio horizontal. Una pendiente de 2 significa que la recta sube 2 por cada 1 que avanza. Si baja, la pendiente es negativa."
+   },
+   "LE3": {
+    "title": "La forma pendiente-intersección",
+    "note": "La forma pendiente-intersección es y = mx + b, donde m es la pendiente y b es donde la recta corta el eje y. En y = 2x + 3, la pendiente es 2 y la recta corta el eje y en 3."
+   },
+   "FN1": {
+    "title": "Introducción a las funciones",
+    "note": "Una función es una regla que da exactamente un resultado para cada entrada, como una máquina: entra un número y sale otro. Si la regla es «sumar 2», la entrada 5 siempre da 7."
+   },
+   "FN2": {
+    "title": "Reconocer funciones lineales",
+    "note": "La gráfica de una función lineal es una recta, y la función cambia siempre en la misma cantidad. Si y aumenta lo mismo cada vez que x aumenta en 1, la función es lineal."
+   },
+   "GE10": {
+    "title": "Introducción al teorema de Pitágoras",
+    "note": "En un triángulo rectángulo, el teorema de Pitágoras dice que a^2 + b^2 = c^2, donde c es la hipotenusa (el lado más largo, frente al ángulo recto). Si los catetos miden 3 y 4, entonces c^2 = 9 + 16 = 25, así que c = 5."
+   },
+   "GE11": {
+    "title": "Introducción a las transformaciones",
+    "note": "Una transformación mueve o cambia una figura. Una traslación la desliza, una reflexión la voltea sobre una recta y una rotación la gira alrededor de un punto. Las tres mantienen el tamaño de la figura."
+   },
+   "GE12": {
+    "title": "El volumen de los cilindros",
+    "note": "El volumen de un cilindro es el área de su base circular por su altura: V = pi × r^2 × h. Un cilindro de radio 2 y altura 5 tiene un volumen de unos 3.14 × 4 × 5 = 62.8 unidades cúbicas."
+   },
+   "ST3": {
+    "title": "Hacer un diagrama de dispersión",
+    "note": "Un diagrama de dispersión muestra pares de datos como puntos para ver la relación entre dos variables. Si los puntos suben, las variables aumentan juntas (asociación positiva); si bajan, la asociación es negativa."
+   }
+  }
+ },
+ "de": {
+  "topics": {
+   "Addition & subtraction concepts": "Addition und Subtraktion",
+   "Area & perimeter": "Fläche und Umfang",
+   "Counting & comparing numbers": "Zahlen zählen und vergleichen",
+   "Decimals": "Dezimalzahlen",
+   "Exponents, roots & scientific notation": "Potenzen, Wurzeln und wissenschaftliche Schreibweise",
+   "Expressions & equations": "Terme und Gleichungen",
+   "Factors & multiples": "Teiler und Vielfache",
+   "Fractions concepts": "Brüche",
+   "Functions": "Funktionen",
+   "Geometry & shapes": "Geometrie und Formen",
+   "Linear equations & slope": "Lineare Gleichungen und Steigung",
+   "Measurement, data, time & money": "Messen, Daten, Uhrzeit und Geld",
+   "Multi-digit multiplication & division": "Mehrstellige Multiplikation und Division",
+   "Multiplication & division concepts": "Multiplikation und Division",
+   "Negative numbers & integers": "Negative und ganze Zahlen",
+   "Operations & order of operations": "Rechenarten und Rechenreihenfolge",
+   "Percentages": "Prozentrechnung",
+   "Place value (tens, hundreds)": "Stellenwert (Zehner, Hunderter)",
+   "Proportional relationships": "Proportionale Zuordnungen",
+   "Ratios & rates": "Verhältnisse und Raten",
+   "Statistics & probability": "Statistik und Wahrscheinlichkeit",
+   "The coordinate plane": "Das Koordinatensystem",
+   "Volume & measurement": "Volumen und Maße"
+  },
+  "lessons": {
+   "CO1": {
+    "title": "Anzahlen vergleichen",
+    "note": "6 ist mehr als 4, also sind in der Kiste mit 6 Äpfeln mehr."
+   },
+   "CO2": {
+    "title": "Kleine Zahlen auf dem Zahlenstrahl vergleichen",
+    "note": "Auf dem Zahlenstrahl werden die Zahlen nach rechts immer größer."
+   },
+   "CO3": {
+    "title": "Der Reihe nach zählen",
+    "note": "Nach 8 kommt 9."
+   },
+   "CO4": {
+    "title": "Zählen mit kleinen Zahlen",
+    "note": "Es sind 3 Äpfel."
+   },
+   "CO5": {
+    "title": "Fehlende Zahlen zwischen 0 und 120",
+    "note": "Nach 11 kommt 12."
+   },
+   "CO6": {
+    "title": "Zahlentafel",
+    "note": "Eine Zeile nach unten bedeutet plus 10, denn in jeder Zeile stehen zehn Zahlen."
+   },
+   "PV1": {
+    "title": "Ganze Zahlen vergleichen",
+    "note": "52 hat 5 Zehner und 25 hat 2 Zehner. 5 Zehner sind mehr, also ist 52 größer."
+   },
+   "PV2": {
+    "title": "Die Zeichen größer als und kleiner als",
+    "note": "> bedeutet „größer als“. Die offene Seite zeigt zur größeren Zahl."
+   },
+   "PV3": {
+    "title": "Einführung in den Stellenwert",
+    "note": "In 34 steht die 3 an der Zehnerstelle, also bedeutet sie 3 Zehner = 30."
+   },
+   "PV4": {
+    "title": "Stellenwert am Beispiel 25",
+    "note": "25 = 2 Zehner (20) + 5 Einer (5)."
+   },
+   "PV5": {
+    "title": "Die Zahlen von 11 bis 19 als Summe mit 10",
+    "note": "13 = 10 + 3."
+   },
+   "AS1": {
+    "title": "1 addieren oder 10 addieren",
+    "note": "23 plus 10 ergibt 33: Die Zehnerziffer wird um 1 größer."
+   },
+   "AS2": {
+    "title": "Addieren über die 10",
+    "note": "8 + 2 = 10, dann noch die übrigen 3 dazu ergibt 13."
+   },
+   "AS3": {
+    "title": "Zehn oder hundert addieren",
+    "note": "345 + 100 = 445."
+   },
+   "AS4": {
+    "title": "Addieren und Subtrahieren am Zahlenstrahl",
+    "note": "Beim Addieren gehst du nach rechts (größer), beim Subtrahieren nach links (kleiner)."
+   },
+   "AS5": {
+    "title": "Plus und minus bis 10",
+    "note": "7 - 2 = 5."
+   },
+   "AS6": {
+    "title": "Addieren mit Zehner- und Hundertergruppen",
+    "note": "200 + 30 + 4 = 234."
+   },
+   "AS7": {
+    "title": "Einführung: Addieren mit Zehnergruppen",
+    "note": "3 Zehner + 4 Zehner = 7 Zehner = 70."
+   },
+   "AS8": {
+    "title": "Addition mit Übertrag",
+    "note": "12 = 1 Zehner + 2 Einer, also schreibst du 2 und überträgst 1 Zehner."
+   },
+   "AS9": {
+    "title": "Plusaufgaben mit 2-stelligen Zahlen zerlegen",
+    "note": "30 + 7 = 37."
+   },
+   "AS10": {
+    "title": "Plusaufgaben mit 3-stelligen Zahlen zerlegen",
+    "note": "100 + 100 = 200, dann addierst du die Zehner und die Einer."
+   },
+   "AS11": {
+    "title": "Beispiele: in Zehnerschritten zählen",
+    "note": "In Zehnerschritten kommt nach 30 die 40."
+   },
+   "AS12": {
+    "title": "Das Gleichheitszeichen",
+    "note": "= bedeutet, dass beide Seiten gleich viel wert sind, wie bei einer Waage im Gleichgewicht."
+   },
+   "AS13": {
+    "title": "Einführung in die Addition",
+    "note": "Addieren heißt, Gruppen zusammenzulegen und die Summe zu finden."
+   },
+   "AS14": {
+    "title": "Einführung in die Subtraktion",
+    "note": "Subtrahieren heißt, etwas wegzunehmen oder herauszufinden, wie viel übrig bleibt."
+   },
+   "AS15": {
+    "title": "Die 5 bilden",
+    "note": "4 + 1 = 5."
+   },
+   "AS16": {
+    "title": "Fehlende Zahlen bei Plus und Minus",
+    "note": "4 + 3 = 7, also ist die fehlende Zahl 4."
+   },
+   "AS17": {
+    "title": "Wie Addition und Subtraktion zusammenhängen",
+    "note": "Sie gehören zusammen: Wenn 3 + 4 = 7, dann ist 7 - 4 = 3."
+   },
+   "AS18": {
+    "title": "Beispiel für wiederholtes Addieren",
+    "note": "Die 3 kommt viermal vor, das sind 4 Gruppen mit je 3 = 12."
+   },
+   "AS19": {
+    "title": "Beispiel: in Fünferschritten zählen",
+    "note": "In Fünferschritten kommt nach 15 die 20."
+   },
+   "AS20": {
+    "title": "Strategien zum Addieren 2-stelliger Zahlen",
+    "note": "Addiere die Zehner (20 + 30 = 50), addiere die Einer (8 + 4 = 12) und rechne alles zusammen: 62."
+   },
+   "AS21": {
+    "title": "1 subtrahieren oder 10 subtrahieren",
+    "note": "56 - 10 = 46."
+   },
+   "AS22": {
+    "title": "Zehn oder hundert subtrahieren",
+    "note": "530 - 100 = 430."
+   },
+   "AS23": {
+    "title": "Subtraktion mit Übertrag",
+    "note": "Tausche 1 Zehner um: Aus 32 werden 2 Zehner + 12 Einer; 12 - 7 = 5, also ist die Antwort 25."
+   },
+   "AS24": {
+    "title": "Stellenwert verstehen beim Addieren von Einern",
+    "note": "In 11 steckt ein Zehner, der an die Zehnerstelle wandert."
+   },
+   "AS25": {
+    "title": "Stellenwert verstehen beim Subtrahieren von Zehnern",
+    "note": "7 Zehner - 3 Zehner = 4 Zehner = 40."
+   },
+   "AS26": {
+    "title": "Stellenwert verstehen beim Addieren von Zehnern",
+    "note": "4 Zehner + 2 Zehner = 6 Zehner = 60."
+   },
+   "AS27": {
+    "title": "Stellenwert verstehen beim Subtrahieren von Einern",
+    "note": "8 Einer - 3 Einer = 5 Einer, also 45."
+   },
+   "MD1": {
+    "title": "Längen vergleichen",
+    "note": "Lege die Dinge an einem Ende bündig aneinander, damit du vom gleichen Punkt aus misst."
+   },
+   "MD2": {
+    "title": "Amerikanische Münzen zählen",
+    "note": "Ein „Dime“ ist 10 Cent wert."
+   },
+   "MD3": {
+    "title": "Längen schätzen",
+    "note": "Schätzen heißt, sinnvoll zu raten, sodass man nah an der echten Länge liegt."
+   },
+   "MD4": {
+    "title": "Einführung in Punktdiagramme",
+    "note": "Jedes X steht für ein Ding; je höher der Stapel, desto mehr sind es."
+   },
+   "MD5": {
+    "title": "Längen mit verschiedenen Einheiten messen",
+    "note": "Von kleinen Einheiten (Büroklammern) brauchst du mehr für die gleiche Länge."
+   },
+   "MD6": {
+    "title": "Bilddiagramme",
+    "note": "Jedes Bild steht für eine Anzahl; zähle die Bilder, um das Diagramm zu lesen."
+   },
+   "MD7": {
+    "title": "Die Uhr lesen: Übungsbeispiel 1",
+    "note": "Der kurze Zeiger zeigt die Stunde, der lange Zeiger die Minuten."
+   },
+   "GE1": {
+    "title": "Gleiche Teile von Kreisen und Rechtecken",
+    "note": "Gleiche Teile sind alle gleich groß."
+   },
+   "GE2": {
+    "title": "Halbe und Viertel",
+    "note": "Bei 2 gleichen Teilen ist jeder Teil die Hälfte."
+   },
+   "GE3": {
+    "title": "Einführung in die Vierecke",
+    "note": "Ein Viereck hat 4 Seiten, wie Quadrate und Rechtecke."
+   },
+   "GE4": {
+    "title": "Formen erkennen",
+    "note": "Ein Dreieck hat 3 Seiten und 3 Ecken."
+   },
+   "MU1": {
+    "title": "Beispiele: Wie Multiplikation und Division zusammenhängen",
+    "note": "Sie gehören zusammen: Wenn 3 × 4 = 12, dann ist 12 geteilt durch 4 = 3."
+   },
+   "MU2": {
+    "title": "Einführung in die Multiplikation",
+    "note": "3 × 4 bedeutet 3 Gruppen mit je 4, das sind 12."
+   },
+   "MU3": {
+    "title": "Mehr zur Idee der Multiplikation",
+    "note": "5 × 2 = fünf Gruppen mit je 2 = 2 + 2 + 2 + 2 + 2 = 10."
+   },
+   "MU4": {
+    "title": "Multiplikation als Gruppen von Dingen",
+    "note": "4 Gruppen mit je 2 = 4 × 2 = 8 Äpfel."
+   },
+   "MU5": {
+    "title": "Strategien zum Multiplizieren",
+    "note": "Zähle in Fünferschritten: 5, 10, 15, 20, 25, 30, also ist 6 × 5 = 30."
+   },
+   "MU6": {
+    "title": "Mit Vielfachen von 10 multiplizieren",
+    "note": "3 × 2 = 6, mal zehn = 60."
+   },
+   "MU7": {
+    "title": "Muster in der Einmaleins-Tabelle",
+    "note": "Alle Vielfachen von 10 enden auf 0."
+   },
+   "MU8": {
+    "title": "Die Idee der Division",
+    "note": "12 geteilt durch 3 = 12 auf 3 gleiche Gruppen mit je 4 verteilen."
+   },
+   "FR1": {
+    "title": "Brüche mit Bildern und am Zahlenstrahl vergleichen",
+    "note": "Halbe sind größer als Viertel, also ist 1/2 größer als 1/4."
+   },
+   "FR2": {
+    "title": "Verschiedene Wege, 1 als Bruch zu schreiben",
+    "note": "Wenn Zähler und Nenner gleich sind (4/4), ist es ein Ganzes."
+   },
+   "FR3": {
+    "title": "Modelle für gleichwertige Brüche",
+    "note": "2/4 bedeckt genauso viel wie 1/2, also sind sie gleichwertig."
+   },
+   "FR4": {
+    "title": "Grundlagen der Brüche",
+    "note": "1 Teil von 4 gleichen Teilen = 1/4."
+   },
+   "FR5": {
+    "title": "Brüche auf dem Zahlenstrahl",
+    "note": "Der erste Strich liegt bei 1/4 des Weges von 0 bis 1."
+   },
+   "FR6": {
+    "title": "Mehr als ein gleicher Teil",
+    "note": "3 gefärbte von 4 gleichen Teilen = 3/4."
+   },
+   "FR7": {
+    "title": "Zähler und Nenner eines Bruchs",
+    "note": "Der Nenner ist die untere Zahl (5): die Gesamtzahl der gleichen Teile."
+   },
+   "FR8": {
+    "title": "Ganze Zahlen als Brüche",
+    "note": "3 = 3/1, das sind 3 Ganze."
+   },
+   "AP1": {
+    "title": "Einführung in Fläche und Einheitsquadrate",
+    "note": "Die Fläche ist die Anzahl der Einheitsquadrate, die eine Form ausfüllen."
+   },
+   "AP2": {
+    "title": "Einführung in den Umfang",
+    "note": "Der Umfang ist die gesamte Länge rund um eine Form."
+   },
+   "MA1": {
+    "title": "2-stellige Zahlen multiplizieren",
+    "note": "Zerlege jede Zahl in Zehner und Einer, multipliziere die Teile und addiere die Teilprodukte. Beispiel: 24 × 13 = (24 × 10) + (24 × 3) = 240 + 72 = 312."
+   },
+   "MA2": {
+    "title": "Einführung in die schriftliche Division",
+    "note": "Die schriftliche Division zerlegt eine große Aufgabe in Schritte: teilen, malnehmen, abziehen, herunterholen und wiederholen. So findest du heraus, wie oft eine Zahl in eine andere passt, manchmal mit Rest."
+   },
+   "MA3": {
+    "title": "Vergleichen mit der Multiplikation",
+    "note": "Beim Vergleichen mit der Multiplikation fragst du: „Wie viel Mal so viel?“ Ist eine Menge 4-mal so groß wie eine andere, multiplizierst du. 24 ist 4-mal so groß wie 6, denn 6 × 4 = 24."
+   },
+   "FM1": {
+    "title": "Teiler und Vielfache finden",
+    "note": "Ein Teiler teilt eine Zahl ohne Rest; ein Vielfaches erhältst du, wenn du eine Zahl mit 1, 2, 3 usw. multiplizierst. Teiler von 12: 1, 2, 3, 4, 6, 12. Vielfache von 3: 3, 6, 9, 12, 15."
+   },
+   "FM2": {
+    "title": "Primzahlen und zusammengesetzte Zahlen",
+    "note": "Eine Primzahl hat genau zwei Teiler: 1 und sich selbst (wie 2, 3, 5, 7, 11). Eine zusammengesetzte Zahl hat mehr als zwei Teiler (wie 4, 6, 8, 9). Die 1 ist weder das eine noch das andere."
+   },
+   "FR9": {
+    "title": "Einführung in gleichwertige Brüche",
+    "note": "Gleichwertige Brüche beschreiben dieselbe Menge mit anderen Zahlen. Multipliziere (oder teile) oben und unten mit derselben Zahl. 1/2 = 2/4 = 3/6."
+   },
+   "FR10": {
+    "title": "Brüche mit verschiedenen Nennern vergleichen",
+    "note": "Bringe die Brüche auf einen gemeinsamen Nenner (oder vergleiche sie mit einem Richtwert wie 1/2) und vergleiche dann die Zähler. Bei gleich großen Teilen siehst du, welcher Bruch größer ist."
+   },
+   "FR11": {
+    "title": "Brüche mit gleichem Nenner addieren",
+    "note": "Um Brüche mit gleichem Nenner zu addieren oder zu subtrahieren, rechnest du nur mit den Zählern; der Nenner bleibt gleich. 2/5 + 1/5 = 3/5."
+   },
+   "FR12": {
+    "title": "Brüche mit ganzen Zahlen multiplizieren",
+    "note": "Einen Bruch mit einer ganzen Zahl zu multiplizieren heißt, den Bruch mehrmals zu addieren. 3 × 2/5 = 2/5 + 2/5 + 2/5 = 6/5. Multipliziere die ganze Zahl mit dem Zähler; der Nenner bleibt gleich."
+   },
+   "DE1": {
+    "title": "Einführung in Dezimalzahlen",
+    "note": "Dezimalzahlen zeigen Teile eines Ganzen hinter dem Komma: Zehntel, Hundertstel und so weiter. 0,3 bedeutet 3 Zehntel (3/10); 0,30 ist gleich 0,3."
+   },
+   "DE2": {
+    "title": "Dezimalzahlen vergleichen",
+    "note": "Schreibe die Kommas untereinander und vergleiche die Ziffern von der größten Stelle an (erst Zehntel, dann Hundertstel). 0,7 ist größer als 0,65, denn 7 Zehntel sind mehr als 6 Zehntel."
+   },
+   "GE5": {
+    "title": "Winkel mit dem Winkelmesser messen",
+    "note": "Winkel misst man in Grad mit einem Winkelmesser. Lege seine Mitte auf den Scheitelpunkt und die Nulllinie an einen Schenkel und lies ab, wo der andere Schenkel liegt. Ein rechter Winkel hat 90 Grad, ein gestreckter Winkel 180 Grad."
+   },
+   "DE3": {
+    "title": "Stellenwert bei Dezimalzahlen",
+    "note": "Jede Stelle rechts vom Komma ist zehnmal kleiner: Zehntel, Hundertstel, Tausendstel. In 3,142 bedeutet die 1 ein Zehntel, die 4 vier Hundertstel und die 2 zwei Tausendstel."
+   },
+   "DE4": {
+    "title": "Dezimalzahlen addieren",
+    "note": "Schreibe die Kommas untereinander und rechne dann Spalte für Spalte wie mit ganzen Zahlen. 0,3 + 0,45 = 0,75."
+   },
+   "DE5": {
+    "title": "Dezimalzahlen multiplizieren",
+    "note": "Multipliziere wie mit ganzen Zahlen und zähle dann alle Ziffern hinter dem Komma in beiden Faktoren: So viele Nachkommastellen hat das Ergebnis. 0,3 × 0,2 = 0,06."
+   },
+   "DE6": {
+    "title": "Dezimalzahlen dividieren",
+    "note": "Wenn du eine Dezimalzahl durch eine ganze Zahl teilst, rechne wie gewohnt und setze das Komma im Ergebnis, sobald du das Komma der Zahl erreichst. 4,8 : 4 = 1,2."
+   },
+   "FR13": {
+    "title": "Brüche mit verschiedenen Nennern addieren",
+    "note": "Bringe die Brüche zuerst auf einen gemeinsamen Nenner (ein gemeinsames Vielfaches) und addiere dann die Zähler. 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+   },
+   "FR14": {
+    "title": "Zwei Brüche multiplizieren",
+    "note": "Multipliziere Zähler mit Zähler und Nenner mit Nenner. 2/3 × 4/5 = 8/15. Wenn du mit einem Bruch kleiner als 1 multiplizierst, wird das Ergebnis kleiner."
+   },
+   "FR15": {
+    "title": "Einen Stammbruch durch eine ganze Zahl teilen",
+    "note": "Wenn du einen Stammbruch durch eine ganze Zahl teilst, zerlegst du ihn in so viele gleiche, kleinere Teile. 1/2 : 3 = 1/6, denn ein Drittel von einem Halben ist ein Sechstel."
+   },
+   "OP1": {
+    "title": "Mit Zehnerpotenzen multiplizieren und dividieren",
+    "note": "Beim Multiplizieren mit 10, 100 oder 1000 rückt das Komma nach rechts, beim Dividieren nach links. 4,2 × 100 = 420; 4,2 : 10 = 0,42."
+   },
+   "OP2": {
+    "title": "Die Rechenreihenfolge",
+    "note": "Sie sagt, was zuerst kommt: Klammern, dann Potenzen, dann Mal und Geteilt (von links nach rechts), dann Plus und Minus (von links nach rechts). Bei 2 + 3 × 4 rechnest du zuerst mal: 2 + 12 = 14."
+   },
+   "VO1": {
+    "title": "Volumen mit Einheitswürfeln",
+    "note": "Das Volumen ist der Platz, den ein Körper einnimmt, gemessen in Einheitswürfeln. Bei einem Quader rechnest du Länge × Breite × Höhe. In eine Kiste mit 2 × 3 × 4 passen 24 Einheitswürfel."
+   },
+   "VO2": {
+    "title": "Maßeinheiten umrechnen",
+    "note": "Zum Umrechnen brauchst du die Beziehung zwischen den Einheiten. Bei metrischen Einheiten multiplizierst oder teilst du meist durch Zehnerpotenzen. 1 Meter = 100 Zentimeter, also sind 3 Meter = 300 Zentimeter."
+   },
+   "CP1": {
+    "title": "Einführung in das Koordinatensystem",
+    "note": "Das Koordinatensystem besteht aus zwei Zahlengeraden: der waagerechten x-Achse und der senkrechten y-Achse. Sie treffen sich im Ursprung (0, 0). Einen Punkt gibt man mit (x, y) an: erst x zur Seite, dann y nach oben."
+   },
+   "RT1": {
+    "title": "Einführung in Verhältnisse",
+    "note": "Ein Verhältnis vergleicht zwei Mengen. Braucht ein Rezept 2 Tassen Mehl auf 3 Tassen Zucker, ist das Verhältnis von Mehl zu Zucker 2 zu 3 (geschrieben 2:3). Du kannst beide Teile mit derselben Zahl multiplizieren oder durch sie teilen."
+   },
+   "RT2": {
+    "title": "Einführung in Raten",
+    "note": "Eine Rate vergleicht zwei verschiedene Größen, zum Beispiel Kilometer und Stunden. Eine Einheitsrate gibt die Menge für eine Einheit an, etwa 60 Kilometer pro Stunde. Du findest sie durch Teilen."
+   },
+   "PC1": {
+    "title": "Was Prozent bedeutet",
+    "note": "Prozent heißt „von hundert“. 25 % bedeutet 25 von 100, also der Bruch 25/100 und die Dezimalzahl 0,25. Um einen Prozentsatz einer Zahl zu finden, nutzt du den Bruch oder die Dezimalzahl."
+   },
+   "FR16": {
+    "title": "Division von Brüchen verstehen",
+    "note": "Beim Teilen durch einen Bruch fragst du, wie oft der Bruch in die Zahl passt. 1 geteilt durch 1/4 ist 4, denn vier Viertel passen in ein Ganzes. Durch einen Bruch teilen ist dasselbe wie mit dem Kehrwert (dem umgedrehten Bruch) multiplizieren."
+   },
+   "IN1": {
+    "title": "Einführung in negative Zahlen",
+    "note": "Negative Zahlen sind kleiner als null und stehen auf der Zahlengeraden links von der Null. Man braucht sie zum Beispiel für Temperaturen unter null oder für Schulden. -3 ist kleiner als -1, und -1 ist kleiner als 0."
+   },
+   "IN2": {
+    "title": "Der Betrag",
+    "note": "Der Betrag einer Zahl ist ihr Abstand zur Null auf der Zahlengeraden, deshalb ist er nie negativ. Der Betrag von -4 ist 4, und der Betrag von 4 ist auch 4."
+   },
+   "CP2": {
+    "title": "Das Koordinatensystem: vier Quadranten",
+    "note": "Wenn x- und y-Achse in beide Richtungen gehen, teilen sie die Ebene in vier Quadranten. Koordinaten können negativ sein: Das Vorzeichen von x sagt links oder rechts, das von y oben oder unten."
+   },
+   "EE1": {
+    "title": "Was ist eine Variable?",
+    "note": "Eine Variable ist ein Buchstabe oder Zeichen für eine Zahl, die wir noch nicht kennen, wie x oder n. Der Term x + 5 enthält eine Variable; wenn wir x kennen, können wir seinen Wert ausrechnen."
+   },
+   "EE2": {
+    "title": "Terme berechnen",
+    "note": "Setze den Wert für die Variable ein und rechne dann aus. Wenn x = 3, dann ist 2x + 1 = 2(3) + 1 = 7."
+   },
+   "EE3": {
+    "title": "Gleichungen in einem Schritt lösen",
+    "note": "Eine Gleichung sagt, dass zwei Dinge gleich sind. Rechne auf beiden Seiten dasselbe, bis die Variable allein steht. Bei x + 4 = 10 ziehst du auf beiden Seiten 4 ab: x = 6."
+   },
+   "GE6": {
+    "title": "Die Fläche von Dreiecken",
+    "note": "Die Fläche eines Dreiecks ist die Hälfte von Grundseite mal Höhe: A = (1/2) × Grundseite × Höhe. Die Höhe ist der senkrechte Abstand von der Grundseite zur gegenüberliegenden Ecke. Ein Dreieck mit Grundseite 6 und Höhe 4 hat die Fläche 12."
+   },
+   "ST1": {
+    "title": "Mittelwert, Median und Modus",
+    "note": "Sie beschreiben die Mitte von Daten. Mittelwert: alle Werte addieren und durch ihre Anzahl teilen. Median: der mittlere Wert, wenn die Daten geordnet sind. Modus: der Wert, der am häufigsten vorkommt."
+   },
+   "PR1": {
+    "title": "Einführung in proportionale Zuordnungen",
+    "note": "Zwei Größen sind proportional, wenn ihr Verhältnis immer gleich bleibt. Kostet ein Apfel 2 Dollar, dann kosten 2 Äpfel 4 und 3 Äpfel 6 Dollar: immer 2 Dollar pro Apfel."
+   },
+   "PR2": {
+    "title": "Der Proportionalitätsfaktor",
+    "note": "Bei einer proportionalen Zuordnung y = kx ist k der Proportionalitätsfaktor, der beide Größen verbindet. Wenn y = 3x, dann ist k = 3: y ist immer 3-mal so groß wie x."
+   },
+   "PR3": {
+    "title": "Proportionalität im Graphen erkennen",
+    "note": "Der Graph einer proportionalen Zuordnung ist eine Gerade durch den Ursprung (0, 0). Der Proportionalitätsfaktor ist der y-Wert bei x = 1 und zeigt auch, wie steil die Gerade ist."
+   },
+   "IN3": {
+    "title": "Negative Zahlen addieren und subtrahieren",
+    "note": "Auf der Zahlengeraden gehst du beim Addieren einer positiven Zahl nach rechts, beim Addieren einer negativen nach links. Eine Zahl zu subtrahieren ist dasselbe, wie ihre Gegenzahl zu addieren. 3 + (-5) = -2 und 3 - (-2) = 3 + 2 = 5."
+   },
+   "IN4": {
+    "title": "Negative Zahlen multiplizieren",
+    "note": "Haben zwei Zahlen dasselbe Vorzeichen, ist das Ergebnis positiv; bei verschiedenen Vorzeichen ist es negativ. Also (-3) × (-4) = 12, aber (-3) × 4 = -12."
+   },
+   "EE4": {
+    "title": "Gleichungen in zwei Schritten lösen",
+    "note": "Hier brauchst du zwei Rechenschritte. Mache zuerst Plus oder Minus rückgängig, dann Mal oder Geteilt. Bei 2x + 3 = 11 ziehst du 3 ab: 2x = 8, dann teilst du durch 2: x = 4."
+   },
+   "EE5": {
+    "title": "Das Distributivgesetz",
+    "note": "Das Distributivgesetz sagt: a(b + c) = ab + ac. Multipliziere die Zahl vor der Klammer mit jedem Teil in der Klammer. Also 3(x + 2) = 3x + 6."
+   },
+   "PC2": {
+    "title": "Prozentaufgaben lösen",
+    "note": "Schreibe den Prozentsatz als Dezimalzahl oder Bruch und multipliziere. 20 % von 50 = 0,20 × 50 = 10. So berechnet man Trinkgeld, Rabatte und Steuern."
+   },
+   "GE7": {
+    "title": "Maßstabszeichnungen",
+    "note": "Eine Maßstabszeichnung zeigt einen echten Gegenstand in einer anderen Größe, zum Beispiel 1 cm = 2 m. Um die echte Länge zu finden, multiplizierst du die Länge in der Zeichnung mit dem Maßstab."
+   },
+   "GE8": {
+    "title": "Die Fläche eines Kreises",
+    "note": "Die Fläche eines Kreises ist Pi mal Radius zum Quadrat: A = Pi × r × r. Der Radius ist der Abstand von der Mitte zum Rand. Mit Pi ≈ 3,14 hat ein Kreis mit Radius 2 eine Fläche von etwa 12,56."
+   },
+   "GE9": {
+    "title": "Komplementär- und Supplementärwinkel",
+    "note": "Zwei Winkel sind Komplementärwinkel, wenn sie zusammen 90 Grad ergeben, und Supplementärwinkel, wenn sie 180 Grad ergeben. Bei 30 Grad ist der Komplementärwinkel 60 Grad und der Supplementärwinkel 150 Grad."
+   },
+   "ST2": {
+    "title": "Theoretische und experimentelle Wahrscheinlichkeit",
+    "note": "Die theoretische Wahrscheinlichkeit ist das, was bei gleich wahrscheinlichen Ergebnissen zu erwarten ist (eine faire Münze zeigt mit 1/2 Kopf). Die experimentelle ist das, was beim Ausprobieren wirklich passiert. Bei vielen Versuchen nähert sie sich der theoretischen an."
+   },
+   "EX1": {
+    "title": "Potenzgesetze",
+    "note": "Eine Hochzahl zeigt wiederholtes Malnehmen: 2^3 = 2 × 2 × 2 = 8. Beim Multiplizieren von Potenzen mit gleicher Basis addierst du die Hochzahlen: x^2 × x^3 = x^5. Beim Dividieren subtrahierst du sie."
+   },
+   "SR1": {
+    "title": "Einführung in Quadratwurzeln",
+    "note": "Die Quadratwurzel einer Zahl ist der Wert, der mit sich selbst multipliziert diese Zahl ergibt. Die Quadratwurzel von 9 ist 3, denn 3 × 3 = 9. Quadratzahlen wie 1, 4, 9, 16 und 25 haben ganzzahlige Wurzeln."
+   },
+   "SN1": {
+    "title": "Wissenschaftliche Schreibweise",
+    "note": "Sehr große oder sehr kleine Zahlen schreibt man als Zahl zwischen 1 und 10 mal eine Zehnerpotenz. 4000 = 4 × 10^3 und 0,004 = 4 × 10^-3. So lassen sie sich leichter schreiben und vergleichen."
+   },
+   "LE1": {
+    "title": "Gleichungen mit Variablen auf beiden Seiten",
+    "note": "Bringe alle Teile mit der Variable auf eine Seite und die Zahlen auf die andere, indem du auf beiden Seiten dasselbe rechnest. Bei 3x = x + 4 ziehst du x ab: 2x = 4, also x = 2."
+   },
+   "LE2": {
+    "title": "Einführung in die Steigung",
+    "note": "Die Steigung sagt, wie steil eine Gerade ist: Höhenunterschied geteilt durch waagerechten Unterschied. Steigung 2 heißt, die Gerade geht 2 nach oben für jeden Schritt zur Seite. Geht es bergab, ist die Steigung negativ."
+   },
+   "LE3": {
+    "title": "Die Normalform einer Geraden",
+    "note": "Die Normalform ist y = mx + b. Dabei ist m die Steigung und b der y-Achsenabschnitt (wo die Gerade die y-Achse schneidet). Bei y = 2x + 3 ist die Steigung 2, und die Gerade schneidet die y-Achse bei 3."
+   },
+   "FN1": {
+    "title": "Einführung in Funktionen",
+    "note": "Eine Funktion ist eine Regel, die zu jeder Eingabe genau eine Ausgabe liefert, wie eine Maschine: eine Zahl hinein, eine Zahl heraus. Heißt die Regel „plus 2“, wird aus 5 immer 7."
+   },
+   "FN2": {
+    "title": "Lineare Funktionen erkennen",
+    "note": "Der Graph einer linearen Funktion ist eine Gerade, und sie ändert sich immer um denselben Betrag. Wenn y jedes Mal gleich viel wächst, sobald x um 1 größer wird, ist die Funktion linear."
+   },
+   "GE10": {
+    "title": "Einführung in den Satz des Pythagoras",
+    "note": "Im rechtwinkligen Dreieck gilt a^2 + b^2 = c^2. Dabei ist c die Hypotenuse (die längste Seite, gegenüber dem rechten Winkel). Sind die Katheten 3 und 4 lang, dann ist c^2 = 9 + 16 = 25, also c = 5."
+   },
+   "GE11": {
+    "title": "Einführung in Abbildungen",
+    "note": "Eine Abbildung bewegt oder verändert eine Figur. Eine Verschiebung schiebt sie, eine Spiegelung klappt sie an einer Geraden um, und eine Drehung dreht sie um einen Punkt. Dabei bleibt die Figur gleich groß."
+   },
+   "GE12": {
+    "title": "Das Volumen von Zylindern",
+    "note": "Das Volumen eines Zylinders ist die Fläche seines Grundkreises mal die Höhe: V = Pi × r^2 × h. Ein Zylinder mit Radius 2 und Höhe 5 hat ein Volumen von etwa 3,14 × 4 × 5 = 62,8 Kubikeinheiten."
+   },
+   "ST3": {
+    "title": "Ein Streudiagramm zeichnen",
+    "note": "Ein Streudiagramm zeigt Datenpaare als Punkte und damit den Zusammenhang zweier Größen. Gehen die Punkte nach oben, wachsen beide Größen zusammen (positiver Zusammenhang); gehen sie nach unten, ist der Zusammenhang negativ."
+   }
+  }
+ }
+}

@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Which of these is a good time to have Fire in your home?", "choices": ["Always", "Only when it's cold", "When you want to play", "Only when you need to cook"], "answer": 3, "explain": "Fire likes to cook and light nights but doesn't like to be left alone."}, {"type": "mc", "q": "What do we learn about Fire in the story?", "choices": ["It's small", "It's wild", "It's helpful", "It's dangerous"], "answer": 2, "explain": "Fire cooks your food and lights your night."}, {"type": "mc", "q": "What does Fire like to do with people?", "choices": ["Be alone", "Play", "Cook", "Light nights"], "answer": 2, "explain": "Fire likes to cook your food."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is telling the story?",
+   "choices": [
+    "A cook",
+    "The wind",
+    "Fire"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui raconte l'histoire ?",
+     "choices": [
+      "Un cuisinier",
+      "Le vent",
+      "Le feu"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cuenta la historia?",
+     "choices": [
+      "Un cocinero",
+      "El viento",
+      "El fuego"
+     ]
+    },
+    "de": {
+     "q": "Wer erzählt die Geschichte?",
+     "choices": [
+      "Ein Koch",
+      "Der Wind",
+      "Das Feuer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does fire start?",
+   "choices": [
+    "As a small spark",
+    "As a drop of water",
+    "As a big stone"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment le feu commence-t-il ?",
+     "choices": [
+      "Par une petite étincelle",
+      "Par une goutte d'eau",
+      "Par une grosse pierre"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo empieza el fuego?",
+     "choices": [
+      "Como una pequeña chispa",
+      "Como una gota de agua",
+      "Como una piedra grande"
+     ]
+    },
+    "de": {
+     "q": "Wie fängt das Feuer an?",
+     "choices": [
+      "Als kleiner Funke",
+      "Als Wassertropfen",
+      "Als großer Stein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What must you never do with fire at home?",
+   "choices": [
+    "Talk about it",
+    "Leave it alone",
+    "Look at it"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que ne faut-il jamais faire avec le feu à la maison ?",
+     "choices": [
+      "En parler",
+      "Le laisser seul",
+      "Le regarder"
+     ]
+    },
+    "es": {
+     "q": "¿Qué no debes hacer nunca con el fuego en casa?",
+     "choices": [
+      "Hablar de él",
+      "Dejarlo solo",
+      "Mirarlo"
+     ]
+    },
+    "de": {
+     "q": "Was darfst du mit Feuer zu Hause nie machen?",
+     "choices": [
+      "Darüber reden",
+      "Es allein lassen",
+      "Es ansehen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

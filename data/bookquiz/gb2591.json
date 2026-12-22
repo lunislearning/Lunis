@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is the witch's house in Hansel and Gretel made of?",
+   "choices": [
+    "Stone",
+    "Gold",
+    "Bread, cakes and sugar"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "En quoi est faite la maison de la sorcière dans Hansel et Gretel ?",
+     "choices": [
+      "En pierre",
+      "En or",
+      "En pain, en gâteau et en sucre"
+     ]
+    },
+    "es": {
+     "q": "¿De qué es la casa de la bruja en Hansel y Gretel?",
+     "choices": [
+      "De piedra",
+      "De oro",
+      "De pan, pasteles y azúcar"
+     ]
+    },
+    "de": {
+     "q": "Woraus ist das Hexenhaus in Hänsel und Gretel?",
+     "choices": [
+      "Aus Stein",
+      "Aus Gold",
+      "Aus Brot, Kuchen und Zucker"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Rapunzel let down from the tower?",
+   "choices": [
+    "A basket",
+    "A ladder",
+    "Her hair"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que fait descendre Raiponce de la tour ?",
+     "choices": [
+      "Un panier",
+      "Une échelle",
+      "Ses cheveux"
+     ]
+    },
+    "es": {
+     "q": "¿Qué deja caer Rapunzel desde la torre?",
+     "choices": [
+      "Una cesta",
+      "Una escalera",
+      "Su pelo"
+     ]
+    },
+    "de": {
+     "q": "Was lässt Rapunzel vom Turm herunter?",
+     "choices": [
+      "Einen Korb",
+      "Eine Leiter",
+      "Ihr Haar"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What must the queen guess to keep her child?",
+   "choices": [
+    "A secret number",
+    "Her own age",
+    "Rumpelstiltskin's name"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que doit deviner la reine pour garder son enfant ?",
+     "choices": [
+      "Un nombre secret",
+      "Son propre âge",
+      "Le nom de Rumpelstiltskin"
+     ]
+    },
+    "es": {
+     "q": "¿Qué debe adivinar la reina para quedarse con su hijo?",
+     "choices": [
+      "Un número secreto",
+      "Su propia edad",
+      "El nombre de Rumpelstiltskin"
+     ]
+    },
+    "de": {
+     "q": "Was muss die Königin erraten, um ihr Kind zu behalten?",
+     "choices": [
+      "Eine geheime Zahl",
+      "Ihr eigenes Alter",
+      "Rumpelstilzchens Namen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who pretends to be Little Red-Cap's grandmother?",
+   "choices": [
+    "A fox",
+    "The wolf",
+    "The hunter"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui se fait passer pour la grand-mère du Petit Chaperon rouge ?",
+     "choices": [
+      "Un renard",
+      "Le loup",
+      "Le chasseur"
+     ]
+    },
+    "es": {
+     "q": "¿Quién se hace pasar por la abuela de Caperucita Roja?",
+     "choices": [
+      "Un zorro",
+      "El lobo",
+      "El cazador"
+     ]
+    },
+    "de": {
+     "q": "Wer gibt sich als Großmutter von Rotkäppchen aus?",
+     "choices": [
+      "Ein Fuchs",
+      "Der Wolf",
+      "Der Jäger"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who helps the shoemaker at night?",
+   "choices": [
+    "Mice",
+    "Little elves",
+    "His children"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui aide le cordonnier la nuit ?",
+     "choices": [
+      "Des souris",
+      "De petits lutins",
+      "Ses enfants"
+     ]
+    },
+    "es": {
+     "q": "¿Quién ayuda al zapatero por la noche?",
+     "choices": [
+      "Unos ratones",
+      "Unos duendecillos",
+      "Sus hijos"
+     ]
+    },
+    "de": {
+     "q": "Wer hilft dem Schuster in der Nacht?",
+     "choices": [
+      "Mäuse",
+      "Kleine Wichtel",
+      "Seine Kinder"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

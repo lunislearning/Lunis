@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What was happening in the class when the teacher was absent?", "choices": ["writing on the board", "playing", "taking a nap"], "answer": 1, "explain": "All the naughty students were playing in the class."}, {"type": "mc", "q": "Who was teaching the lesson?", "choices": ["the teacher", "the absent teacher", "one of the naughty students"], "answer": 2, "explain": "One of the student writing on the board and he said all the students come here."}, {"type": "mc", "q": "What did the naughty students do after the one of the student teaching the lesson?", "choices": ["sleep", "play", "have a snack"], "answer": 1, "explain": "All the students enjoying the day."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who was absent?",
+   "choices": [
+    "The cook",
+    "The teacher",
+    "A student"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui était absent ?",
+     "choices": [
+      "Le cuisinier",
+      "Le professeur",
+      "Un élève"
+     ]
+    },
+    "es": {
+     "q": "¿Quién faltó ese día?",
+     "choices": [
+      "El cocinero",
+      "El maestro",
+      "Un alumno"
+     ]
+    },
+    "de": {
+     "q": "Wer war nicht da?",
+     "choices": [
+      "Der Koch",
+      "Der Lehrer",
+      "Ein Schüler"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where did one student write?",
+   "choices": [
+    "On the wall",
+    "In the sand",
+    "On the board"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où un élève a-t-il écrit ?",
+     "choices": [
+      "Sur le mur",
+      "Dans le sable",
+      "Au tableau"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde escribió un alumno?",
+     "choices": [
+      "En la pared",
+      "En la arena",
+      "En el pizarrón"
+     ]
+    },
+    "de": {
+     "q": "Wohin schrieb ein Schüler?",
+     "choices": [
+      "An die Wand",
+      "In den Sand",
+      "An die Tafel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did that boy do next?",
+   "choices": [
+    "He fell asleep",
+    "He went home",
+    "He taught a lesson"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait ce garçon ensuite ?",
+     "choices": [
+      "Il s'est endormi",
+      "Il est rentré chez lui",
+      "Il a fait la leçon"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo ese niño después?",
+     "choices": [
+      "Se durmió",
+      "Se fue a casa",
+      "Dio una lección"
+     ]
+    },
+    "de": {
+     "q": "Was machte dieser Junge dann?",
+     "choices": [
+      "Er schlief ein",
+      "Er ging nach Hause",
+      "Er gab Unterricht"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

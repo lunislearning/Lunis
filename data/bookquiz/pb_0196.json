@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Why did Mr. Fish wake up quickly?", "choices": ["to go to the clouds for vacation", "to get more fish food", "to finish reading the letter", "to avoid being very fishy"], "answer": 3, "explain": "Mr. Fish was worried about being described as fishy if he slept too much."}, {"type": "mc", "q": "What was the problem when Mr. Fish wrote the letter?", "choices": ["Mr. Fish ran out of fish food", "Mr. Fish forgot to wake up", "Mr. Fish got lost in the clouds", "Mr. Fish had no more letters"], "answer": 0, "explain": "Mr. Fish needed to feed his fish and forgot to do so."}, {"type": "mc", "q": "Why did Mr. Fish's friend write the letter?", "choices": ["to ask Mr. Fish to go to the clouds", "to remind Mr. Fish to wake up", "to tell Mr. Fish to finish reading", "to ask Mr. Fish to write more letters"], "answer": 1, "explain": "The letter was meant to help Mr. Fish remember to wake up and eat his fish food."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How long has Mr. Fish been sleeping?",
+   "choices": [
+    "2 days and 2 hours",
+    "1 hour",
+    "10 days"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Depuis combien de temps M. Poisson dort-il ?",
+     "choices": [
+      "2 jours et 2 heures",
+      "1 heure",
+      "10 jours"
+     ]
+    },
+    "es": {
+     "q": "¿Cuánto tiempo lleva dormido el Sr. Pez?",
+     "choices": [
+      "2 días y 2 horas",
+      "1 hora",
+      "10 días"
+     ]
+    },
+    "de": {
+     "q": "Wie lange schläft Herr Fisch schon?",
+     "choices": [
+      "2 Tage und 2 Stunden",
+      "1 Stunde",
+      "10 Tage"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the letter tell Mr. Fish to do?",
+   "choices": [
+    "Eat less",
+    "Wake up",
+    "Swim faster"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que demande la lettre à M. Poisson ?",
+     "choices": [
+      "Manger moins",
+      "Se réveiller",
+      "Nager plus vite"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le pide la carta al Sr. Pez?",
+     "choices": [
+      "Comer menos",
+      "Despertarse",
+      "Nadar más rápido"
+     ]
+    },
+    "de": {
+     "q": "Was soll Herr Fisch laut dem Brief tun?",
+     "choices": [
+      "Weniger fressen",
+      "Aufwachen",
+      "Schneller schwimmen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What ran out?",
+   "choices": [
+    "Paper",
+    "Water",
+    "Fish food"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui manque à la fin ?",
+     "choices": [
+      "Le papier",
+      "L'eau",
+      "La nourriture pour poissons"
+     ]
+    },
+    "es": {
+     "q": "¿Qué se acabó?",
+     "choices": [
+      "El papel",
+      "El agua",
+      "La comida para peces"
+     ]
+    },
+    "de": {
+     "q": "Was ist ausgegangen?",
+     "choices": [
+      "Das Papier",
+      "Das Wasser",
+      "Das Fischfutter"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

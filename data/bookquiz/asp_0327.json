@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What animal is drinking water with the lion?", "choices": ["elephant", "giraffe", "zebra"], "answer": 0, "explain": "The elephant is the only one explicitly mentioned as drinking water with the lion."}, {"type": "mc", "q": "How many animals are walking to the water?", "choices": ["5", "6", "7"], "answer": 0, "explain": "There are 5 impalas and 6 warthogs walking to the water."}, {"type": "mc", "q": "Which animal is running to the water?", "choices": ["elephant", "zebra", "giraffe"], "answer": 1, "explain": "The zebras are running to the water."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How many giraffes are going to drink?",
+   "choices": [
+    "1",
+    "2",
+    "7"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Combien de girafes vont boire ?",
+     "choices": [
+      "1",
+      "2",
+      "7"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántas jirafas van a beber?",
+     "choices": [
+      "1",
+      "2",
+      "7"
+     ]
+    },
+    "de": {
+     "q": "Wie viele Giraffen gehen trinken?",
+     "choices": [
+      "1",
+      "2",
+      "7"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the zebras doing?",
+   "choices": [
+    "Swimming",
+    "Running to the water",
+    "Sleeping"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que font les zèbres ?",
+     "choices": [
+      "Ils nagent",
+      "Ils courent vers l'eau",
+      "Ils dorment"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hacen las cebras?",
+     "choices": [
+      "Nadan",
+      "Corren hacia el agua",
+      "Duermen"
+     ]
+    },
+    "de": {
+     "q": "Was machen die Zebras?",
+     "choices": [
+      "Sie schwimmen",
+      "Sie laufen zum Wasser",
+      "Sie schlafen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who drinks with the lion?",
+   "choices": [
+    "One elephant",
+    "Nine fish",
+    "Two giraffes"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui boit avec le lion ?",
+     "choices": [
+      "Un éléphant",
+      "Neuf poissons",
+      "Deux girafes"
+     ]
+    },
+    "es": {
+     "q": "¿Quién bebe con el león?",
+     "choices": [
+      "Un elefante",
+      "Nueve peces",
+      "Dos jirafas"
+     ]
+    },
+    "de": {
+     "q": "Wer trinkt mit dem Löwen?",
+     "choices": [
+      "Ein Elefant",
+      "Neun Fische",
+      "Zwei Giraffen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

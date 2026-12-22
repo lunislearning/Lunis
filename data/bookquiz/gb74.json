@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did Aunt Sylvie use to identify Tom among the tomato vines and jimson weeds?", "choices": ["broom", "spectacles", "cat", "roundabout"], "answer": 2, "explain": "Aunt Sylvie used her cat to find Tom hiding among the garden plants."}, {"type": "mc", "q": "Why did Aunt Sylvie shout from the open door?", "choices": ["to scare away a burglar", "to find her lost cat", "to call out to her lost nephew", "to water the tomato plants"], "answer": 2, "explain": "Aunt Sylvie shouted to locate her missing nephew."}, {"type": "mc", "q": "What does Tom's aunt find on his hands and mouth after catching him hiding?", "choices": ["jam", "cat fur", "vegetable dirt", "broom dust"], "answer": 0, "explain": "Tom's aunt found jam on his hands and mouth, indicating he had been eating it."}, {"type": "mc", "q": "What did Aunt Polly want to do with the boy who was missing?", "choices": ["scold him", "find him", "punish him"], "answer": 1, "explain": "Aunt Polly searched for the missing boy in the house and garden."}, {"type": "mc", "q": "What did Aunt Polly find when she looked under the bed?", "choices": ["a cat", "a boy", "nothing"], "answer": 0, "explain": "Aunt Polly found the cat under the bed while searching for the missing boy."}, {"type": "mc", "q": "What did Aunt Polly use to look for Tom?", "choices": ["spectacles", "broom", "cat"], "answer": 0, "explain": "Aunt Polly used her spectacles to look for Tom as she thought he had gone missing."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How does Tom get the fence painted?",
+   "choices": [
+    "He asks Aunt Polly",
+    "He pays a painter",
+    "He makes his friends think it is fun"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment Tom fait-il peindre la clôture ?",
+     "choices": [
+      "Il demande à tante Polly",
+      "Il paie un peintre",
+      "Il fait croire à ses amis que c'est amusant"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo consigue Tom que pinten la cerca?",
+     "choices": [
+      "Se lo pide a la tía Polly",
+      "Le paga a un pintor",
+      "Hace creer a sus amigos que es divertido"
+     ]
+    },
+    "de": {
+     "q": "Wie schafft es Tom, dass der Zaun gestrichen wird?",
+     "choices": [
+      "Er bittet Tante Polly",
+      "Er bezahlt einen Maler",
+      "Er lässt seine Freunde glauben, es mache Spaß"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where do Tom and Becky get lost?",
+   "choices": [
+    "In a forest",
+    "In a big city",
+    "In a cave"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où Tom et Becky se perdent-ils ?",
+     "choices": [
+      "Dans une forêt",
+      "Dans une grande ville",
+      "Dans une grotte"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde se pierden Tom y Becky?",
+     "choices": [
+      "En un bosque",
+      "En una gran ciudad",
+      "En una cueva"
+     ]
+    },
+    "de": {
+     "q": "Wo verirren sich Tom und Becky?",
+     "choices": [
+      "In einem Wald",
+      "In einer großen Stadt",
+      "In einer Höhle"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do the boys play at on the island?",
+   "choices": [
+    "Pirates",
+    "Kings",
+    "Doctors"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "À quoi jouent les garçons sur l'île ?",
+     "choices": [
+      "Aux pirates",
+      "Aux rois",
+      "Au docteur"
+     ]
+    },
+    "es": {
+     "q": "¿A qué juegan los niños en la isla?",
+     "choices": [
+      "A los piratas",
+      "A los reyes",
+      "A los doctores"
+     ]
+    },
+    "de": {
+     "q": "Was spielen die Jungen auf der Insel?",
+     "choices": [
+      "Piraten",
+      "Könige",
+      "Arzt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which event do the missing boys surprise everyone at?",
+   "choices": [
+    "Their own funeral",
+    "A school test",
+    "A wedding"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Lors de quel événement les garçons disparus surprennent-ils tout le monde ?",
+     "choices": [
+      "À leur propre enterrement",
+      "À un examen",
+      "À un mariage"
+     ]
+    },
+    "es": {
+     "q": "¿En qué ceremonia sorprenden a todos los niños perdidos?",
+     "choices": [
+      "En su propio funeral",
+      "En un examen",
+      "En una boda"
+     ]
+    },
+    "de": {
+     "q": "Wo überraschen die vermissten Jungen alle?",
+     "choices": [
+      "Bei ihrer eigenen Trauerfeier",
+      "Bei einer Prüfung",
+      "Bei einer Hochzeit"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do Tom and Huck find at the end?",
+   "choices": [
+    "A lost dog",
+    "A map of the world",
+    "A treasure"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que trouvent Tom et Huck à la fin ?",
+     "choices": [
+      "Un chien perdu",
+      "Une carte du monde",
+      "Un trésor"
+     ]
+    },
+    "es": {
+     "q": "¿Qué encuentran Tom y Huck al final?",
+     "choices": [
+      "Un perro perdido",
+      "Un mapa del mundo",
+      "Un tesoro"
+     ]
+    },
+    "de": {
+     "q": "Was finden Tom und Huck am Ende?",
+     "choices": [
+      "Einen verlorenen Hund",
+      "Eine Weltkarte",
+      "Einen Schatz"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Why did the cat not want to come back?", "choices": ["play", "eat", "sleep"], "answer": 2, "explain": "The cat wants to stay in the basket for nap time."}, {"type": "mc", "q": "What did the cat not want to do according to the story?", "choices": ["play", "eat", "go outside"], "answer": 2, "explain": "The cat was told not to go outside."}, {"type": "mc", "q": "What did the cat not have, according to the story?", "choices": ["friend", "food", "toy"], "answer": 0, "explain": "The cat was asked if it had a friend."}, {"type": "mc", "q": "What does the cat want to do first?", "choices": ["play", "sit", "hello"], "answer": 0, "explain": "The cat is told to play with the narrator first."}, {"type": "mc", "q": "Why does the cat not want to go outside?", "choices": ["tired", "basket", "high"], "answer": 2, "explain": "The cat is told not to go outside because something is too high."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does the child want the cat to do at first?",
+   "choices": [
+    "Catch a mouse",
+    "Play with the child",
+    "Drink milk"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Au début, que veut l'enfant ?",
+     "choices": [
+      "Que le chat attrape une souris",
+      "Que le chat joue avec lui",
+      "Que le chat boive du lait"
+     ]
+    },
+    "es": {
+     "q": "Al principio, ¿qué quiere el niño que haga el gato?",
+     "choices": [
+      "Atrapar un ratón",
+      "Jugar con él",
+      "Beber leche"
+     ]
+    },
+    "de": {
+     "q": "Was soll die Katze am Anfang tun?",
+     "choices": [
+      "Eine Maus fangen",
+      "Mit dem Kind spielen",
+      "Milch trinken"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where should the cat sit?",
+   "choices": [
+    "In its basket",
+    "In a tree",
+    "On the table"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où le chat doit-il s'asseoir ?",
+     "choices": [
+      "Dans son panier",
+      "Dans un arbre",
+      "Sur la table"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde debe sentarse el gato?",
+     "choices": [
+      "En su cesta",
+      "En un árbol",
+      "En la mesa"
+     ]
+    },
+    "de": {
+     "q": "Wo soll die Katze sitzen?",
+     "choices": [
+      "In ihrem Korb",
+      "Auf einem Baum",
+      "Auf dem Tisch"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where should the cat not go?",
+   "choices": [
+    "Outside",
+    "To its basket",
+    "To the child"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où le chat ne doit-il pas aller ?",
+     "choices": [
+      "Dehors",
+      "Dans son panier",
+      "Vers l'enfant"
+     ]
+    },
+    "es": {
+     "q": "¿Adónde no debe ir el gato?",
+     "choices": [
+      "Afuera",
+      "A su cesta",
+      "Con el niño"
+     ]
+    },
+    "de": {
+     "q": "Wohin soll die Katze nicht gehen?",
+     "choices": [
+      "Nach draußen",
+      "In ihren Korb",
+      "Zum Kind"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What time is it when the cat comes back?",
+   "choices": [
+    "Bath time",
+    "Nap time",
+    "Dinner time"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que doit faire le chat quand il revient ?",
+     "choices": [
+      "Prendre un bain",
+      "Faire la sieste",
+      "Dîner"
+     ]
+    },
+    "es": {
+     "q": "¿De qué es hora cuando vuelve el gato?",
+     "choices": [
+      "Del baño",
+      "De la siesta",
+      "De la cena"
+     ]
+    },
+    "de": {
+     "q": "Wofür ist es Zeit, als die Katze zurückkommt?",
+     "choices": [
+      "Für ein Bad",
+      "Für ein Schläfchen",
+      "Für das Abendessen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which words does the child say again and again?",
+   "choices": [
+    "Run, cat!",
+    "Good night, cat!",
+    "Come back, cat!"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quels mots l'enfant répète-t-il ?",
+     "choices": [
+      "Cours, le chat !",
+      "Bonne nuit, le chat !",
+      "Reviens, le chat !"
+     ]
+    },
+    "es": {
+     "q": "¿Qué palabras repite el niño una y otra vez?",
+     "choices": [
+      "¡Corre, gato!",
+      "¡Buenas noches, gato!",
+      "¡Vuelve, gato!"
+     ]
+    },
+    "de": {
+     "q": "Welche Worte sagt das Kind immer wieder?",
+     "choices": [
+      "Lauf, Katze!",
+      "Gute Nacht, Katze!",
+      "Komm zurück, Katze!"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

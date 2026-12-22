@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does the narrator smell with their nose?", "choices": ["dirty socks", "beautiful flowers", "a balloon blowing"], "answer": 1, "explain": "The narrator smells beautiful flowers."}, {"type": "mc", "q": "What does the narrator see with their eyes?", "choices": ["a balloon blowing", "a happy cat", "the salty sea"], "answer": 1, "explain": "The narrator sees a happy cat."}, {"type": "mc", "q": "What does the narrator taste with their mouth?", "choices": ["the salty sea", "a juicy sweet orange", "your hand"], "answer": 1, "explain": "The narrator tastes a juicy sweet orange."}, {"type": "mc", "q": "How does the narrator see a balloon?", "choices": ["Blowing away", "Happy cat", "Salt"], "answer": 0, "explain": "The balloon is seen blowing away in the wind."}, {"type": "mc", "q": "What does the character smell with their nose?", "choices": ["Dirty socks", "Beautiful flowers", "A balloon blowing away"], "answer": 0, "explain": "The character smells dirty socks first."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What do you smell with?",
+   "choices": [
+    "Your eyes",
+    "Your hand",
+    "Your nose"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec quoi sent-on les odeurs ?",
+     "choices": [
+      "Avec les yeux",
+      "Avec la main",
+      "Avec le nez"
+     ]
+    },
+    "es": {
+     "q": "¿Con qué olemos?",
+     "choices": [
+      "Con los ojos",
+      "Con la mano",
+      "Con la nariz"
+     ]
+    },
+    "de": {
+     "q": "Womit riechst du?",
+     "choices": [
+      "Mit den Augen",
+      "Mit der Hand",
+      "Mit der Nase"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What smells beautiful in the story?",
+   "choices": [
+    "Flowers",
+    "The sea",
+    "Socks"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui sent bon dans l'histoire ?",
+     "choices": [
+      "Les fleurs",
+      "La mer",
+      "Les chaussettes"
+     ]
+    },
+    "es": {
+     "q": "¿Qué huele bien en el cuento?",
+     "choices": [
+      "Las flores",
+      "El mar",
+      "Los calcetines"
+     ]
+    },
+    "de": {
+     "q": "Was riecht in der Geschichte gut?",
+     "choices": [
+      "Blumen",
+      "Das Meer",
+      "Socken"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is blowing away in the wind?",
+   "choices": [
+    "A balloon",
+    "A hat",
+    "A leaf"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui s'envole dans le vent ?",
+     "choices": [
+      "Un ballon",
+      "Un chapeau",
+      "Une feuille"
+     ]
+    },
+    "es": {
+     "q": "¿Qué se lleva el viento?",
+     "choices": [
+      "Un globo",
+      "Un sombrero",
+      "Una hoja"
+     ]
+    },
+    "de": {
+     "q": "Was fliegt im Wind davon?",
+     "choices": [
+      "Ein Luftballon",
+      "Ein Hut",
+      "Ein Blatt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does the sea taste?",
+   "choices": [
+    "Salty",
+    "Sweet",
+    "Like orange"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel goût a la mer ?",
+     "choices": [
+      "Salé",
+      "Sucré",
+      "Un goût d'orange"
+     ]
+    },
+    "es": {
+     "q": "¿A qué sabe el mar?",
+     "choices": [
+      "Salado",
+      "Dulce",
+      "A naranja"
+     ]
+    },
+    "de": {
+     "q": "Wie schmeckt das Meer?",
+     "choices": [
+      "Salzig",
+      "Süß",
+      "Nach Orange"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the child do with a hand?",
+   "choices": [
+    "Picks an apple",
+    "Waves goodbye",
+    "Takes your hand"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que fait l'enfant avec sa main ?",
+     "choices": [
+      "Il cueille une pomme",
+      "Il dit au revoir",
+      "Il prend ta main"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hace el niño con la mano?",
+     "choices": [
+      "Recoge una manzana",
+      "Dice adiós",
+      "Toma tu mano"
+     ]
+    },
+    "de": {
+     "q": "Was macht das Kind mit der Hand?",
+     "choices": [
+      "Es pflückt einen Apfel",
+      "Es winkt zum Abschied",
+      "Es nimmt deine Hand"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

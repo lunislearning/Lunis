@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did the man make to reach his bed?", "choices": ["a very long hoe handle", "a very high door frames", "a very long bed", "a very high bicycle"], "answer": 2, "explain": "The man needed to make his bed longer to reach it."}, {"type": "mc", "q": "Where did the man move to after making new furniture?", "choices": ["a very high bicycle", "a very long hoe handle", "a very long bed", "a big forest"], "answer": 3, "explain": "The man moved to a big forest after making new furniture to help him."}, {"type": "mc", "q": "What did the man use to eat with after making a long fork?", "choices": ["a very long hoe handle", "a very high door frames", "a very long bed", "a very long fork"], "answer": 3, "explain": "The man used the new long fork to eat with after making it."}, {"type": "mc", "q": "What did the man make to fix his too short bed?", "choices": ["a long handle", "a long fork", "a long bicycle"], "answer": 0, "explain": "Fixing the bed's size by making a longer handle."}, {"type": "mc", "q": "Where did the very tall man decide to live after making his improvements?", "choices": ["in a forest", "in a city", "in a small house"], "answer": 0, "explain": "Living in a big forest after improvements."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What was wrong with the man's bed?",
+   "choices": [
+    "It was too soft",
+    "It was too high",
+    "It was too short"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quel était le problème avec le lit de l'homme ?",
+     "choices": [
+      "Il était trop mou",
+      "Il était trop haut",
+      "Il était trop court"
+     ]
+    },
+    "es": {
+     "q": "¿Qué problema tenía la cama del hombre?",
+     "choices": [
+      "Era demasiado blanda",
+      "Era demasiado alta",
+      "Era demasiado corta"
+     ]
+    },
+    "de": {
+     "q": "Was stimmte mit dem Bett des Mannes nicht?",
+     "choices": [
+      "Es war zu weich",
+      "Es war zu hoch",
+      "Es war zu kurz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the man do to his hoe?",
+   "choices": [
+    "He threw it away",
+    "He painted it",
+    "He made a very long handle"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait l'homme pour sa houe ?",
+     "choices": [
+      "Il l'a jetée",
+      "Il l'a peinte",
+      "Il a fabriqué un très long manche"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo el hombre con su azada?",
+     "choices": [
+      "La tiró",
+      "La pintó",
+      "Le hizo un mango muy largo"
+     ]
+    },
+    "de": {
+     "q": "Was machte der Mann mit seiner Hacke?",
+     "choices": [
+      "Er warf sie weg",
+      "Er malte sie an",
+      "Er machte einen sehr langen Stiel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the man buy?",
+   "choices": [
+    "A very long car",
+    "A very high bicycle",
+    "A very big hat"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'a acheté l'homme ?",
+     "choices": [
+      "Une très longue voiture",
+      "Un très haut vélo",
+      "Un très grand chapeau"
+     ]
+    },
+    "es": {
+     "q": "¿Qué compró el hombre?",
+     "choices": [
+      "Un coche muy largo",
+      "Una bicicleta muy alta",
+      "Un sombrero muy grande"
+     ]
+    },
+    "de": {
+     "q": "Was kaufte der Mann?",
+     "choices": [
+      "Ein sehr langes Auto",
+      "Ein sehr hohes Fahrrad",
+      "Einen sehr großen Hut"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the man eat with?",
+   "choices": [
+    "A very small spoon",
+    "His hands",
+    "A very long fork"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec quoi l'homme mangeait-il ?",
+     "choices": [
+      "Une toute petite cuillère",
+      "Ses mains",
+      "Une très longue fourchette"
+     ]
+    },
+    "es": {
+     "q": "¿Con qué comía el hombre?",
+     "choices": [
+      "Con una cuchara muy pequeña",
+      "Con las manos",
+      "Con un tenedor muy largo"
+     ]
+    },
+    "de": {
+     "q": "Womit aß der Mann?",
+     "choices": [
+      "Mit einem sehr kleinen Löffel",
+      "Mit den Händen",
+      "Mit einer sehr langen Gabel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where did the man live at the end?",
+   "choices": [
+    "By the sea",
+    "In a big forest",
+    "In a big city"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où vivait l'homme à la fin ?",
+     "choices": [
+      "Au bord de la mer",
+      "Dans une grande forêt",
+      "Dans une grande ville"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde vivía el hombre al final?",
+     "choices": [
+      "Junto al mar",
+      "En un gran bosque",
+      "En una gran ciudad"
+     ]
+    },
+    "de": {
+     "q": "Wo lebte der Mann am Ende?",
+     "choices": [
+      "Am Meer",
+      "In einem großen Wald",
+      "In einer großen Stadt"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

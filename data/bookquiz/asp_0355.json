@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What color are ripe bananas?", "choices": ["yellow", "green", "red"], "answer": 0, "explain": "Ripe bananas are yellow."}, {"type": "mc", "q": "What color are leaves?", "choices": ["blue", "green", "red"], "answer": 1, "explain": "Leaves are green."}, {"type": "mc", "q": "What color are blood?", "choices": ["blue", "green", "red"], "answer": 2, "explain": "Blood is red due to iron."}, {"type": "mc", "q": "What color are unripe bananas?", "choices": ["green", "yellow", "white"], "answer": 0, "explain": "Unripe bananas are green."}, {"type": "mc", "q": "Why is blood red?", "choices": ["because of salt", "because of iron", "because of water"], "answer": 1, "explain": "There is iron in the blood."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which question does the book ask about the sky?",
+   "choices": [
+    "Why does it rain?",
+    "Why is it blue?",
+    "Why is it high?"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quelle question le livre pose-t-il sur le ciel ?",
+     "choices": [
+      "Pourquoi pleut-il ?",
+      "Pourquoi est-il bleu ?",
+      "Pourquoi est-il haut ?"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pregunta hace el libro sobre el cielo?",
+     "choices": [
+      "¿Por qué llueve?",
+      "¿Por qué es azul?",
+      "¿Por qué es alto?"
+     ]
+    },
+    "de": {
+     "q": "Was fragt das Buch über den Himmel?",
+     "choices": [
+      "Warum regnet es?",
+      "Warum ist er blau?",
+      "Warum ist er hoch?"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour are ripe bananas?",
+   "choices": [
+    "Red",
+    "Yellow",
+    "Green"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur sont les bananes mûres ?",
+     "choices": [
+      "Rouges",
+      "Jaunes",
+      "Vertes"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color son los plátanos maduros?",
+     "choices": [
+      "Rojos",
+      "Amarillos",
+      "Verdes"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe haben reife Bananen?",
+     "choices": [
+      "Rot",
+      "Gelb",
+      "Grün"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour are unripe bananas?",
+   "choices": [
+    "Yellow",
+    "White",
+    "Green"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur sont les bananes pas mûres ?",
+     "choices": [
+      "Jaunes",
+      "Blanches",
+      "Vertes"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color son los plátanos sin madurar?",
+     "choices": [
+      "Amarillos",
+      "Blancos",
+      "Verdes"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe haben unreife Bananen?",
+     "choices": [
+      "Gelb",
+      "Weiß",
+      "Grün"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What makes blood red?",
+   "choices": [
+    "Water",
+    "Salt",
+    "Iron"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui rend le sang rouge ?",
+     "choices": [
+      "L'eau",
+      "Le sel",
+      "Le fer"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hace que la sangre sea roja?",
+     "choices": [
+      "El agua",
+      "La sal",
+      "El hierro"
+     ]
+    },
+    "de": {
+     "q": "Was macht das Blut rot?",
+     "choices": [
+      "Wasser",
+      "Salz",
+      "Eisen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour is salt?",
+   "choices": [
+    "Black",
+    "Blue",
+    "White"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur est le sel ?",
+     "choices": [
+      "Noir",
+      "Bleu",
+      "Blanc"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color es la sal?",
+     "choices": [
+      "Negra",
+      "Azul",
+      "Blanca"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe hat Salz?",
+     "choices": [
+      "Schwarz",
+      "Blau",
+      "Weiß"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

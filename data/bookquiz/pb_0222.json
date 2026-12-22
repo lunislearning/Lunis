@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the Honey Bee collect from the plants?", "choices": ["honey", "nectar", "pollen"], "answer": 1, "explain": "The bees collected nectar from the plants."}, {"type": "mc", "q": "How many Honey Bees were there?", "choices": ["one", "a group", "many"], "answer": 1, "explain": "A group of bees were following the main bee to collect honey."}, {"type": "mc", "q": "Why did the Honey Bees fly around?", "choices": ["for fun", "for honey", "for food"], "answer": 1, "explain": "The bees flew around to collect honey from different flowers."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did the bee find while flying?",
+   "choices": [
+    "Plants",
+    "A river",
+    "A house"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'a trouvé l'abeille en volant ?",
+     "choices": [
+      "Des plantes",
+      "Une rivière",
+      "Une maison"
+     ]
+    },
+    "es": {
+     "q": "¿Qué encontró la abeja mientras volaba?",
+     "choices": [
+      "Plantas",
+      "Un río",
+      "Una casa"
+     ]
+    },
+    "de": {
+     "q": "Was fand die Biene beim Fliegen?",
+     "choices": [
+      "Pflanzen",
+      "Einen Fluss",
+      "Ein Haus"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who followed the bee?",
+   "choices": [
+    "A group of bees",
+    "A child",
+    "Some birds"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui a suivi l'abeille ?",
+     "choices": [
+      "Un groupe d'abeilles",
+      "Un enfant",
+      "Des oiseaux"
+     ]
+    },
+    "es": {
+     "q": "¿Quiénes siguieron a la abeja?",
+     "choices": [
+      "Un grupo de abejas",
+      "Un niño",
+      "Unos pájaros"
+     ]
+    },
+    "de": {
+     "q": "Wer folgte der Biene?",
+     "choices": [
+      "Eine Gruppe Bienen",
+      "Ein Kind",
+      "Ein paar Vögel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do we get from bees?",
+   "choices": [
+    "Honey",
+    "Eggs",
+    "Milk"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que nous donnent les abeilles ?",
+     "choices": [
+      "Du miel",
+      "Des œufs",
+      "Du lait"
+     ]
+    },
+    "es": {
+     "q": "¿Qué nos dan las abejas?",
+     "choices": [
+      "Miel",
+      "Huevos",
+      "Leche"
+     ]
+    },
+    "de": {
+     "q": "Was bekommen wir von den Bienen?",
+     "choices": [
+      "Honig",
+      "Eier",
+      "Milch"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

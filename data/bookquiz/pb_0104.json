@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Where might the bat be if not in the door?", "choices": ["behind the door", "on the shelf", "under the bed", "in the box"], "answer": 0, "explain": "The bat is already said to be not behind the door."}, {"type": "mc", "q": "What was the narrator doing after finding the bat?", "choices": ["lost the bat", "found the bat", "saw the bat", "lost the bat again"], "answer": 1, "explain": "The narrator found their bat and says they can't find it anymore, indicating they found it before."}, {"type": "mc", "q": "What did the narrator do after finding the bat?", "choices": ["looked in many places", "asked for help", "slept all day", "ate the bat"], "answer": 0, "explain": "The narrator lists where they looked for the bat, indicating they looked in many places."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did the child lose?",
+   "choices": [
+    "A bat",
+    "A book",
+    "A shoe"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que l'enfant a perdu ?",
+     "choices": [
+      "Une batte",
+      "Un livre",
+      "Une chaussure"
+     ]
+    },
+    "es": {
+     "q": "¿Qué perdió el niño?",
+     "choices": [
+      "Un bate",
+      "Un libro",
+      "Un zapato"
+     ]
+    },
+    "de": {
+     "q": "Was hat das Kind verloren?",
+     "choices": [
+      "Einen Schläger",
+      "Ein Buch",
+      "Einen Schuh"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which place did the child check?",
+   "choices": [
+    "Under the bed",
+    "In the car",
+    "In the garden"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où l'enfant a-t-il cherché ?",
+     "choices": [
+      "Sous le lit",
+      "Dans la voiture",
+      "Dans le jardin"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde buscó el niño?",
+     "choices": [
+      "Debajo de la cama",
+      "En el coche",
+      "En el jardín"
+     ]
+    },
+    "de": {
+     "q": "Wo hat das Kind gesucht?",
+     "choices": [
+      "Unter dem Bett",
+      "Im Auto",
+      "Im Garten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the book's title tell us?",
+   "choices": [
+    "The bat is broken",
+    "The child finds the bat",
+    "The child buys a new bat"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que nous dit le titre du livre ?",
+     "choices": [
+      "La batte est cassée",
+      "L'enfant retrouve la batte",
+      "L'enfant achète une nouvelle batte"
+     ]
+    },
+    "es": {
+     "q": "¿Qué nos dice el título del libro?",
+     "choices": [
+      "El bate está roto",
+      "El niño encuentra el bate",
+      "El niño compra otro bate"
+     ]
+    },
+    "de": {
+     "q": "Was verrät uns der Titel des Buches?",
+     "choices": [
+      "Der Schläger ist kaputt",
+      "Das Kind findet den Schläger",
+      "Das Kind kauft einen neuen Schläger"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

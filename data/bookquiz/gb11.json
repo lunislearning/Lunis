@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who does Alice follow down the hole?",
+   "choices": [
+    "The Queen",
+    "The White Rabbit",
+    "The Cheshire Cat"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui Alice suit-elle dans le terrier ?",
+     "choices": [
+      "La Reine",
+      "Le Lapin Blanc",
+      "Le Chat du Cheshire"
+     ]
+    },
+    "es": {
+     "q": "¿A quién sigue Alicia por la madriguera?",
+     "choices": [
+      "A la Reina",
+      "Al Conejo Blanco",
+      "Al Gato de Cheshire"
+     ]
+    },
+    "de": {
+     "q": "Wem folgt Alice in den Bau?",
+     "choices": [
+      "Der Königin",
+      "Dem weißen Kaninchen",
+      "Der Grinsekatze"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is left when the Cheshire Cat fades away?",
+   "choices": [
+    "Its grin",
+    "Its hat",
+    "Its tail"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que reste-t-il quand le Chat du Cheshire disparaît ?",
+     "choices": [
+      "Son sourire",
+      "Son chapeau",
+      "Sa queue"
+     ]
+    },
+    "es": {
+     "q": "¿Qué queda cuando desaparece el Gato de Cheshire?",
+     "choices": [
+      "Su sonrisa",
+      "Su sombrero",
+      "Su cola"
+     ]
+    },
+    "de": {
+     "q": "Was bleibt übrig, wenn die Grinsekatze verschwindet?",
+     "choices": [
+      "Ihr Grinsen",
+      "Ihr Hut",
+      "Ihr Schwanz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the Hatter and the March Hare doing?",
+   "choices": [
+    "Playing chess",
+    "Having tea",
+    "Painting a house"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que font le Chapelier et le Lièvre de Mars ?",
+     "choices": [
+      "Ils jouent aux échecs",
+      "Ils prennent le thé",
+      "Ils peignent une maison"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hacen el Sombrerero y la Liebre de Marzo?",
+     "choices": [
+      "Juegan al ajedrez",
+      "Toman el té",
+      "Pintan una casa"
+     ]
+    },
+    "de": {
+     "q": "Was machen der Hutmacher und der Märzhase?",
+     "choices": [
+      "Sie spielen Schach",
+      "Sie trinken Tee",
+      "Sie streichen ein Haus"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the Queen love to shout?",
+   "choices": [
+    "Come to the party!",
+    "Off with their heads!",
+    "Time for bed!"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que crie sans cesse la Reine ?",
+     "choices": [
+      "Venez à la fête !",
+      "Qu'on leur coupe la tête !",
+      "Au lit !"
+     ]
+    },
+    "es": {
+     "q": "¿Qué grita siempre la Reina?",
+     "choices": [
+      "¡Vengan a la fiesta!",
+      "¡Que les corten la cabeza!",
+      "¡A la cama!"
+     ]
+    },
+    "de": {
+     "q": "Was ruft die Königin ständig?",
+     "choices": [
+      "Kommt zum Fest!",
+      "Ab mit ihren Köpfen!",
+      "Ab ins Bett!"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Alice find out at the end?",
+   "choices": [
+    "She is a queen",
+    "She lives on the moon",
+    "It was all a dream"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que découvre Alice à la fin ?",
+     "choices": [
+      "Elle est une reine",
+      "Elle vit sur la lune",
+      "Tout cela était un rêve"
+     ]
+    },
+    "es": {
+     "q": "¿Qué descubre Alicia al final?",
+     "choices": [
+      "Es una reina",
+      "Vive en la luna",
+      "Todo fue un sueño"
+     ]
+    },
+    "de": {
+     "q": "Was merkt Alice am Ende?",
+     "choices": [
+      "Sie ist eine Königin",
+      "Sie lebt auf dem Mond",
+      "Alles war nur ein Traum"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

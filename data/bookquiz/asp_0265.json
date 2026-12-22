@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Why is the baby crying?", "choices": ["hungry", "sleepy", "tired"], "answer": 0, "explain": "The baby is hungry."}, {"type": "mc", "q": "Why is the boy sad?", "choices": ["missing his father", "playing", "eating"], "answer": 0, "explain": "The boy is missing his father."}, {"type": "mc", "q": "Why is the old man laughing?", "choices": ["reading a joke", "singing a song", "telling a story"], "answer": 0, "explain": "The old man read a good joke."}, {"type": "mc", "q": "Why is the baby crying in the story?", "choices": ["She is hungry.", "She is happy.", "She is sad."], "answer": 0, "explain": "The baby is shown to be hungry in the story."}, {"type": "mc", "q": "Why is the boy sad in the story?", "choices": ["He is missing his father.", "He is happy.", "He is hungry."], "answer": 0, "explain": "The boy expresses sadness about missing his father in the story."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Why might the baby be crying?",
+   "choices": [
+    "She lost a toy",
+    "She is shy",
+    "She is hungry"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi le bébé pleure-t-il peut-être ?",
+     "choices": [
+      "Elle a perdu un jouet",
+      "Elle est timide",
+      "Elle a faim"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué puede estar llorando el bebé?",
+     "choices": [
+      "Perdió un juguete",
+      "Es tímida",
+      "Tiene hambre"
+     ]
+    },
+    "de": {
+     "q": "Warum weint das Baby vielleicht?",
+     "choices": [
+      "Es hat ein Spielzeug verloren",
+      "Es ist schüchtern",
+      "Es hat Hunger"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who might the boy be missing?",
+   "choices": [
+    "His teacher",
+    "His dog",
+    "His father"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui manque peut-être au garçon ?",
+     "choices": [
+      "Son maître d'école",
+      "Son chien",
+      "Son père"
+     ]
+    },
+    "es": {
+     "q": "¿A quién puede extrañar el niño?",
+     "choices": [
+      "A su maestro",
+      "A su perro",
+      "A su padre"
+     ]
+    },
+    "de": {
+     "q": "Wen vermisst der Junge vielleicht?",
+     "choices": [
+      "Seinen Lehrer",
+      "Seinen Hund",
+      "Seinen Vater"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why is the girl happy?",
+   "choices": [
+    "She read a joke",
+    "She has a new dress",
+    "It is her birthday"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi la fille est-elle contente ?",
+     "choices": [
+      "Elle a lu une blague",
+      "Elle a une nouvelle robe",
+      "C'est son anniversaire"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué está contenta la niña?",
+     "choices": [
+      "Leyó un chiste",
+      "Tiene un vestido nuevo",
+      "Es su cumpleaños"
+     ]
+    },
+    "de": {
+     "q": "Warum ist das Mädchen glücklich?",
+     "choices": [
+      "Sie hat einen Witz gelesen",
+      "Sie hat ein neues Kleid",
+      "Sie hat Geburtstag"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why is the old man laughing?",
+   "choices": [
+    "He read a good joke",
+    "He saw a clown",
+    "He is tired"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi le vieil homme rit-il ?",
+     "choices": [
+      "Il a lu une bonne blague",
+      "Il a vu un clown",
+      "Il est fatigué"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué se ríe el anciano?",
+     "choices": [
+      "Leyó un buen chiste",
+      "Vio un payaso",
+      "Está cansado"
+     ]
+    },
+    "de": {
+     "q": "Warum lacht der alte Mann?",
+     "choices": [
+      "Er hat einen guten Witz gelesen",
+      "Er hat einen Clown gesehen",
+      "Er ist müde"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the smiling lady's children doing?",
+   "choices": [
+    "Reading quietly",
+    "Playing soccer",
+    "Sleeping"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que font les enfants de la dame qui sourit ?",
+     "choices": [
+      "Ils lisent en silence",
+      "Ils jouent au foot",
+      "Ils dorment"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hacen los hijos de la señora que sonríe?",
+     "choices": [
+      "Leen en silencio",
+      "Juegan al fútbol",
+      "Duermen"
+     ]
+    },
+    "de": {
+     "q": "Was machen die Kinder der lächelnden Frau?",
+     "choices": [
+      "Sie lesen leise",
+      "Sie spielen Fußball",
+      "Sie schlafen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

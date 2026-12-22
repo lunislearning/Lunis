@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What was the first accident that happened?", "choices": ["Car crash", "Truck crash", "Car speeding", "Truck driver talking"], "answer": 1, "explain": "The truck smashed into the car first."}, {"type": "mc", "q": "Who was not paying attention?", "choices": ["Truck driver", "Car driver", "Sister", "Both drivers"], "answer": 0, "explain": "The truck driver was talking on his cell phone and not looking at the road."}, {"type": "mc", "q": "What happened after the accident?", "choices": ["Both cars were damaged", "Truck was towed away", "Car driver was hurt", "Ambulance came to help"], "answer": 0, "explain": "An ambulance and the police came to help, and tow trucks came to move the cars."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What was the truck driver doing?",
+   "choices": [
+    "Sleeping",
+    "Eating lunch",
+    "Talking on his cell phone"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que faisait le conducteur du camion ?",
+     "choices": [
+      "Il dormait",
+      "Il mangeait",
+      "Il parlait au téléphone"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hacía el conductor del camión?",
+     "choices": [
+      "Dormía",
+      "Comía",
+      "Hablaba por el celular"
+     ]
+    },
+    "de": {
+     "q": "Was machte der Lastwagenfahrer?",
+     "choices": [
+      "Er schlief",
+      "Er aß zu Mittag",
+      "Er telefonierte mit dem Handy"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the truck hit?",
+   "choices": [
+    "A car",
+    "A bus",
+    "A tree"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le camion a percuté ?",
+     "choices": [
+      "Une voiture",
+      "Un bus",
+      "Un arbre"
+     ]
+    },
+    "es": {
+     "q": "¿Contra qué chocó el camión?",
+     "choices": [
+      "Contra un coche",
+      "Contra un autobús",
+      "Contra un árbol"
+     ]
+    },
+    "de": {
+     "q": "Womit stieß der Lastwagen zusammen?",
+     "choices": [
+      "Mit einem Auto",
+      "Mit einem Bus",
+      "Mit einem Baum"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who came to help?",
+   "choices": [
+    "The neighbours",
+    "An ambulance and the police",
+    "A teacher"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui est venu aider ?",
+     "choices": [
+      "Les voisins",
+      "Une ambulance et la police",
+      "Un maître d'école"
+     ]
+    },
+    "es": {
+     "q": "¿Quién vino a ayudar?",
+     "choices": [
+      "Los vecinos",
+      "Una ambulancia y la policía",
+      "Un maestro"
+     ]
+    },
+    "de": {
+     "q": "Wer kam zu Hilfe?",
+     "choices": [
+      "Die Nachbarn",
+      "Ein Krankenwagen und die Polizei",
+      "Ein Lehrer"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

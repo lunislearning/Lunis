@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where did Mary live before she came to England?",
+   "choices": [
+    "In India",
+    "In Africa",
+    "In America"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où vivait Mary avant de venir en Angleterre ?",
+     "choices": [
+      "En Inde",
+      "En Afrique",
+      "En Amérique"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde vivía Mary antes de llegar a Inglaterra?",
+     "choices": [
+      "En la India",
+      "En África",
+      "En América"
+     ]
+    },
+    "de": {
+     "q": "Wo lebte Mary, bevor sie nach England kam?",
+     "choices": [
+      "In Indien",
+      "In Afrika",
+      "In Amerika"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who helps Mary find the garden?",
+   "choices": [
+    "A cat",
+    "A policeman",
+    "A robin"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui aide Mary à trouver le jardin ?",
+     "choices": [
+      "Un chat",
+      "Un policier",
+      "Un rouge-gorge"
+     ]
+    },
+    "es": {
+     "q": "¿Quién ayuda a Mary a encontrar el jardín?",
+     "choices": [
+      "Un gato",
+      "Un policía",
+      "Un petirrojo"
+     ]
+    },
+    "de": {
+     "q": "Wer hilft Mary, den Garten zu finden?",
+     "choices": [
+      "Eine Katze",
+      "Ein Polizist",
+      "Ein Rotkehlchen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is Dickon good at?",
+   "choices": [
+    "Sailing ships",
+    "Making friends with animals",
+    "Playing the piano"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pour quoi Dickon est-il doué ?",
+     "choices": [
+      "Conduire des bateaux",
+      "Se faire aimer des animaux",
+      "Jouer du piano"
+     ]
+    },
+    "es": {
+     "q": "¿Qué se le da bien a Dickon?",
+     "choices": [
+      "Navegar barcos",
+      "Hacerse amigo de los animales",
+      "Tocar el piano"
+     ]
+    },
+    "de": {
+     "q": "Was kann Dickon besonders gut?",
+     "choices": [
+      "Schiffe steuern",
+      "Sich mit Tieren anfreunden",
+      "Klavier spielen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is crying in the house at night?",
+   "choices": [
+    "The gardener",
+    "Mary's cousin Colin",
+    "A lost dog"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui pleure la nuit dans la maison ?",
+     "choices": [
+      "Le jardinier",
+      "Colin, le cousin de Mary",
+      "Un chien perdu"
+     ]
+    },
+    "es": {
+     "q": "¿Quién llora de noche en la casa?",
+     "choices": [
+      "El jardinero",
+      "Colin, el primo de Mary",
+      "Un perro perdido"
+     ]
+    },
+    "de": {
+     "q": "Wer weint nachts im Haus?",
+     "choices": [
+      "Der Gärtner",
+      "Marys Cousin Colin",
+      "Ein verirrter Hund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What surprises Colin's father at the end?",
+   "choices": [
+    "Mary has left",
+    "The house is gone",
+    "Colin can walk and run"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui surprend le père de Colin à la fin ?",
+     "choices": [
+      "Mary est partie",
+      "La maison a disparu",
+      "Colin peut marcher et courir"
+     ]
+    },
+    "es": {
+     "q": "¿Qué sorprende al padre de Colin al final?",
+     "choices": [
+      "Mary se ha ido",
+      "La casa ya no está",
+      "Colin puede caminar y correr"
+     ]
+    },
+    "de": {
+     "q": "Was überrascht Colins Vater am Ende?",
+     "choices": [
+      "Mary ist fort",
+      "Das Haus ist weg",
+      "Colin kann gehen und laufen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

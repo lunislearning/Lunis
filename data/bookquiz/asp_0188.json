@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did My mother plant in the small garden?", "choices": ["peas", "flowers", "vegetables"], "answer": 0, "explain": "My mother planted peas in the small garden."}, {"type": "mc", "q": "Who watered both gardens?", "choices": ["My sister", "My parents", "My father"], "answer": 1, "explain": "Both parents worked in the small gardens, including watering them."}, {"type": "mc", "q": "What did they harvest from the small garden?", "choices": ["flowers", "peas", "vegetables"], "answer": 1, "explain": "They harvested peas from the small garden."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did Mother plant?",
+   "choices": [
+    "Peas",
+    "Potatoes",
+    "Flowers"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que la mère a planté ?",
+     "choices": [
+      "Des petits pois",
+      "Des pommes de terre",
+      "Des fleurs"
+     ]
+    },
+    "es": {
+     "q": "¿Qué plantó la madre?",
+     "choices": [
+      "Guisantes",
+      "Papas",
+      "Flores"
+     ]
+    },
+    "de": {
+     "q": "Was pflanzte die Mutter?",
+     "choices": [
+      "Erbsen",
+      "Kartoffeln",
+      "Blumen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Father do in both gardens?",
+   "choices": [
+    "He slept",
+    "He watered",
+    "He weeded"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'a fait le père dans les deux jardins ?",
+     "choices": [
+      "Il a dormi",
+      "Il a arrosé",
+      "Il a désherbé"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hizo el padre en los dos huertos?",
+     "choices": [
+      "Durmió",
+      "Regó",
+      "Quitó la maleza"
+     ]
+    },
+    "de": {
+     "q": "Was machte der Vater in beiden Gärten?",
+     "choices": [
+      "Er schlief",
+      "Er goss",
+      "Er jätete Unkraut"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How were the gardens different at the end?",
+   "choices": [
+    "They were empty",
+    "They were larger",
+    "They were smaller"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "En quoi les jardins étaient-ils différents à la fin ?",
+     "choices": [
+      "Ils étaient vides",
+      "Ils étaient plus grands",
+      "Ils étaient plus petits"
+     ]
+    },
+    "es": {
+     "q": "¿En qué eran distintos los huertos al final?",
+     "choices": [
+      "Estaban vacíos",
+      "Eran más grandes",
+      "Eran más pequeños"
+     ]
+    },
+    "de": {
+     "q": "Was war am Ende an den Gärten anders?",
+     "choices": [
+      "Sie waren leer",
+      "Sie waren größer",
+      "Sie waren kleiner"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

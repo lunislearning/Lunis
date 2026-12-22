@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is Scrooge like at the beginning?",
+   "choices": [
+    "Mean with money",
+    "Very generous",
+    "Very funny"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment est Scrooge au début ?",
+     "choices": [
+      "Avare",
+      "Très généreux",
+      "Très drôle"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo es Scrooge al principio?",
+     "choices": [
+      "Tacaño",
+      "Muy generoso",
+      "Muy gracioso"
+     ]
+    },
+    "de": {
+     "q": "Wie ist Scrooge am Anfang?",
+     "choices": [
+      "Geizig",
+      "Sehr großzügig",
+      "Sehr lustig"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Whose ghost visits Scrooge first?",
+   "choices": [
+    "Tiny Tim's",
+    "Jacob Marley's",
+    "Bob Cratchit's"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel fantôme rend d'abord visite à Scrooge ?",
+     "choices": [
+      "Celui de Tiny Tim",
+      "Celui de Jacob Marley",
+      "Celui de Bob Cratchit"
+     ]
+    },
+    "es": {
+     "q": "¿Qué fantasma visita primero a Scrooge?",
+     "choices": [
+      "El de Tiny Tim",
+      "El de Jacob Marley",
+      "El de Bob Cratchit"
+     ]
+    },
+    "de": {
+     "q": "Wessen Geist besucht Scrooge zuerst?",
+     "choices": [
+      "Der von Tiny Tim",
+      "Der von Jacob Marley",
+      "Der von Bob Cratchit"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How many Christmas spirits come after that?",
+   "choices": [
+    "1",
+    "3",
+    "10"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Combien d'esprits de Noël viennent ensuite ?",
+     "choices": [
+      "1",
+      "3",
+      "10"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántos espíritus de la Navidad vienen después?",
+     "choices": [
+      "1",
+      "3",
+      "10"
+     ]
+    },
+    "de": {
+     "q": "Wie viele Weihnachtsgeister kommen danach?",
+     "choices": [
+      "1",
+      "3",
+      "10"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Tiny Tim's father?",
+   "choices": [
+    "Bob Cratchit",
+    "Fred",
+    "Scrooge"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est le père de Tiny Tim ?",
+     "choices": [
+      "Bob Cratchit",
+      "Fred",
+      "Scrooge"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es el padre de Tiny Tim?",
+     "choices": [
+      "Bob Cratchit",
+      "Fred",
+      "Scrooge"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Tiny Tims Vater?",
+     "choices": [
+      "Bob Cratchit",
+      "Fred",
+      "Scrooge"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Scrooge send to the Cratchit family?",
+   "choices": [
+    "A Christmas tree",
+    "A letter",
+    "A big turkey"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'envoie Scrooge à la famille Cratchit ?",
+     "choices": [
+      "Un sapin de Noël",
+      "Une lettre",
+      "Une grosse dinde"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le manda Scrooge a la familia Cratchit?",
+     "choices": [
+      "Un árbol de Navidad",
+      "Una carta",
+      "Un pavo grande"
+     ]
+    },
+    "de": {
+     "q": "Was schickt Scrooge der Familie Cratchit?",
+     "choices": [
+      "Einen Weihnachtsbaum",
+      "Einen Brief",
+      "Einen großen Truthahn"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

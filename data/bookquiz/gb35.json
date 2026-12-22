@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did the Time Traveller suggest was a misconception taught at school about mathematical lines and planes?", "choices": ["The existence of lines and planes", "The thickness of lines and planes", "The length, breadth, and thickness of lines and planes"], "answer": 0, "explain": "The Time Traveller believed these concepts were a misconception in geometry."}, {"type": "mc", "q": "Why did the Time Traveller's statement make Filby argueative?", "choices": ["Because the Time Traveller spoke in a confusing manner", "Because the Time Traveller challenged some universally accepted ideas", "Because the Time Traveller suggested lines and planes didn't exist"], "answer": 1, "explain": "Filby disagreed with the Time Traveller's challenge to commonly accepted ideas about lines and planes."}, {"type": "mc", "q": "What did the Time Traveller say about the thickness of mathematical lines and planes?", "choices": ["They had thickness", "They had only length and breadth", "They had neither length, breadth, nor thickness"], "answer": 2, "explain": "The Time Traveller claimed mathematical lines and planes had no thickness."}, {"type": "mc", "q": "What did the Time Traveller say about the geometry he taught them at school?", "choices": ["It is accurate.", "It is based on a misconception.", "It is founded on a paradox.", "It is founded on a large thing."], "answer": 1, "explain": "The Time Traveller argues that the geometry they learned at school has a flaw."}, {"type": "mc", "q": "Which of the following did the Time Traveller believe had no real existence?", "choices": ["Lines, planes, and volumes.", "Lines, planes, and surfaces.", "Planes, surfaces, and volumes.", "Lines, planes, and points."], "answer": 3, "explain": "The Time Traveller specifically mentioned lines, planes, and points do not have real existence according to him."}, {"type": "mc", "q": "What was the atmosphere like during the discussion about time travel?", "choices": ["Serious and formal.", "Light and casual.", "Stressful and tense.", "Excited and animated."], "answer": 3, "explain": "The atmosphere was described as luxurious and free from trammels of precision, suggesting an excited and animated discussion."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does the Time Traveller build?",
+   "choices": [
+    "A robot",
+    "A time machine",
+    "A rocket"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que construit le Voyageur du Temps ?",
+     "choices": [
+      "Un robot",
+      "Une machine à voyager dans le temps",
+      "Une fusée"
+     ]
+    },
+    "es": {
+     "q": "¿Qué construye el Viajero del Tiempo?",
+     "choices": [
+      "Un robot",
+      "Una máquina del tiempo",
+      "Un cohete"
+     ]
+    },
+    "de": {
+     "q": "Was baut der Zeitreisende?",
+     "choices": [
+      "Einen Roboter",
+      "Eine Zeitmaschine",
+      "Eine Rakete"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the Eloi like?",
+   "choices": [
+    "Old and wise",
+    "Small and gentle",
+    "Huge and strong"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment sont les Éloïs ?",
+     "choices": [
+      "Vieux et sages",
+      "Petits et doux",
+      "Énormes et forts"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo son los Eloi?",
+     "choices": [
+      "Viejos y sabios",
+      "Pequeños y amables",
+      "Enormes y fuertes"
+     ]
+    },
+    "de": {
+     "q": "Wie sind die Eloi?",
+     "choices": [
+      "Alt und weise",
+      "Klein und sanft",
+      "Riesig und stark"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where do the Morlocks live?",
+   "choices": [
+    "Underground",
+    "On the sea",
+    "In trees"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où vivent les Morlocks ?",
+     "choices": [
+      "Sous terre",
+      "Sur la mer",
+      "Dans les arbres"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde viven los Morlocks?",
+     "choices": [
+      "Bajo tierra",
+      "En el mar",
+      "En los árboles"
+     ]
+    },
+    "de": {
+     "q": "Wo leben die Morlocks?",
+     "choices": [
+      "Unter der Erde",
+      "Auf dem Meer",
+      "Auf Bäumen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who does the Time Traveller save from the river?",
+   "choices": [
+    "His cook",
+    "Weena",
+    "A Morlock"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui le Voyageur du Temps sauve-t-il de la rivière ?",
+     "choices": [
+      "Son cuisinier",
+      "Weena",
+      "Un Morlock"
+     ]
+    },
+    "es": {
+     "q": "¿A quién salva del río el Viajero del Tiempo?",
+     "choices": [
+      "A su cocinero",
+      "A Weena",
+      "A un Morlock"
+     ]
+    },
+    "de": {
+     "q": "Wen rettet der Zeitreisende aus dem Fluss?",
+     "choices": [
+      "Seinen Koch",
+      "Weena",
+      "Einen Morlock"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does he bring back from the future?",
+   "choices": [
+    "A book",
+    "A gold ring",
+    "Two white flowers"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que rapporte-t-il du futur ?",
+     "choices": [
+      "Un livre",
+      "Une bague en or",
+      "Deux fleurs blanches"
+     ]
+    },
+    "es": {
+     "q": "¿Qué trae del futuro?",
+     "choices": [
+      "Un libro",
+      "Un anillo de oro",
+      "Dos flores blancas"
+     ]
+    },
+    "de": {
+     "q": "Was bringt er aus der Zukunft mit?",
+     "choices": [
+      "Ein Buch",
+      "Einen goldenen Ring",
+      "Zwei weiße Blumen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

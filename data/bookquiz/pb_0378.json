@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What vehicle did the story mention someone travelling in?", "choices": ["bike", "auto rickshaw", "train", "car"], "answer": 1, "explain": "Auto rickshaw is mentioned in the story."}, {"type": "mc", "q": "Which mode of transport was not used in the story?", "choices": ["cycle", "boat", "parachute", "auto rickshaw"], "answer": 2, "explain": "Parachute is not mentioned in the story."}, {"type": "mc", "q": "In the story, which vehicle was used for a long journey?", "choices": ["car", "boat", "train", "aeroplane"], "answer": 2, "explain": "Train is mentioned for a long journey in the story."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which one goes on water?",
+   "choices": [
+    "The car",
+    "The boat",
+    "The train"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Lequel va sur l'eau ?",
+     "choices": [
+      "La voiture",
+      "Le bateau",
+      "Le train"
+     ]
+    },
+    "es": {
+     "q": "¿Cuál va por el agua?",
+     "choices": [
+      "El coche",
+      "El barco",
+      "El tren"
+     ]
+    },
+    "de": {
+     "q": "Was fährt auf dem Wasser?",
+     "choices": [
+      "Das Auto",
+      "Das Boot",
+      "Der Zug"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which one flies in the sky?",
+   "choices": [
+    "The aeroplane",
+    "The auto rickshaw",
+    "The cycle"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Lequel vole dans le ciel ?",
+     "choices": [
+      "L'avion",
+      "Le rickshaw à moteur",
+      "Le vélo"
+     ]
+    },
+    "es": {
+     "q": "¿Cuál vuela por el cielo?",
+     "choices": [
+      "El avión",
+      "El mototaxi",
+      "La bicicleta"
+     ]
+    },
+    "de": {
+     "q": "Was fliegt am Himmel?",
+     "choices": [
+      "Das Flugzeug",
+      "Die Autorikscha",
+      "Das Fahrrad"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What comes last in the book?",
+   "choices": [
+    "The parachute",
+    "The boat",
+    "The car"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui vient en dernier dans le livre ?",
+     "choices": [
+      "Le parachute",
+      "Le bateau",
+      "La voiture"
+     ]
+    },
+    "es": {
+     "q": "¿Qué sale al final del libro?",
+     "choices": [
+      "El paracaídas",
+      "El barco",
+      "El coche"
+     ]
+    },
+    "de": {
+     "q": "Was kommt im Buch zuletzt?",
+     "choices": [
+      "Der Fallschirm",
+      "Das Boot",
+      "Das Auto"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

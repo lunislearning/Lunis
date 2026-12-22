@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Moloko give to the children as a surprise?", "choices": ["new soccer kits", "new soccer balls", "both new soccer kits and balls", "hugs"], "answer": 2, "explain": "Moloko provided both new soccer kits and balls for all the children."}, {"type": "mc", "q": "Why did Moloko only tell the children about the surprise the next day?", "choices": ["because she wanted to keep them curious", "because she forgot about it", "because she didn't have any surprises", "because the children were not interested"], "answer": 0, "explain": "Moloko wanted to keep the children excited and curious about the surprise."}, {"type": "mc", "q": "What did the children feel after hearing about the surprise?", "choices": ["excited", "sad", "confused", "angry"], "answer": 0, "explain": "The children felt excited about the surprise Moloko had for them."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is Moloko?",
+   "choices": [
+    "The doctor",
+    "The soccer teacher",
+    "The bus driver"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui est Moloko ?",
+     "choices": [
+      "La docteure",
+      "La professeure de foot",
+      "La conductrice du bus"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Moloko?",
+     "choices": [
+      "La doctora",
+      "La maestra de fútbol",
+      "La conductora del autobús"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Moloko?",
+     "choices": [
+      "Die Ärztin",
+      "Die Fußballtrainerin",
+      "Die Busfahrerin"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "When did the children find out the surprise?",
+   "choices": [
+    "The next year",
+    "The next day",
+    "Before the game"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quand les enfants ont-ils découvert la surprise ?",
+     "choices": [
+      "L'année suivante",
+      "Le lendemain",
+      "Avant le match"
+     ]
+    },
+    "es": {
+     "q": "¿Cuándo descubrieron la sorpresa los niños?",
+     "choices": [
+      "Al año siguiente",
+      "Al día siguiente",
+      "Antes del partido"
+     ]
+    },
+    "de": {
+     "q": "Wann erfuhren die Kinder von der Überraschung?",
+     "choices": [
+      "Im nächsten Jahr",
+      "Am nächsten Tag",
+      "Vor dem Spiel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What was the surprise?",
+   "choices": [
+    "A trip to the sea",
+    "A big cake",
+    "New soccer kits and balls"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quelle était la surprise ?",
+     "choices": [
+      "Un voyage à la mer",
+      "Un gros gâteau",
+      "De nouvelles tenues et des ballons"
+     ]
+    },
+    "es": {
+     "q": "¿Cuál era la sorpresa?",
+     "choices": [
+      "Un viaje al mar",
+      "Un pastel grande",
+      "Uniformes y balones nuevos"
+     ]
+    },
+    "de": {
+     "q": "Was war die Überraschung?",
+     "choices": [
+      "Ein Ausflug ans Meer",
+      "Ein großer Kuchen",
+      "Neue Trikots und Bälle"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

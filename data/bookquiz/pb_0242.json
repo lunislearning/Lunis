@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does the rat use its sharp teeth for?", "choices": ["eat food", "chop veggies", "tear paper"], "answer": 1, "explain": "The rat chews on chopped veggies."}, {"type": "mc", "q": "Where does the rat jump all over the house?", "choices": ["kitchen", "bathroom", "bedroom"], "answer": 0, "explain": "The rat jumps everywhere in the house, including the kitchen."}, {"type": "mc", "q": "What is the rat's tail like?", "choices": ["long", "short", "fat"], "answer": 0, "explain": "The rat has a long tail."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is the rat's tail like?",
+   "choices": [
+    "Fluffy",
+    "Short",
+    "Long"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment est la queue du rat ?",
+     "choices": [
+      "Touffue",
+      "Courte",
+      "Longue"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo es la cola de la rata?",
+     "choices": [
+      "Peluda",
+      "Corta",
+      "Larga"
+     ]
+    },
+    "de": {
+     "q": "Wie ist der Schwanz der Ratte?",
+     "choices": [
+      "Buschig",
+      "Kurz",
+      "Lang"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the rat leave on the floor?",
+   "choices": [
+    "Bits of paper and vegetables",
+    "Flowers",
+    "Toys"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que laisse le rat par terre ?",
+     "choices": [
+      "Des bouts de papier et de légumes",
+      "Des fleurs",
+      "Des jouets"
+     ]
+    },
+    "es": {
+     "q": "¿Qué deja la rata en el piso?",
+     "choices": [
+      "Trocitos de papel y verduras",
+      "Flores",
+      "Juguetes"
+     ]
+    },
+    "de": {
+     "q": "Was lässt die Ratte auf dem Boden liegen?",
+     "choices": [
+      "Papierschnipsel und Gemüsestückchen",
+      "Blumen",
+      "Spielzeug"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the rat's teeth like?",
+   "choices": [
+    "Missing",
+    "Sharp",
+    "Golden"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment sont les dents du rat ?",
+     "choices": [
+      "Absentes",
+      "Pointues",
+      "En or"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo son los dientes de la rata?",
+     "choices": [
+      "No tiene",
+      "Afilados",
+      "De oro"
+     ]
+    },
+    "de": {
+     "q": "Wie sind die Zähne der Ratte?",
+     "choices": [
+      "Sie hat keine",
+      "Scharf",
+      "Aus Gold"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

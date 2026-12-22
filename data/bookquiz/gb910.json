@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is White Fang?",
+   "choices": [
+    "A bear",
+    "A fox",
+    "Part wolf, part dog"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Croc-Blanc ?",
+     "choices": [
+      "Un ours",
+      "Un renard",
+      "À la fois loup et chien"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es Colmillo Blanco?",
+     "choices": [
+      "Un oso",
+      "Un zorro",
+      "Mitad lobo, mitad perro"
+     ]
+    },
+    "de": {
+     "q": "Was ist Wolfsblut?",
+     "choices": [
+      "Ein Bär",
+      "Ein Fuchs",
+      "Halb Wolf, halb Hund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Kiche?",
+   "choices": [
+    "White Fang's mother",
+    "A rival dog",
+    "White Fang's master"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est Kiche ?",
+     "choices": [
+      "La mère de Croc-Blanc",
+      "Un chien rival",
+      "Le maître de Croc-Blanc"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Kiche?",
+     "choices": [
+      "La madre de Colmillo Blanco",
+      "Un perro rival",
+      "El amo de Colmillo Blanco"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Kiche?",
+     "choices": [
+      "Wolfsbluts Mutter",
+      "Ein feindlicher Hund",
+      "Wolfsbluts Herr"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Beauty Smith make White Fang do?",
+   "choices": [
+    "Fight other dogs",
+    "Do tricks",
+    "Pull a sled"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que force Beauty Smith à faire à Croc-Blanc ?",
+     "choices": [
+      "Se battre contre d'autres chiens",
+      "Faire des tours",
+      "Tirer un traîneau"
+     ]
+    },
+    "es": {
+     "q": "¿Qué obliga Beauty Smith a hacer a Colmillo Blanco?",
+     "choices": [
+      "Pelear con otros perros",
+      "Hacer trucos",
+      "Tirar de un trineo"
+     ]
+    },
+    "de": {
+     "q": "Wozu zwingt Beauty Smith Wolfsblut?",
+     "choices": [
+      "Gegen andere Hunde zu kämpfen",
+      "Kunststücke zu machen",
+      "Einen Schlitten zu ziehen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who teaches White Fang to love?",
+   "choices": [
+    "Beauty Smith",
+    "Lip-lip",
+    "Weedon Scott"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui apprend à Croc-Blanc à aimer ?",
+     "choices": [
+      "Beauty Smith",
+      "Lip-lip",
+      "Weedon Scott"
+     ]
+    },
+    "es": {
+     "q": "¿Quién le enseña a Colmillo Blanco a querer?",
+     "choices": [
+      "Beauty Smith",
+      "Lip-lip",
+      "Weedon Scott"
+     ]
+    },
+    "de": {
+     "q": "Wer lehrt Wolfsblut zu lieben?",
+     "choices": [
+      "Beauty Smith",
+      "Lip-lip",
+      "Weedon Scott"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does White Fang become a hero at the end?",
+   "choices": [
+    "He finds gold",
+    "He wins a race",
+    "He saves the family from a dangerous man"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment Croc-Blanc devient-il un héros à la fin ?",
+     "choices": [
+      "Il trouve de l'or",
+      "Il gagne une course",
+      "Il sauve la famille d'un homme dangereux"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se convierte en héroe Colmillo Blanco al final?",
+     "choices": [
+      "Encuentra oro",
+      "Gana una carrera",
+      "Salva a la familia de un hombre peligroso"
+     ]
+    },
+    "de": {
+     "q": "Wie wird Wolfsblut am Ende zum Helden?",
+     "choices": [
+      "Er findet Gold",
+      "Er gewinnt ein Rennen",
+      "Er rettet die Familie vor einem gefährlichen Mann"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

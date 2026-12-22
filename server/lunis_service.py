@@ -414,6 +414,14 @@ class Child:
         if IS_WIN:
             kw["creationflags"] = (subprocess.CREATE_NEW_PROCESS_GROUP |
                                    getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            # The web server must answer taps at once even while the model is busy
+            # generating (llama uses every core). The supervisor itself may run at
+            # below-normal priority and children inherit it, so set it explicitly:
+            # app above normal, model/translator below normal.
+            if s.name == "app":
+                kw["creationflags"] |= getattr(subprocess, "ABOVE_NORMAL_PRIORITY_CLASS", 0)
+            else:
+                kw["creationflags"] |= getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
         else:
             kw["start_new_session"] = True    # own process group, so stop reaches its children
         self.proc = subprocess.Popen(s.cmd, cwd=s.cwd, env=s.env, stdin=subprocess.DEVNULL,

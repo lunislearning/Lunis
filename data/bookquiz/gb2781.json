@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Why did the Camel get his hump?",
+   "choices": [
+    "He fell down",
+    "He would not work",
+    "He ate too much"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi le Chameau a-t-il eu sa bosse ?",
+     "choices": [
+      "Il est tombé",
+      "Il ne voulait pas travailler",
+      "Il mangeait trop"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué le salió la joroba al Camello?",
+     "choices": [
+      "Se cayó",
+      "No quería trabajar",
+      "Comió demasiado"
+     ]
+    },
+    "de": {
+     "q": "Warum bekam das Kamel seinen Höcker?",
+     "choices": [
+      "Es fiel hin",
+      "Es wollte nicht arbeiten",
+      "Es aß zu viel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who pulled the Elephant's Child's nose until it was long?",
+   "choices": [
+    "The Lion",
+    "The Snake",
+    "The Crocodile"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui a tiré le nez de l'Enfant Éléphant jusqu'à l'allonger ?",
+     "choices": [
+      "Le Lion",
+      "Le Serpent",
+      "Le Crocodile"
+     ]
+    },
+    "es": {
+     "q": "¿Quién tiró de la nariz del Elefantito hasta alargarla?",
+     "choices": [
+      "El León",
+      "La Serpiente",
+      "El Cocodrilo"
+     ]
+    },
+    "de": {
+     "q": "Wer zog dem Elefantenkind die Nase lang?",
+     "choices": [
+      "Der Löwe",
+      "Die Schlange",
+      "Das Krokodil"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What itches under the Rhinoceros's skin?",
+   "choices": [
+    "Sand",
+    "Cake crumbs",
+    "Ants"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui gratte sous la peau du Rhinocéros ?",
+     "choices": [
+      "Du sable",
+      "Des miettes de gâteau",
+      "Des fourmis"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le pica al Rinoceronte debajo de la piel?",
+     "choices": [
+      "Arena",
+      "Migas de pastel",
+      "Hormigas"
+     ]
+    },
+    "de": {
+     "q": "Was juckt unter der Haut des Nashorns?",
+     "choices": [
+      "Sand",
+      "Kuchenkrümel",
+      "Ameisen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How did the Leopard get his spots?",
+   "choices": [
+    "From a man's fingertips",
+    "From the rain",
+    "From mud"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment le Léopard a-t-il eu ses taches ?",
+     "choices": [
+      "Du bout des doigts d'un homme",
+      "De la pluie",
+      "De la boue"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo consiguió el Leopardo sus manchas?",
+     "choices": [
+      "De las yemas de los dedos de un hombre",
+      "De la lluvia",
+      "Del barro"
+     ]
+    },
+    "de": {
+     "q": "Wie bekam der Leopard seine Flecken?",
+     "choices": [
+      "Von den Fingerspitzen eines Mannes",
+      "Vom Regen",
+      "Vom Schlamm"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animal walks by himself?",
+   "choices": [
+    "The Cat",
+    "The Dog",
+    "The Horse"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel animal s'en va tout seul ?",
+     "choices": [
+      "Le Chat",
+      "Le Chien",
+      "Le Cheval"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal camina solo?",
+     "choices": [
+      "El Gato",
+      "El Perro",
+      "El Caballo"
+     ]
+    },
+    "de": {
+     "q": "Welches Tier geht seine eigenen Wege?",
+     "choices": [
+      "Die Katze",
+      "Der Hund",
+      "Das Pferd"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

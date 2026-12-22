@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the monkey do at the narrator's home?", "choices": ["steal food", "run away", "eat things"], "answer": 2, "explain": "Monkey ate all the eatables in the house."}, {"type": "mc", "q": "How did the narrator feel when they realized the mess in the house?", "choices": ["happy", "sad", "angry"], "answer": 2, "explain": "The narrator sent the monkey back after realizing the mess in the house."}, {"type": "mc", "q": "What did the narrator do after they realized the monkey was in their house?", "choices": ["call the police", "send the monkey away", "clean the house"], "answer": 1, "explain": "Once the narrator reached home, they sent the monkey back."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who came to the home?",
+   "choices": [
+    "A cat",
+    "A monkey",
+    "A friend"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui est venu à la maison ?",
+     "choices": [
+      "Un chat",
+      "Un singe",
+      "Un ami"
+     ]
+    },
+    "es": {
+     "q": "¿Quién vino a la casa?",
+     "choices": [
+      "Un gato",
+      "Un mono",
+      "Un amigo"
+     ]
+    },
+    "de": {
+     "q": "Wer kam ins Haus?",
+     "choices": [
+      "Eine Katze",
+      "Ein Affe",
+      "Ein Freund"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the visitor eat?",
+   "choices": [
+    "Nothing",
+    "Only a banana",
+    "All the food"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a mangé le visiteur ?",
+     "choices": [
+      "Rien",
+      "Seulement une banane",
+      "Toute la nourriture"
+     ]
+    },
+    "es": {
+     "q": "¿Qué comió el visitante?",
+     "choices": [
+      "Nada",
+      "Solo un plátano",
+      "Toda la comida"
+     ]
+    },
+    "de": {
+     "q": "Was hat der Besucher gegessen?",
+     "choices": [
+      "Nichts",
+      "Nur eine Banane",
+      "Das ganze Essen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where was the storyteller when it happened?",
+   "choices": [
+    "In the kitchen",
+    "In bed",
+    "Not at home"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où était la personne qui raconte quand c'est arrivé ?",
+     "choices": [
+      "Dans la cuisine",
+      "Au lit",
+      "Pas à la maison"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde estaba quien cuenta la historia cuando pasó?",
+     "choices": [
+      "En la cocina",
+      "En la cama",
+      "Fuera de casa"
+     ]
+    },
+    "de": {
+     "q": "Wo war die Person, die erzählt, als es passierte?",
+     "choices": [
+      "In der Küche",
+      "Im Bett",
+      "Nicht zu Hause"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

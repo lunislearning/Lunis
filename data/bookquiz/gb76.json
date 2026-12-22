@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who tells the story?",
+   "choices": [
+    "Huck",
+    "The Widow Douglas",
+    "Tom Sawyer"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui raconte l'histoire ?",
+     "choices": [
+      "Huck",
+      "La veuve Douglas",
+      "Tom Sawyer"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cuenta la historia?",
+     "choices": [
+      "Huck",
+      "La viuda Douglas",
+      "Tom Sawyer"
+     ]
+    },
+    "de": {
+     "q": "Wer erzählt die Geschichte?",
+     "choices": [
+      "Huck",
+      "Die Witwe Douglas",
+      "Tom Sawyer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How do Huck and Jim travel?",
+   "choices": [
+    "On horses",
+    "By train",
+    "On a raft"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment Huck et Jim voyagent-ils ?",
+     "choices": [
+      "À cheval",
+      "En train",
+      "Sur un radeau"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo viajan Huck y Jim?",
+     "choices": [
+      "A caballo",
+      "En tren",
+      "En una balsa"
+     ]
+    },
+    "de": {
+     "q": "Wie reisen Huck und Jim?",
+     "choices": [
+      "Auf Pferden",
+      "Mit dem Zug",
+      "Auf einem Floß"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Jim want?",
+   "choices": [
+    "To find gold",
+    "To be a sailor",
+    "To be free"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que veut Jim ?",
+     "choices": [
+      "Trouver de l'or",
+      "Devenir marin",
+      "Être libre"
+     ]
+    },
+    "es": {
+     "q": "¿Qué quiere Jim?",
+     "choices": [
+      "Encontrar oro",
+      "Ser marinero",
+      "Ser libre"
+     ]
+    },
+    "de": {
+     "q": "Was will Jim?",
+     "choices": [
+      "Gold finden",
+      "Seemann werden",
+      "Frei sein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who are the \"king\" and the \"duke\" really?",
+   "choices": [
+    "Tricksters",
+    "Huck's uncles",
+    "Policemen"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui sont vraiment le « roi » et le « duc » ?",
+     "choices": [
+      "Des escrocs",
+      "Les oncles de Huck",
+      "Des policiers"
+     ]
+    },
+    "es": {
+     "q": "¿Quiénes son en realidad el «rey» y el «duque»?",
+     "choices": [
+      "Unos estafadores",
+      "Los tíos de Huck",
+      "Unos policías"
+     ]
+    },
+    "de": {
+     "q": "Wer sind der „König“ und der „Herzog“ wirklich?",
+     "choices": [
+      "Betrüger",
+      "Hucks Onkel",
+      "Polizisten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who helps Huck with the plan to free Jim?",
+   "choices": [
+    "Tom Sawyer",
+    "Huck's father",
+    "The duke"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui aide Huck à libérer Jim ?",
+     "choices": [
+      "Tom Sawyer",
+      "Le père de Huck",
+      "Le duc"
+     ]
+    },
+    "es": {
+     "q": "¿Quién ayuda a Huck con el plan para liberar a Jim?",
+     "choices": [
+      "Tom Sawyer",
+      "El padre de Huck",
+      "El duque"
+     ]
+    },
+    "de": {
+     "q": "Wer hilft Huck bei dem Plan, Jim zu befreien?",
+     "choices": [
+      "Tom Sawyer",
+      "Hucks Vater",
+      "Der Herzog"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

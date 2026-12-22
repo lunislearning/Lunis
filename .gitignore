@@ -43,3 +43,12 @@ data/catalog_v*.json
 
 # generated video thumbnails - rebuilt on demand from content/
 data/thumbs/
+
+# read-aloud: spoken sentences cached on disk, and optional Piper voices an
+# operator adds (each voice has its own licence, so none is shipped)
+data/tts_cache/
+voices/
+
+# local copies made before an edit
+*.backup*
+*.bak*

@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What sound does a lion make?", "choices": ["Roar", "Chirp", "Sigh"], "answer": 0, "explain": "Lions make a roaring sound."}, {"type": "mc", "q": "Which animal makes the quietest sound?", "choices": ["Snail", "Cockroach", "Mouse"], "answer": 0, "explain": "Snails make no sound at all."}, {"type": "mc", "q": "What sound does a baby make?", "choices": ["Whimper", "Gurgle", "Babble"], "answer": 2, "explain": "Babies make babbling sounds."}, {"type": "mc", "q": "Which animal does not make any sound at all?", "choices": ["snails", "lions", "goats"], "answer": 0, "explain": "Snails make no sound at all."}, {"type": "mc", "q": "What sound does a child make?", "choices": ["cries", "babble", "talk"], "answer": 2, "explain": "A child makes a talk sound."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which animals squeak?",
+   "choices": [
+    "Mice",
+    "Cows",
+    "Lions"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quels animaux couinent ?",
+     "choices": [
+      "Les souris",
+      "Les vaches",
+      "Les lions"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animales chillan?",
+     "choices": [
+      "Los ratones",
+      "Las vacas",
+      "Los leones"
+     ]
+    },
+    "de": {
+     "q": "Welche Tiere quieken?",
+     "choices": [
+      "Mäuse",
+      "Kühe",
+      "Löwen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do snakes do?",
+   "choices": [
+    "Bark",
+    "Hiss",
+    "Moo"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que font les serpents ?",
+     "choices": [
+      "Ils aboient",
+      "Ils sifflent",
+      "Ils meuglent"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hacen las serpientes?",
+     "choices": [
+      "Ladran",
+      "Sisean",
+      "Mugen"
+     ]
+    },
+    "de": {
+     "q": "Was machen Schlangen?",
+     "choices": [
+      "Bellen",
+      "Zischen",
+      "Muhen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animals moo?",
+   "choices": [
+    "Dogs",
+    "Goats",
+    "Cows"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quels animaux meuglent ?",
+     "choices": [
+      "Les chiens",
+      "Les chèvres",
+      "Les vaches"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animales mugen?",
+     "choices": [
+      "Los perros",
+      "Las cabras",
+      "Las vacas"
+     ]
+    },
+    "de": {
+     "q": "Welche Tiere muhen?",
+     "choices": [
+      "Hunde",
+      "Ziegen",
+      "Kühe"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animals make no sound?",
+   "choices": [
+    "Snails",
+    "Lions",
+    "Crickets"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quels animaux ne font aucun bruit ?",
+     "choices": [
+      "Les escargots",
+      "Les lions",
+      "Les grillons"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animales no hacen ningún sonido?",
+     "choices": [
+      "Los caracoles",
+      "Los leones",
+      "Los grillos"
+     ]
+    },
+    "de": {
+     "q": "Welche Tiere machen kein Geräusch?",
+     "choices": [
+      "Schnecken",
+      "Löwen",
+      "Grillen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who talks at the end?",
+   "choices": [
+    "Mice",
+    "Children",
+    "Dogs"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui parle à la fin ?",
+     "choices": [
+      "Les souris",
+      "Les enfants",
+      "Les chiens"
+     ]
+    },
+    "es": {
+     "q": "¿Quiénes hablan al final?",
+     "choices": [
+      "Los ratones",
+      "Los niños",
+      "Los perros"
+     ]
+    },
+    "de": {
+     "q": "Wer spricht am Ende?",
+     "choices": [
+      "Mäuse",
+      "Kinder",
+      "Hunde"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

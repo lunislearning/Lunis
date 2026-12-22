@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Who made the beautiful world?", "choices": ["God", "Maybe Not", "Both"], "answer": 1, "explain": "The story suggests the world may not have been made by God."}, {"type": "mc", "q": "Which place did the explorer NOT visit?", "choices": ["Over The Hills", "Through The Forests", "Across the Rivers", "Past the Cities"], "answer": 3, "explain": "The story mentions visiting Over The Hills, Across the Rivers, and Through The Forests but not Past the Cities."}, {"type": "mc", "q": "Why did the explorer say it was a beautiful world?", "choices": ["Because they were happy", "Because they saw rivers", "Because they felt safe", "Because they heard a song"], "answer": 3, "explain": "The story ends with 'It Is A Beautiful World! Over The Hills' suggesting a song is what made the world beautiful."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is the child going to explore?",
+   "choices": [
+    "The kitchen",
+    "The school",
+    "The world"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que va explorer l'enfant ?",
+     "choices": [
+      "La cuisine",
+      "L'école",
+      "Le monde"
+     ]
+    },
+    "es": {
+     "q": "¿Qué va a explorar el niño?",
+     "choices": [
+      "La cocina",
+      "La escuela",
+      "El mundo"
+     ]
+    },
+    "de": {
+     "q": "Was will das Kind erkunden?",
+     "choices": [
+      "Die Küche",
+      "Die Schule",
+      "Die Welt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the child go through?",
+   "choices": [
+    "A tunnel",
+    "The forests",
+    "A castle"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que l'enfant traverse ?",
+     "choices": [
+      "Un tunnel",
+      "Les forêts",
+      "Un château"
+     ]
+    },
+    "es": {
+     "q": "¿Qué atraviesa el niño?",
+     "choices": [
+      "Un túnel",
+      "Los bosques",
+      "Un castillo"
+     ]
+    },
+    "de": {
+     "q": "Wo geht das Kind hindurch?",
+     "choices": [
+      "Durch einen Tunnel",
+      "Durch die Wälder",
+      "Durch ein Schloss"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the child ask about the world?",
+   "choices": [
+    "How big is it?",
+    "Who made it?",
+    "How old is it?"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que demande l'enfant à propos du monde ?",
+     "choices": [
+      "Quelle taille fait-il ?",
+      "Qui l'a fait ?",
+      "Quel âge a-t-il ?"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pregunta el niño sobre el mundo?",
+     "choices": [
+      "¿Qué tamaño tiene?",
+      "¿Quién lo hizo?",
+      "¿Cuántos años tiene?"
+     ]
+    },
+    "de": {
+     "q": "Was fragt das Kind über die Welt?",
+     "choices": [
+      "Wie groß ist sie?",
+      "Wer hat sie gemacht?",
+      "Wie alt ist sie?"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

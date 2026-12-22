@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does the narrator like to do?", "choices": ["read", "sleep", "play"], "answer": 0, "explain": "The narrator likes to read."}, {"type": "mc", "q": "Where is the narrator's sister?", "choices": ["awake", "asleep", "busy"], "answer": 1, "explain": "The narrator's sister is asleep."}, {"type": "mc", "q": "Who is busy and can't read to the narrator?", "choices": ["father and grandfather", "mother and grandmother", "father and sister"], "answer": 1, "explain": "The mother and grandmother are busy and can't read to the narrator."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Why can't the child read to her sister?",
+   "choices": [
+    "Her sister is at school",
+    "Her sister is angry",
+    "Her sister is asleep"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi l'enfant ne peut-elle pas lire à sa sœur ?",
+     "choices": [
+      "Sa sœur est à l'école",
+      "Sa sœur est fâchée",
+      "Sa sœur dort"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué la niña no puede leerle a su hermana?",
+     "choices": [
+      "Su hermana está en la escuela",
+      "Su hermana está enojada",
+      "Su hermana está dormida"
+     ]
+    },
+    "de": {
+     "q": "Warum kann das Kind seiner Schwester nicht vorlesen?",
+     "choices": [
+      "Die Schwester ist in der Schule",
+      "Die Schwester ist wütend",
+      "Die Schwester schläft"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why can't mother and grandmother listen?",
+   "choices": [
+    "They are sick",
+    "They are asleep",
+    "They are busy"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi maman et grand-mère ne peuvent-elles pas écouter ?",
+     "choices": [
+      "Elles sont malades",
+      "Elles dorment",
+      "Elles sont occupées"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué mamá y la abuela no pueden escuchar?",
+     "choices": [
+      "Están enfermas",
+      "Están dormidas",
+      "Están ocupadas"
+     ]
+    },
+    "de": {
+     "q": "Warum können Mutter und Großmutter nicht zuhören?",
+     "choices": [
+      "Sie sind krank",
+      "Sie schlafen",
+      "Sie sind beschäftigt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who does the child read to at the end?",
+   "choices": [
+    "Herself",
+    "Her cat",
+    "Her father"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "À qui l'enfant lit-elle à la fin ?",
+     "choices": [
+      "À elle-même",
+      "À son chat",
+      "À son père"
+     ]
+    },
+    "es": {
+     "q": "¿A quién le lee la niña al final?",
+     "choices": [
+      "A sí misma",
+      "A su gato",
+      "A su padre"
+     ]
+    },
+    "de": {
+     "q": "Wem liest das Kind am Ende vor?",
+     "choices": [
+      "Sich selbst",
+      "Der Katze",
+      "Dem Vater"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

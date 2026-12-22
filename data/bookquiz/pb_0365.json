@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Ananya do for Diwali?", "choices": ["decorated house", "burst crackers", "cleaned room", "cooked dinner"], "answer": 1, "explain": "Ananya decorated her house and burst crackers for Diwali."}, {"type": "mc", "q": "Ananya's parents told her to be careful with what?", "choices": ["crackers", "friends", "diwali", "house"], "answer": 0, "explain": "Ananya's parents told her to burst crackers carefully."}, {"type": "mc", "q": "Who came to Ananya's house for Diwali?", "choices": ["Ananya's parents", "Ananya's friends", "Ananya's pets", "Ananya's neighbors"], "answer": 1, "explain": "Ananya's friends came to her house for Diwali."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who came to Ananya's house?",
+   "choices": [
+    "Her teacher",
+    "A doctor",
+    "Her friends"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui est venu chez Ananya ?",
+     "choices": [
+      "Sa maîtresse",
+      "Un docteur",
+      "Ses amis"
+     ]
+    },
+    "es": {
+     "q": "¿Quién vino a casa de Ananya?",
+     "choices": [
+      "Su maestra",
+      "Un doctor",
+      "Sus amigos"
+     ]
+    },
+    "de": {
+     "q": "Wer kam zu Ananya nach Hause?",
+     "choices": [
+      "Ihre Lehrerin",
+      "Ein Arzt",
+      "Ihre Freunde"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What was everyone celebrating?",
+   "choices": [
+    "Diwali",
+    "A wedding",
+    "A birthday"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que fêtait tout le monde ?",
+     "choices": [
+      "Diwali",
+      "Un mariage",
+      "Un anniversaire"
+     ]
+    },
+    "es": {
+     "q": "¿Qué celebraban todos?",
+     "choices": [
+      "Diwali",
+      "Una boda",
+      "Un cumpleaños"
+     ]
+    },
+    "de": {
+     "q": "Was feierten alle?",
+     "choices": [
+      "Diwali",
+      "Eine Hochzeit",
+      "Einen Geburtstag"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Mom and Dad tell Ananya?",
+   "choices": [
+    "Eat your dinner",
+    "Be careful with the firecrackers",
+    "Go to bed"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'ont dit maman et papa à Ananya ?",
+     "choices": [
+      "Mange ton dîner",
+      "Fais attention avec les pétards",
+      "Va te coucher"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le dijeron mamá y papá a Ananya?",
+     "choices": [
+      "Cómete la cena",
+      "Ten cuidado con los petardos",
+      "Vete a la cama"
+     ]
+    },
+    "de": {
+     "q": "Was sagten Mama und Papa zu Ananya?",
+     "choices": [
+      "Iss dein Abendessen",
+      "Sei vorsichtig mit den Knallern",
+      "Geh ins Bett"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

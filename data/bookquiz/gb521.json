@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Robinson's father came from which country?", "choices": ["Bremen", "York", "Hull", "England"], "answer": 0, "explain": "Robinson's father was a foreigner from Bremen who later settled in Hull."}, {"type": "mc", "q": "What was Robinson's occupation after his father's death?", "choices": ["Lawyer", "Seaman", "Merchant", "Soldier"], "answer": 2, "explain": "After his father's death, Robinson continued to merchandise, as he had before."}, {"type": "mc", "q": "Who was killed at the battle near Dunkirk?", "choices": ["Robinson", "Robinson's brother", "Robinson's father", "Colonel Lockhart"], "answer": 3, "explain": "Colonel Lockhart commanded the regiment that was killed at the battle near Dunkirk."}, {"type": "mc", "q": "What family did Robinson Crusoe's father come from originally?", "choices": ["Bremen", "York", "Flanders", "Hull"], "answer": 0, "explain": "Robinson Crusoe's father came from Bremen originally."}, {"type": "mc", "q": "What did Robinson Crusoe's father initially do for a living?", "choices": ["Merchant", "Lawyer", "Soldier", "Fisherman"], "answer": 0, "explain": "Robinson Crusoe's father initially did merchandise for a living."}, {"type": "mc", "q": "Where did Robinson Crusoe's father settle after he left his trade?", "choices": ["Hull", "York", "London", "Flanders"], "answer": 1, "explain": "Robinson Crusoe's father settled in York after leaving his trade."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How does Robinson Crusoe get to the island?",
+   "choices": [
+    "He flies there",
+    "His ship is wrecked",
+    "He buys the island"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment Robinson Crusoé arrive-t-il sur l'île ?",
+     "choices": [
+      "Il y va en volant",
+      "Son bateau fait naufrage",
+      "Il achète l'île"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo llega Robinson Crusoe a la isla?",
+     "choices": [
+      "Llega volando",
+      "Su barco naufraga",
+      "Compra la isla"
+     ]
+    },
+    "de": {
+     "q": "Wie kommt Robinson Crusoe auf die Insel?",
+     "choices": [
+      "Er fliegt hin",
+      "Sein Schiff geht unter",
+      "Er kauft die Insel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animals does he tame for milk and meat?",
+   "choices": [
+    "Sheep",
+    "Cows",
+    "Goats"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quels animaux apprivoise-t-il pour le lait et la viande ?",
+     "choices": [
+      "Des moutons",
+      "Des vaches",
+      "Des chèvres"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animales cría para tener leche y carne?",
+     "choices": [
+      "Ovejas",
+      "Vacas",
+      "Cabras"
+     ]
+    },
+    "de": {
+     "q": "Welche Tiere zähmt er für Milch und Fleisch?",
+     "choices": [
+      "Schafe",
+      "Kühe",
+      "Ziegen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does he find in the sand that scares him?",
+   "choices": [
+    "A sword",
+    "A footprint",
+    "A snake"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que trouve-t-il dans le sable qui lui fait peur ?",
+     "choices": [
+      "Une épée",
+      "Une empreinte de pied",
+      "Un serpent"
+     ]
+    },
+    "es": {
+     "q": "¿Qué encuentra en la arena que lo asusta?",
+     "choices": [
+      "Una espada",
+      "Una huella de pie",
+      "Una serpiente"
+     ]
+    },
+    "de": {
+     "q": "Was findet er im Sand, das ihm Angst macht?",
+     "choices": [
+      "Ein Schwert",
+      "Einen Fußabdruck",
+      "Eine Schlange"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why is his friend called Friday?",
+   "choices": [
+    "Crusoe saved him on a Friday",
+    "He only works on Fridays",
+    "He was born on a Friday"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi son ami s'appelle-t-il Vendredi ?",
+     "choices": [
+      "Crusoé l'a sauvé un vendredi",
+      "Il ne travaille que le vendredi",
+      "Il est né un vendredi"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué su amigo se llama Viernes?",
+     "choices": [
+      "Crusoe lo salvó un viernes",
+      "Solo trabaja los viernes",
+      "Nació un viernes"
+     ]
+    },
+    "de": {
+     "q": "Warum heißt sein Freund Freitag?",
+     "choices": [
+      "Crusoe rettete ihn an einem Freitag",
+      "Er arbeitet nur freitags",
+      "Er wurde an einem Freitag geboren"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How long is Crusoe on the island?",
+   "choices": [
+    "Ten days",
+    "One year",
+    "More than 20 years"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Combien de temps Crusoé reste-t-il sur l'île ?",
+     "choices": [
+      "Dix jours",
+      "Un an",
+      "Plus de 20 ans"
+     ]
+    },
+    "es": {
+     "q": "¿Cuánto tiempo pasa Crusoe en la isla?",
+     "choices": [
+      "Diez días",
+      "Un año",
+      "Más de 20 años"
+     ]
+    },
+    "de": {
+     "q": "Wie lange ist Crusoe auf der Insel?",
+     "choices": [
+      "Zehn Tage",
+      "Ein Jahr",
+      "Mehr als 20 Jahre"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

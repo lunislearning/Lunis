@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Why did Gulliver go to Cambridge?", "choices": ["to become a surgeon", "to learn navigation and mathematics", "to get wealthy quickly", "to avoid his family"], "answer": 1, "explain": "He did this to prepare himself for future travels."}, {"type": "mc", "q": "What did Gulliver do after leaving Mr. Bates and his uncle's help?", "choices": ["went to study in Leyden", "went back to his father's estate", "joined the navy", "started his own business"], "answer": 0, "explain": "He studied medicine to be useful in long voyages."}, {"type": "mc", "q": "Which of the following was not part of Gulliver's preparations for travel?", "choices": ["learning navigation and mathematics", "being made a prisoner in Lilliput", "studying physic in Leyden", "joining the navy to find a ship"], "answer": 1, "explain": "This was an unexpected event during his travels, not part of his preparations."}, {"type": "mc", "q": "Why was Gulliver unable to finish his studies in Cambridge?", "choices": ["Father's small estate", "Family's need for money", "Lack of interest in academics", "Too many brothers to support"], "answer": 1, "explain": "Gulliver's father needed money to support all his sons, making it difficult for Gulliver to maintain his allowance."}, {"type": "mc", "q": "What was Gulliver's first intention to travel according to the story?", "choices": ["To earn a living as a surgeon", "To study navigation and mathematics", "To get away from his family", "To visit the country of Lilliput"], "answer": 1, "explain": "Gulliver believed he would use his learning in navigation and mathematics for future travel."}, {"type": "mc", "q": "How did Gulliver's father assist him after he left Mr. Bates?", "choices": ["Provided financial support", "Sent him to study in Leyden", "Sent him to work as a surgeon", "Offered to become his guardian"], "answer": 0, "explain": "Gulliver's father and his uncle John provided him with money and a promise of yearly maintenance."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What are the people of Lilliput like?",
+   "choices": [
+    "Very small",
+    "Invisible",
+    "Very tall"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Comment sont les habitants de Lilliput ?",
+     "choices": [
+      "Tout petits",
+      "Invisibles",
+      "Très grands"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo son los habitantes de Lilliput?",
+     "choices": [
+      "Muy pequeños",
+      "Invisibles",
+      "Muy altos"
+     ]
+    },
+    "de": {
+     "q": "Wie sind die Menschen in Lilliput?",
+     "choices": [
+      "Sehr klein",
+      "Unsichtbar",
+      "Sehr groß"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What has happened to Gulliver when he wakes up on the shore?",
+   "choices": [
+    "He is tied down",
+    "He has grown wings",
+    "He has shrunk"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-il arrivé à Gulliver quand il se réveille sur le rivage ?",
+     "choices": [
+      "Il est attaché au sol",
+      "Des ailes lui ont poussé",
+      "Il a rétréci"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le ha pasado a Gulliver cuando despierta en la orilla?",
+     "choices": [
+      "Está atado al suelo",
+      "Le han salido alas",
+      "Se ha encogido"
+     ]
+    },
+    "de": {
+     "q": "Was ist mit Gulliver geschehen, als er am Ufer aufwacht?",
+     "choices": [
+      "Er ist gefesselt",
+      "Ihm sind Flügel gewachsen",
+      "Er ist geschrumpft"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who lives in Brobdingnag?",
+   "choices": [
+    "Talking birds",
+    "Giants",
+    "Tiny people"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui vit à Brobdingnag ?",
+     "choices": [
+      "Des oiseaux qui parlent",
+      "Des géants",
+      "Des gens minuscules"
+     ]
+    },
+    "es": {
+     "q": "¿Quiénes viven en Brobdingnag?",
+     "choices": [
+      "Pájaros que hablan",
+      "Gigantes",
+      "Gente diminuta"
+     ]
+    },
+    "de": {
+     "q": "Wer lebt in Brobdingnag?",
+     "choices": [
+      "Sprechende Vögel",
+      "Riesen",
+      "Winzige Menschen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is special about the island of Laputa?",
+   "choices": [
+    "It is made of ice",
+    "It is under the sea",
+    "It floats in the air"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a de spécial l'île de Laputa ?",
+     "choices": [
+      "Elle est en glace",
+      "Elle est sous la mer",
+      "Elle flotte dans les airs"
+     ]
+    },
+    "es": {
+     "q": "¿Qué tiene de especial la isla de Laputa?",
+     "choices": [
+      "Es de hielo",
+      "Está bajo el mar",
+      "Flota en el aire"
+     ]
+    },
+    "de": {
+     "q": "Was ist das Besondere an der Insel Laputa?",
+     "choices": [
+      "Sie ist aus Eis",
+      "Sie liegt unter dem Meer",
+      "Sie schwebt in der Luft"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What are the wise Houyhnhnms?",
+   "choices": [
+    "Monkeys",
+    "Dogs",
+    "Horses"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que sont les sages Houyhnhnms ?",
+     "choices": [
+      "Des singes",
+      "Des chiens",
+      "Des chevaux"
+     ]
+    },
+    "es": {
+     "q": "¿Qué son los sabios Houyhnhnms?",
+     "choices": [
+      "Monos",
+      "Perros",
+      "Caballos"
+     ]
+    },
+    "de": {
+     "q": "Was sind die weisen Houyhnhnms?",
+     "choices": [
+      "Affen",
+      "Hunde",
+      "Pferde"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

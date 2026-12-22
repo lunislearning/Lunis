@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What special thing can Doctor Dolittle do?",
+   "choices": [
+    "Turn invisible",
+    "Talk with animals",
+    "Fly"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que sait faire de spécial le docteur Dolittle ?",
+     "choices": [
+      "Devenir invisible",
+      "Parler avec les animaux",
+      "Voler"
+     ]
+    },
+    "es": {
+     "q": "¿Qué cosa especial sabe hacer el doctor Dolittle?",
+     "choices": [
+      "Hacerse invisible",
+      "Hablar con los animales",
+      "Volar"
+     ]
+    },
+    "de": {
+     "q": "Was kann Doktor Dolittle Besonderes?",
+     "choices": [
+      "Sich unsichtbar machen",
+      "Mit Tieren sprechen",
+      "Fliegen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who taught him the animals' language?",
+   "choices": [
+    "Polynesia the parrot",
+    "Jip the dog",
+    "His sister"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui lui a appris la langue des animaux ?",
+     "choices": [
+      "Polynesia le perroquet",
+      "Jip le chien",
+      "Sa sœur"
+     ]
+    },
+    "es": {
+     "q": "¿Quién le enseñó el idioma de los animales?",
+     "choices": [
+      "La lora Polynesia",
+      "El perro Jip",
+      "Su hermana"
+     ]
+    },
+    "de": {
+     "q": "Wer brachte ihm die Sprache der Tiere bei?",
+     "choices": [
+      "Der Papagei Polynesia",
+      "Der Hund Jip",
+      "Seine Schwester"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does the Doctor go to Africa?",
+   "choices": [
+    "To help sick monkeys",
+    "To look for gold",
+    "To visit his sister"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi le docteur va-t-il en Afrique ?",
+     "choices": [
+      "Pour aider des singes malades",
+      "Pour chercher de l'or",
+      "Pour voir sa sœur"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué va el doctor a África?",
+     "choices": [
+      "Para ayudar a unos monos enfermos",
+      "Para buscar oro",
+      "Para visitar a su hermana"
+     ]
+    },
+    "de": {
+     "q": "Warum reist der Doktor nach Afrika?",
+     "choices": [
+      "Um kranken Affen zu helfen",
+      "Um Gold zu suchen",
+      "Um seine Schwester zu besuchen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is special about the pushmi-pullyu?",
+   "choices": [
+    "It has wings",
+    "It has a head at each end",
+    "It is invisible"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'a de spécial le pushmi-pullyu ?",
+     "choices": [
+      "Il a des ailes",
+      "Il a une tête à chaque bout",
+      "Il est invisible"
+     ]
+    },
+    "es": {
+     "q": "¿Qué tiene de especial el pushmi-pullyu?",
+     "choices": [
+      "Tiene alas",
+      "Tiene una cabeza en cada extremo",
+      "Es invisible"
+     ]
+    },
+    "de": {
+     "q": "Was ist das Besondere am Pushmi-Pullyu?",
+     "choices": [
+      "Es hat Flügel",
+      "Es hat an jedem Ende einen Kopf",
+      "Es ist unsichtbar"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What kind of animal is Gub-Gub?",
+   "choices": [
+    "A duck",
+    "A pig",
+    "An owl"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel animal est Gub-Gub ?",
+     "choices": [
+      "Un canard",
+      "Un cochon",
+      "Un hibou"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal es Gub-Gub?",
+     "choices": [
+      "Un pato",
+      "Un cerdito",
+      "Un búho"
+     ]
+    },
+    "de": {
+     "q": "Was für ein Tier ist Gub-Gub?",
+     "choices": [
+      "Eine Ente",
+      "Ein Schwein",
+      "Eine Eule"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

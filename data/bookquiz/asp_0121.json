@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does Dad add to the porridge to make it better?", "choices": ["milk", "salt", "sugar"], "answer": 2, "explain": "Zama asks for more sugar to improve the porridge."}, {"type": "mc", "q": "Why does Zama think Mom's porridge tastes better?", "choices": ["because it has more sugar", "because it is hotter", "because it is served with milk"], "answer": 2, "explain": "Zama believes Mom's porridge tastes better due to the extra milk."}, {"type": "mc", "q": "What does Zama do when he is not satisfied with the porridge?", "choices": ["asks for more salt", "asks for more sugar", "asks for more milk"], "answer": 1, "explain": "Zama keeps asking for more sugar when he is not satisfied with the porridge."}, {"type": "mc", "q": "What does Zama think about his porridge?", "choices": ["tastes bad", "needs more sugar", "tastes good", "wants more milk"], "answer": 1, "explain": "Zama thinks the porridge needs more sugar but asks for more sugar anyway."}, {"type": "mc", "q": "How does Zama feel when he sees his dad pouring milk with love?", "choices": ["happy", "angry", "sad", "scared"], "answer": 0, "explain": "Zama feels happy when he sees his dad pouring milk with love."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is cooking the porridge?",
+   "choices": [
+    "Dad",
+    "Zama",
+    "Mom"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui prépare le porridge ?",
+     "choices": [
+      "Papa",
+      "Zama",
+      "Maman"
+     ]
+    },
+    "es": {
+     "q": "¿Quién prepara las gachas?",
+     "choices": [
+      "Papá",
+      "Zama",
+      "Mamá"
+     ]
+    },
+    "de": {
+     "q": "Wer kocht den Brei?",
+     "choices": [
+      "Papa",
+      "Zama",
+      "Mama"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who makes the best porridge, says Zama?",
+   "choices": [
+    "Dad",
+    "Grandma",
+    "Mom"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui fait le meilleur porridge, selon Zama ?",
+     "choices": [
+      "Papa",
+      "Mamie",
+      "Maman"
+     ]
+    },
+    "es": {
+     "q": "¿Quién hace las mejores gachas, según Zama?",
+     "choices": [
+      "Papá",
+      "La abuela",
+      "Mamá"
+     ]
+    },
+    "de": {
+     "q": "Wer macht laut Zama den besten Brei?",
+     "choices": [
+      "Papa",
+      "Oma",
+      "Mama"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does porridge give Zama?",
+   "choices": [
+    "Energy for school",
+    "A stomach ache",
+    "Good dreams"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que donne le porridge à Zama ?",
+     "choices": [
+      "De l'énergie pour l'école",
+      "Mal au ventre",
+      "De beaux rêves"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le dan las gachas a Zama?",
+     "choices": [
+      "Energía para la escuela",
+      "Dolor de barriga",
+      "Dulces sueños"
+     ]
+    },
+    "de": {
+     "q": "Was gibt der Brei Zama?",
+     "choices": [
+      "Kraft für die Schule",
+      "Bauchweh",
+      "Schöne Träume"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Zama ask for?",
+   "choices": [
+    "More sugar",
+    "More milk",
+    "Some bread"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que demande Zama ?",
+     "choices": [
+      "Plus de sucre",
+      "Plus de lait",
+      "Du pain"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pide Zama?",
+     "choices": [
+      "Más azúcar",
+      "Más leche",
+      "Pan"
+     ]
+    },
+    "de": {
+     "q": "Worum bittet Zama?",
+     "choices": [
+      "Um mehr Zucker",
+      "Um mehr Milch",
+      "Um Brot"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Dad put on the porridge by mistake?",
+   "choices": [
+    "Salt",
+    "Honey",
+    "Pepper"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que papa a mis par erreur sur le porridge ?",
+     "choices": [
+      "Du sel",
+      "Du miel",
+      "Du poivre"
+     ]
+    },
+    "es": {
+     "q": "¿Qué les puso papá a las gachas por error?",
+     "choices": [
+      "Sal",
+      "Miel",
+      "Pimienta"
+     ]
+    },
+    "de": {
+     "q": "Was hat Papa aus Versehen auf den Brei getan?",
+     "choices": [
+      "Salz",
+      "Honig",
+      "Pfeffer"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

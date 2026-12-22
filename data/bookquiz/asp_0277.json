@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Simo's friend Zizo likes to", "choices": ["play soccer", "swim", "read"], "answer": 0, "explain": "Zizo plays soccer with Simo."}, {"type": "mc", "q": "My friend Ayanda likes to", "choices": ["read", "swim", "play hide-and-seek"], "answer": 0, "explain": "Ayanda reads with Simo."}, {"type": "mc", "q": "Come, Lele, what do you like?", "choices": ["read", "swim", "play hide-and-seek"], "answer": 1, "explain": "Lele swims with Simo."}, {"type": "mc", "q": "What sport does Simo like to play with Zizo?", "choices": ["play soccer", "swim", "read"], "answer": 0, "explain": "Simo plays soccer with Zizo."}, {"type": "mc", "q": "Which friend likes to read?", "choices": ["Zizo", "Lele", "Ayanda"], "answer": 2, "explain": "Ayanda likes to read."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How many friends does Simo have?",
+   "choices": [
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Combien d'amis Simo a-t-il ?",
+     "choices": [
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántos amigos tiene Simo?",
+     "choices": [
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    "de": {
+     "q": "Wie viele Freunde hat Simo?",
+     "choices": [
+      "3",
+      "4",
+      "5"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Zizo like to play?",
+   "choices": [
+    "Hide-and-seek",
+    "Chess",
+    "Soccer"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "À quoi Zizo aime-t-il jouer ?",
+     "choices": [
+      "À cache-cache",
+      "Aux échecs",
+      "Au foot"
+     ]
+    },
+    "es": {
+     "q": "¿A qué le gusta jugar a Zizo?",
+     "choices": [
+      "Al escondite",
+      "Al ajedrez",
+      "Al fútbol"
+     ]
+    },
+    "de": {
+     "q": "Was spielt Zizo gern?",
+     "choices": [
+      "Verstecken",
+      "Schach",
+      "Fußball"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who likes to swim?",
+   "choices": [
+    "Lele",
+    "Sisa",
+    "Ayanda"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui aime nager ?",
+     "choices": [
+      "Lele",
+      "Sisa",
+      "Ayanda"
+     ]
+    },
+    "es": {
+     "q": "¿A quién le gusta nadar?",
+     "choices": [
+      "A Lele",
+      "A Sisa",
+      "A Ayanda"
+     ]
+    },
+    "de": {
+     "q": "Wer schwimmt gern?",
+     "choices": [
+      "Lele",
+      "Sisa",
+      "Ayanda"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Ayanda like to do?",
+   "choices": [
+    "Read",
+    "Swim",
+    "Play soccer"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qu'Ayanda aime faire ?",
+     "choices": [
+      "Lire",
+      "Nager",
+      "Jouer au foot"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta hacer a Ayanda?",
+     "choices": [
+      "Leer",
+      "Nadar",
+      "Jugar al fútbol"
+     ]
+    },
+    "de": {
+     "q": "Was macht Ayanda gern?",
+     "choices": [
+      "Lesen",
+      "Schwimmen",
+      "Fußball spielen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Simo like to do?",
+   "choices": [
+    "Nothing",
+    "Only reading",
+    "Everything his friends like"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Simo aime faire ?",
+     "choices": [
+      "Rien",
+      "Seulement lire",
+      "Tout ce que ses amis aiment"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta hacer a Simo?",
+     "choices": [
+      "Nada",
+      "Solo leer",
+      "Todo lo que les gusta a sus amigos"
+     ]
+    },
+    "de": {
+     "q": "Was macht Simo gern?",
+     "choices": [
+      "Nichts",
+      "Nur lesen",
+      "Alles, was seine Freunde mögen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

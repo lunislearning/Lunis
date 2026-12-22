@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did the narrator's mother give him the next day?", "choices": ["A shiny new blue cap", "A shiny new red cap", "A shiny new green cap", "A shiny new yellow cap"], "answer": 1, "explain": "The mother gave the narrator a shiny new red cap the next day."}, {"type": "mc", "q": "How did the narrator feel when the wind blew away his cap?", "choices": ["Happy", "Sad", "Excited", "Annoyed"], "answer": 1, "explain": "The narrator cried a lot when his cap got stuck on a branch of a big old tree."}, {"type": "mc", "q": "What did the moon do after looking at the narrator's cap in the tree?", "choices": ["Smiled", "Cried", "Laughed", "Yelled"], "answer": 0, "explain": "The moon smiled happily when it looked at the narrator's cap in the big old tree."}, {"type": "mc", "q": "What did the narrator's mother buy for the narrator?", "choices": ["A bright blue cap", "Fancy glasses", "Sugar candy"], "answer": 0, "explain": "The narrator's mother bought the narrator a bright blue cap."}, {"type": "mc", "q": "What event caused the narrator to cry and miss their dinner?", "choices": ["Wind blowing the cap away", "Wind blowing the glasses away", "Wind blowing the candy away"], "answer": 0, "explain": "The strong wind blew the narrator's cap away, causing them to cry and miss their dinner."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where did the family go?",
+   "choices": [
+    "To the fun fair",
+    "To the zoo",
+    "To the beach"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où la famille est-elle allée ?",
+     "choices": [
+      "À la fête foraine",
+      "Au zoo",
+      "À la plage"
+     ]
+    },
+    "es": {
+     "q": "¿Adónde fue la familia?",
+     "choices": [
+      "A la feria",
+      "Al zoológico",
+      "A la playa"
+     ]
+    },
+    "de": {
+     "q": "Wohin ging die Familie?",
+     "choices": [
+      "Auf den Jahrmarkt",
+      "In den Zoo",
+      "An den Strand"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did Mother buy for the child?",
+   "choices": [
+    "Fancy glasses",
+    "A blue cap",
+    "Sugar candy"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que maman a acheté à l'enfant ?",
+     "choices": [
+      "Des lunettes fantaisie",
+      "Une casquette bleue",
+      "Des bonbons"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le compró mamá al niño?",
+     "choices": [
+      "Unas gafas divertidas",
+      "Una gorra azul",
+      "Caramelos"
+     ]
+    },
+    "de": {
+     "q": "Was kaufte die Mutter dem Kind?",
+     "choices": [
+      "Eine schicke Brille",
+      "Eine blaue Mütze",
+      "Bonbons"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where did the wind blow the cap?",
+   "choices": [
+    "Onto a roof",
+    "Into a big old tree",
+    "Into the river"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où le vent a-t-il emporté la casquette ?",
+     "choices": [
+      "Sur un toit",
+      "Dans un grand vieil arbre",
+      "Dans la rivière"
+     ]
+    },
+    "es": {
+     "q": "¿Adónde llevó el viento la gorra?",
+     "choices": [
+      "A un tejado",
+      "A un árbol grande y viejo",
+      "Al río"
+     ]
+    },
+    "de": {
+     "q": "Wohin wehte der Wind die Mütze?",
+     "choices": [
+      "Auf ein Dach",
+      "In einen großen alten Baum",
+      "In den Fluss"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who tried on the cap at night?",
+   "choices": [
+    "The moon",
+    "The baby",
+    "An owl"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui a essayé la casquette pendant la nuit ?",
+     "choices": [
+      "La lune",
+      "Le bébé",
+      "Un hibou"
+     ]
+    },
+    "es": {
+     "q": "¿Quién se probó la gorra por la noche?",
+     "choices": [
+      "La luna",
+      "El bebé",
+      "Un búho"
+     ]
+    },
+    "de": {
+     "q": "Wer probierte nachts die Mütze an?",
+     "choices": [
+      "Der Mond",
+      "Das Baby",
+      "Eine Eule"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour was the new cap?",
+   "choices": [
+    "Yellow",
+    "Blue",
+    "Red"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur était la nouvelle casquette ?",
+     "choices": [
+      "Jaune",
+      "Bleue",
+      "Rouge"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color era la gorra nueva?",
+     "choices": [
+      "Amarilla",
+      "Azul",
+      "Roja"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe hatte die neue Mütze?",
+     "choices": [
+      "Gelb",
+      "Blau",
+      "Rot"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

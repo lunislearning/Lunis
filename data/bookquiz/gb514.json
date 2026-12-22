@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How many March sisters are there?",
+   "choices": [
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Combien y a-t-il de sœurs March ?",
+     "choices": [
+      "3",
+      "4",
+      "6"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántas hermanas March hay?",
+     "choices": [
+      "3",
+      "4",
+      "6"
+     ]
+    },
+    "de": {
+     "q": "Wie viele March-Schwestern gibt es?",
+     "choices": [
+      "3",
+      "4",
+      "6"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Jo love to do?",
+   "choices": [
+    "Sew dresses",
+    "Paint",
+    "Write stories"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Jo adore faire ?",
+     "choices": [
+      "Coudre des robes",
+      "Peindre",
+      "Écrire des histoires"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le encanta hacer a Jo?",
+     "choices": [
+      "Coser vestidos",
+      "Pintar",
+      "Escribir historias"
+     ]
+    },
+    "de": {
+     "q": "Was macht Jo am liebsten?",
+     "choices": [
+      "Kleider nähen",
+      "Malen",
+      "Geschichten schreiben"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is the boy next door?",
+   "choices": [
+    "Laurie",
+    "Fred Vaughn",
+    "John Brooke"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est le garçon d'à côté ?",
+     "choices": [
+      "Laurie",
+      "Fred Vaughn",
+      "John Brooke"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es el chico de al lado?",
+     "choices": [
+      "Laurie",
+      "Fred Vaughn",
+      "John Brooke"
+     ]
+    },
+    "de": {
+     "q": "Wer ist der Junge von nebenan?",
+     "choices": [
+      "Laurie",
+      "Fred Vaughn",
+      "John Brooke"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Jo sell to help her father?",
+   "choices": [
+    "Her books",
+    "Her hair",
+    "Her piano"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que vend Jo pour aider son père ?",
+     "choices": [
+      "Ses livres",
+      "Ses cheveux",
+      "Son piano"
+     ]
+    },
+    "es": {
+     "q": "¿Qué vende Jo para ayudar a su padre?",
+     "choices": [
+      "Sus libros",
+      "Su pelo",
+      "Su piano"
+     ]
+    },
+    "de": {
+     "q": "Was verkauft Jo, um ihrem Vater zu helfen?",
+     "choices": [
+      "Ihre Bücher",
+      "Ihre Haare",
+      "Ihr Klavier"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Beth love most?",
+   "choices": [
+    "Horse riding",
+    "Music",
+    "Parties"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Beth aime le plus ?",
+     "choices": [
+      "L'équitation",
+      "La musique",
+      "Les fêtes"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta más a Beth?",
+     "choices": [
+      "Montar a caballo",
+      "La música",
+      "Las fiestas"
+     ]
+    },
+    "de": {
+     "q": "Was liebt Beth am meisten?",
+     "choices": [
+      "Reiten",
+      "Musik",
+      "Feste"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

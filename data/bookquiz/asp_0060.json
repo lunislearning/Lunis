@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Who likes picture books at school?", "choices": ["Nakitto", "Her mother", "The teacher"], "answer": 0, "explain": "Nakitto is the one who likes picture books in the story."}, {"type": "mc", "q": "What did they do after lessons?", "choices": ["Rest", "Play games", "Eat lunch"], "answer": 0, "explain": "Rest is mentioned in the story as a activity after lessons."}, {"type": "mc", "q": "Where does Nakitto sleep during school days?", "choices": ["At home", "Near the teacher", "In her classroom"], "answer": 1, "explain": "Nakitto sleeps near the teacher at school according to the story."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did Nakitto start last Monday?",
+   "choices": [
+    "A new job",
+    "Swimming",
+    "School"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'a commencé Nakitto lundi dernier ?",
+     "choices": [
+      "Un nouveau travail",
+      "La natation",
+      "L'école"
+     ]
+    },
+    "es": {
+     "q": "¿Qué empezó Nakitto el lunes pasado?",
+     "choices": [
+      "Un trabajo nuevo",
+      "La natación",
+      "La escuela"
+     ]
+    },
+    "de": {
+     "q": "Womit fing Nakitto letzten Montag an?",
+     "choices": [
+      "Mit einer neuen Arbeit",
+      "Mit dem Schwimmen",
+      "Mit der Schule"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What kind of books does Nakitto like?",
+   "choices": [
+    "Books without pictures",
+    "Cookbooks",
+    "Picture books"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quels livres Nakitto aime-t-elle ?",
+     "choices": [
+      "Les livres sans images",
+      "Les livres de cuisine",
+      "Les livres d'images"
+     ]
+    },
+    "es": {
+     "q": "¿Qué libros le gustan a Nakitto?",
+     "choices": [
+      "Los libros sin dibujos",
+      "Los libros de cocina",
+      "Los libros con dibujos"
+     ]
+    },
+    "de": {
+     "q": "Welche Bücher mag Nakitto?",
+     "choices": [
+      "Bücher ohne Bilder",
+      "Kochbücher",
+      "Bilderbücher"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who does Nakitto read with at home?",
+   "choices": [
+    "Her mother",
+    "Her teacher",
+    "Her brother"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Avec qui Nakitto lit-elle à la maison ?",
+     "choices": [
+      "Sa mère",
+      "Sa maîtresse",
+      "Son frère"
+     ]
+    },
+    "es": {
+     "q": "¿Con quién lee Nakitto en casa?",
+     "choices": [
+      "Con su madre",
+      "Con su maestra",
+      "Con su hermano"
+     ]
+    },
+    "de": {
+     "q": "Mit wem liest Nakitto zu Hause?",
+     "choices": [
+      "Mit ihrer Mutter",
+      "Mit ihrer Lehrerin",
+      "Mit ihrem Bruder"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

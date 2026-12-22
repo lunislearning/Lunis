@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who raises Mowgli?",
+   "choices": [
+    "Monkeys",
+    "Wolves",
+    "Elephants"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui élève Mowgli ?",
+     "choices": [
+      "Des singes",
+      "Des loups",
+      "Des éléphants"
+     ]
+    },
+    "es": {
+     "q": "¿Quién cría a Mowgli?",
+     "choices": [
+      "Unos monos",
+      "Unos lobos",
+      "Unos elefantes"
+     ]
+    },
+    "de": {
+     "q": "Wer zieht Mowgli groß?",
+     "choices": [
+      "Affen",
+      "Wölfe",
+      "Elefanten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What kind of animal is Bagheera?",
+   "choices": [
+    "A bear",
+    "A snake",
+    "A black panther"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quel animal est Bagheera ?",
+     "choices": [
+      "Un ours",
+      "Un serpent",
+      "Une panthère noire"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal es Bagheera?",
+     "choices": [
+      "Un oso",
+      "Una serpiente",
+      "Una pantera negra"
+     ]
+    },
+    "de": {
+     "q": "Was für ein Tier ist Bagheera?",
+     "choices": [
+      "Ein Bär",
+      "Eine Schlange",
+      "Ein schwarzer Panther"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Baloo teach Mowgli?",
+   "choices": [
+    "The Law of the Jungle",
+    "To make fire",
+    "To read books"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'apprend Baloo à Mowgli ?",
+     "choices": [
+      "La Loi de la Jungle",
+      "À faire du feu",
+      "À lire des livres"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le enseña Baloo a Mowgli?",
+     "choices": [
+      "La Ley de la Selva",
+      "A hacer fuego",
+      "A leer libros"
+     ]
+    },
+    "de": {
+     "q": "Was bringt Baloo Mowgli bei?",
+     "choices": [
+      "Das Gesetz des Dschungels",
+      "Feuer zu machen",
+      "Bücher zu lesen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Shere Khan?",
+   "choices": [
+    "A tiger who wants Mowgli",
+    "A kind elephant",
+    "Mowgli's father"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est Shere Khan ?",
+     "choices": [
+      "Un tigre qui veut Mowgli",
+      "Un gentil éléphant",
+      "Le père de Mowgli"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Shere Khan?",
+     "choices": [
+      "Un tigre que quiere atrapar a Mowgli",
+      "Un elefante amable",
+      "El padre de Mowgli"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Shere Khan?",
+     "choices": [
+      "Ein Tiger, der Mowgli haben will",
+      "Ein netter Elefant",
+      "Mowglis Vater"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Rikki-tikki the mongoose fight?",
+   "choices": [
+    "Lions",
+    "Cobras",
+    "Wolves"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Contre qui se bat Rikki-tikki la mangouste ?",
+     "choices": [
+      "Des lions",
+      "Des cobras",
+      "Des loups"
+     ]
+    },
+    "es": {
+     "q": "¿Contra quién lucha la mangosta Rikki-tikki?",
+     "choices": [
+      "Contra leones",
+      "Contra cobras",
+      "Contra lobos"
+     ]
+    },
+    "de": {
+     "q": "Gegen wen kämpft der Mungo Rikki-tikki?",
+     "choices": [
+      "Gegen Löwen",
+      "Gegen Kobras",
+      "Gegen Wölfe"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

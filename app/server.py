@@ -8,7 +8,7 @@ Built to serve many devices at once on a weak CPU box:
    queues instead of overwhelming the box.
 Pure standard library. Talks to llama.cpp (:8080) and LibreTranslate (:5000).
 """
-import json, os, re, shutil, threading, time, queue, datetime, hashlib, random, secrets, subprocess, urllib.request
+import functools, json, os, re, shutil, threading, time, queue, datetime, hashlib, random, secrets, subprocess, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -19,6 +19,8 @@ BASE = os.path.dirname(ROOT)
 CONTENT = os.path.join(BASE, "content")
 TRANSCRIPTS = os.path.join(BASE, "transcripts")
 DATA = os.path.join(BASE, "data")
+import tts_local
+tts_local._setup(BASE, DATA)
 PROGRESS = os.path.join(DATA, "progress")
 SUBS = os.path.join(DATA, "subs")
 THUMBS = os.path.join(DATA, "thumbs")
@@ -298,8 +300,8 @@ UI = {
  "join_code_ph": "6-character code", "join_btn": "Request to Join",
  "invalid_code_err": "That code doesn't match a class. Check with your teacher.",
  "pending_msg": "Request sent! Waiting for your teacher to accept you.",
- "my_classes": "My Classes", "create_class_btn": "+ Create Class",
- "class_name_ph": "Class name (e.g. Room 12 Math)", "class_grade_lbl": "Grade level",
+ "my_classes": "My Classes", "create_class_btn": "Create class",
+ "class_name_ph": "e.g. Room 12 Math", "class_grade_lbl": "Grade level",
  "regenerate_btn": "Regenerate",
  "regenerate_confirm": "This invalidates the current code immediately for anyone who hasn't joined yet. Continue?",
  "pending_requests": "Pending Requests", "approve_btn": "Approve", "reject_btn": "Reject",
@@ -308,7 +310,7 @@ UI = {
  "err_class_fields": "Enter a class name and choose a grade.",
  # profile / rewards menu, notification bell, assigned tests
  "view_rewards": "View My Rewards and Stars",
- "change_language": "Change Language", "sign_out": "Sign Out",
+ "change_language": "Change language", "sign_out": "Sign out",
  "confirm_lang_title": "Change your language?",
  "confirm_lang_msg": "Are you sure you want to change your language to {lang}? You can change it any time.",
  "confirm_lang_yes": "Yes, Change It", "confirm_lang_cancel": "Cancel",
@@ -332,7 +334,7 @@ UI = {
  # teacher dashboard + history
  "hist_btn": "Past History Logs", "add_student": "Add a student",
  "add_student_btn": "Add student", "ph_student_name": "Username",
- "ph_password4": "Password (required for a new student)", "grade_opt": "Grade...",
+ "ph_password4": "Password (required for a new student)", "grade_opt": "Choose a grade",
  "back_live": "Back to live", "hist_filter": "Filter", "no_grade_yet": "No grade yet",
  # achievements / "about me" screen
  "ach_math_title": "My Math Awards", "ach_about_me_suffix": "About Me",
@@ -352,7 +354,9 @@ UI = {
  "credit_translation": "Translation:", "credit_from": "From",
  "close_book_aria": "Close book", "prev_page_aria": "Previous page", "next_page_aria": "Next page",
  # math-specific homework helper (general helper already has helper_title/helper_welcome)
- "math_helper_welcome": "Hi! I'm Luni, your math helper. Tap a subject below to get started.",
+ "math_helper_welcome": "Hi! I'm Luni, your math helper. Ask me any math question! First, which grade are you in?",
+ "math_only_reply": "I'm the math helper, so I can only help with math questions. For other subjects, try the Homework Helper!",
+ "math_only_btn": "Open Homework Helper",
  # teacher history calendar
  "hist_today": "Today", "hist_all_students": "All students", "hist_clear_filter": "Clear filter",
  "hist_less": "Less", "hist_more": "More", "hist_activity_detail": "Activity detail", "hist_activity_report_suffix": "activity report",
@@ -381,7 +385,7 @@ UI = {
  "sec_add_student": "Add a Student", "sec_tracking": "Student Progress & Tracking",
  "sec_tests": "Tests & Student Answers", "no_tests_yet": "No tests created yet.",
  "create_test": "Create Test", "build_test": "Build a test",
- "test_title_ph": "Test title (e.g. Week 3 Math Check)",
+ "test_title_ph": "e.g. Week 3 Math Check",
  "add_mc": "+ Multiple-choice", "add_text": "+ Free-response",
  "add_mc_tag": "Multiple choice", "add_text_tag": "Free response",
  "question_ph": "Question", "add_choice": "+ Choice", "tick_correct": "Tick the circle next to the correct answer.",
@@ -720,16 +724,65 @@ def _read(path):
             return None
     return None
 
+# Hand-checked translations (app/ui_hand.json). They sit on top of the machine-translated
+# cache, so a cache rebuild never brings back a bad LibreTranslate string, and they also
+# cover keys the cache doesn't have yet.
+_UI_HAND_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui_hand.json")
+_UI_HAND = {"mtime": None, "data": {}}
+
+def _ui_hand(lang):
+    try:
+        m = os.path.getmtime(_UI_HAND_PATH)
+        if m != _UI_HAND["mtime"]:
+            with open(_UI_HAND_PATH, encoding="utf-8") as f:
+                _UI_HAND["data"] = json.load(f)
+            _UI_HAND["mtime"] = m
+    except Exception:
+        return {}
+    return _UI_HAND["data"].get(lang) or {}
+
 def ui_strings(lang):
     if lang == "en" or lang not in LANGS:
         return UI
     c = _read(_p("i18n", lang))
-    if c:
-        return c
-    ensure_lang_cache(lang)
-    return UI
+    if not c:
+        ensure_lang_cache(lang)
+        c = dict(UI)
+    hand = _ui_hand(lang)
+    return dict(c, **hand) if hand else c
+
+# Hand-written lesson titles, topics and descriptions (app/catalog_hand.json), laid over the
+# machine-translated cache in the same way as ui_hand.json.
+_CAT_HAND_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_hand.json")
+_CAT_HAND = {"mtime": None, "data": {}}
+
+def _catalog_hand(lang):
+    try:
+        m = os.path.getmtime(_CAT_HAND_PATH)
+        if m != _CAT_HAND["mtime"]:
+            with open(_CAT_HAND_PATH, encoding="utf-8") as f:
+                _CAT_HAND["data"] = json.load(f)
+            _CAT_HAND["mtime"] = m
+    except Exception:
+        return {}
+    return _CAT_HAND["data"].get(lang) or {}
 
 def catalog_for(lang):
+    """The lesson list in one language. "topic" is always the English topic name, so the
+    app can pick a topic's icon whatever language the label is in."""
+    hand = _catalog_hand(lang)
+    lessons, topics = hand.get("lessons") or {}, hand.get("topics") or {}
+    out = []
+    for v in _catalog_base(lang):
+        en = (CAT.get(v["id"]) or {}).get("topic_label") or v["topic_label"]
+        w = dict(v)
+        w.update(lessons.get(v["id"]) or {})
+        w["topic"] = en
+        w["topic_label"] = topics.get(en) or v["topic_label"]
+        out.append(w)
+    return out
+
+def _catalog_base(lang):
     base = [{"id": e["id"], "yt": e["yt"], "title": e["title"],
              "topic_label": e["topic_label"], "note": NOTES.get(e["id"], ""),
              "grade": GRADES.get(e["id"], ""), "duration_min": e["duration_min"]}
@@ -864,8 +917,8 @@ HELP_SYS = ("You are Lunis, a friendly, patient tutor for students (roughly ages
 MATH_HELP_SYS = ("You are Lunis Math Helper, a friendly, patient MATH tutor for children (ages 6 "
                  "to 12). Help ONLY with mathematics - counting, place value, addition, subtraction, "
                  "multiplication, division, fractions, shapes, measurement, time and money. If a child "
-                 "asks about something that is not math, gently say you are the math helper and to use "
-                 "the general Homework Helper for other subjects. Explain step by step in simple, "
+                 "asks about something that is not math (reading, science, history, games, people, "
+                 "anything else), reply with exactly the single word OFFTOPIC and nothing else. Explain step by step in simple, "
                  "encouraging words. Write math in plain text like 3 x 4 = 12, never LaTeX. Format "
                  "clearly with short paragraphs, **bold** for key words, and numbered (1.) or bullet (-) lists for steps.")
 
@@ -1108,8 +1161,13 @@ def _bank_worker():
         with _warm_lock:
             _bank_enq.discard(vid)
 
+# Quizzes are pre-built (tools/prebuild_quizzes.py), never written while a child waits:
+# with this off, a missing bank serves the curated questions and a missing book quiz
+# simply isn't offered, and the model is left free for the helpers.
+RUNTIME_QUIZ_GEN = str(_conf("runtime_quiz_gen", "0")).lower() in ("1", "true", "yes")
+
 def ensure_bank(vid):
-    if vid not in CAT or load_bank(vid):
+    if not RUNTIME_QUIZ_GEN or vid not in CAT or load_bank(vid):
         return
     with _warm_lock:
         if not _bank_started[0]:
@@ -1265,7 +1323,7 @@ def _bookquiz_worker():
             _bq_enq.discard(bid)
 
 def ensure_bookquiz(bid):
-    if load_bookquiz(bid):
+    if not RUNTIME_QUIZ_GEN or load_bookquiz(bid):
         return
     with _warm_lock:
         if not _bq_started[0]:
@@ -1274,6 +1332,19 @@ def ensure_bookquiz(bid):
         if bid not in _bq_enq:
             _bq_enq.add(bid)
             _bq_q.put(bid)
+
+BQ_FEEDBACK = {   # what a child reads after answering a book question; {a} is the right answer
+    "en": ("Yes! The answer is \u201c{a}\u201d", "Not quite. The answer is \u201c{a}\u201d"),
+    "fr": ("Oui\u00a0! La r\u00e9ponse est \u00ab\u00a0{a}\u00a0\u00bb", "Pas tout \u00e0 fait. La r\u00e9ponse est \u00ab\u00a0{a}\u00a0\u00bb"),
+    "es": ("\u00a1S\u00ed! La respuesta es \u00ab{a}\u00bb", "Casi. La respuesta es \u00ab{a}\u00bb"),
+    "de": ("Ja! Die Antwort ist \u201e{a}\u201c", "Nicht ganz. Die Antwort ist \u201e{a}\u201c")}
+
+def bookquiz_feedback(item, ok, lang):
+    """Feedback for a hand-written book question, or None for an older generated one."""
+    if not item.get("tr"):
+        return None
+    ch = (item["tr"].get(lang) or item)["choices"]
+    return BQ_FEEDBACK.get(lang, BQ_FEEDBACK["en"])[0 if ok else 1].replace("{a}", ch[item["answer"]])
 
 def serve_bookquiz(bid, lang):
     """Return the book's fixed questions (no answers) instantly from cache. None if not built yet."""
@@ -1284,7 +1355,10 @@ def serve_bookquiz(bid, lang):
     out = []
     for i, qd in enumerate(bq["questions"]):
         item = {"type": "mc", "q": qd["q"], "choices": list(qd["choices"]), "qi": i}
-        if lang != "en" and lang in LANGS:
+        hand = (qd.get("tr") or {}).get(lang)      # hand-written translation stored with the quiz
+        if hand:
+            item["q"] = hand["q"]; item["choices"] = list(hand["choices"])
+        elif lang != "en" and lang in LANGS:
             item["q"] = tr(qd["q"], lang)
             item["choices"] = tr_list(qd["choices"], lang)
         out.append(item)
@@ -1293,11 +1367,16 @@ def serve_bookquiz(bid, lang):
 def load_progress(name):
     p = os.path.join(PROGRESS, re.sub(r"[^A-Za-z0-9_-]", "_", name or "guest") + ".json")
     if os.path.exists(p):
-        try:
-            with open(p, encoding="utf-8") as f:
-                data = json.load(f)
-            data.setdefault("videos", {})   # legacy/hand-made records may lack it
-            return data, p
+        for attempt in range(5):            # Windows can refuse a read for a moment during a save
+            try:
+                with open(p, encoding="utf-8") as f:
+                    data = json.load(f)
+                data.setdefault("videos", {})   # legacy/hand-made records may lack it
+                return data, p
+            except Exception:
+                time.sleep(0.03)
+        try:                                # unreadable: keep a copy, the next save replaces the file
+            shutil.copyfile(p, p + ".bad")
         except Exception:
             pass
     return {"name": name, "videos": {}}, p
@@ -1314,10 +1393,26 @@ def _toint(x, d=0):
 
 def _save(data, p):
     try:
-        with open(p, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
+        _write(p, data)                     # atomic: a reader never sees a half-written file
     except Exception:
         pass
+
+_pmaster = threading.Lock()
+_plocks = {}
+def _plock(name):
+    """One lock per student, held from loading their progress until it is saved."""
+    key = re.sub(r"[^A-Za-z0-9_-]", "_", name or "guest").lower()
+    with _pmaster:
+        return _plocks.setdefault(key, threading.RLock())
+
+def student_locked(fn):
+    """For functions that load, change and save the progress of the student named first.
+    Without this, two requests at once (turning the last page sends two) lose or wipe progress."""
+    @functools.wraps(fn)
+    def run(student, *a, **k):
+        with _plock(student):
+            return fn(student, *a, **k)
+    return run
 
 VALID_GRADES = ("K", "1", "2", "3", "4", "5", "6", "7", "8")
 
@@ -1383,6 +1478,81 @@ def create_user(username, password, role, lang="en"):
             user["classes_owned"] = []
         _write(p, user)
         return user
+
+# ---------- teacher accounts are invite-only ----------
+# Anyone on the classroom network can reach /api/signup, so "role": "teacher" in the
+# request can't be trusted on its own. The FIRST teacher account is free (that's the
+# person setting Lunis up); after that a new teacher needs a one-time invite code made
+# by an existing teacher (Class tab -> Invite a teacher) or by the person running the
+# server (python tools/teacher_invite.py). Codes are single use and expire in 7 days.
+TEACHER_INVITE_DAYS = 7
+_tinv_lock = threading.Lock()
+
+def any_teacher():
+    try:
+        for f in os.listdir(USERS):
+            if f.endswith(".json") and (_read(os.path.join(USERS, f)) or {}).get("role") == "teacher":
+                return True
+    except FileNotFoundError:
+        pass
+    return False
+
+def _invites(d):
+    now = _now()
+    return [i for i in (d.get("teacher_invites") or []) if i.get("expires", "") > now]
+
+def new_teacher_invite(by):
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"        # no 0/O or 1/I to misread
+    code = "".join(secrets.choice(alphabet) for _ in range(8))
+    exp = (datetime.datetime.now() + datetime.timedelta(days=TEACHER_INVITE_DAYS)).strftime("%Y-%m-%d %H:%M")
+    with _tinv_lock:
+        d = _read_json(SETUP_PATH, {}) or {}
+        d["teacher_invites"] = _invites(d) + [{"code": code, "by": by, "expires": exp}]
+        _write(SETUP_PATH, d)
+    return {"code": code, "expires": exp}
+
+def use_teacher_invite(code):
+    code = re.sub(r"[^A-Z0-9]", "", (code or "").upper())
+    if not code:
+        return False
+    with _tinv_lock:
+        d = _read_json(SETUP_PATH, {}) or {}
+        live = _invites(d)
+        hit = [i for i in live if secrets.compare_digest(i["code"], code)]
+        if not hit:
+            return False
+        d["teacher_invites"] = [i for i in live if i is not hit[0]]
+        _write(SETUP_PATH, d)
+    return True
+
+# ---------- sign-in throttling ----------
+# 5 wrong passwords for one username (or 20 from one device) locks further tries for
+# 5 minutes, so a teacher's password can't be guessed by trying again and again.
+_fails = {}
+_fail_lock = threading.Lock()
+LOGIN_MAX_USER, LOGIN_MAX_IP, LOGIN_LOCK_S = 5, 20, 300
+
+def login_locked(username, ip):
+    now = time.time()
+    with _fail_lock:
+        for k in (("u", (username or "").lower()), ("ip", ip)):
+            n, until = _fails.get(k, (0, 0))
+            if until > now:
+                return True
+    return False
+
+def login_failed(username, ip):
+    now = time.time()
+    with _fail_lock:
+        for k, cap in ((("u", (username or "").lower()), LOGIN_MAX_USER), (("ip", ip), LOGIN_MAX_IP)):
+            n, until = _fails.get(k, (0, 0))
+            n = 0 if (until and until <= now) else n
+            n += 1
+            _fails[k] = (0, now + LOGIN_LOCK_S) if n >= cap else (n, 0)
+
+def login_ok(username):
+    with _fail_lock:
+        _fails.pop(("u", (username or "").lower()), None)
 
 def verify_login(username, password):
     user = load_user(username)
@@ -1553,6 +1723,7 @@ def request_join(username, access_code):
         save_user(u)
     return status
 
+@student_locked
 def _link_student_to_class(username, grade):
     """Seed the student's progress file (created lazily, on first acceptance into a class)."""
     data, p = load_progress(username)
@@ -1667,6 +1838,7 @@ def teacher_add_student(cid, username, password, grade=""):
         teacher_set_grade(username, grade)
     return "added" if is_new else "updated"
 
+@student_locked
 def teacher_set_grade(name, grade):
     data, p = load_progress(name)
     if not os.path.exists(p):
@@ -1819,6 +1991,61 @@ def my_tests(student):
     grade = _student_grade(student)
     return [{"id": t["id"], "title": t["title"], "due": t.get("due", "")} for t in list_tests()
             if test_assigned(t, student, grade) and student not in (t.get("responses") or {})]
+
+def set_feedback(tid, student, text):
+    """A teacher's written note on one student's hand-in. Blank text removes it. The
+    student sees it (with their marked answers) the next time they open the app."""
+    t = load_test(tid)
+    r = ((t or {}).get("responses") or {}).get(student)
+    if not r:
+        return False
+    text = (text or "").strip()[:2000]
+    if text:
+        r["feedback"] = {"text": text, "at": _now(), "seen": False}
+    else:
+        r.pop("feedback", None)
+    _write(_test_path(tid), t)
+    return True
+
+def my_results(student):
+    """Hand-ins this student has teacher feedback on, newest first, with their answers
+    marked. The right answer for a missed question is only shown once the test is past
+    its due date, so a student who already handed in can't pass answers to classmates
+    who haven't yet."""
+    out = []
+    now = _now()
+    for t in list_tests():
+        r = (t.get("responses") or {}).get(student)
+        fb = (r or {}).get("feedback")
+        if not fb:
+            continue
+        due = _due_dt(effective_due(t, student))
+        reveal = bool(due) and due <= now
+        answers = []
+        for qi, q in enumerate(t.get("questions") or []):
+            ans = _answer_of(r, qi)
+            ch = q.get("choices") or []
+            mc = q.get("type") == "mc"
+            answers.append({
+                "q": q.get("q", ""), "type": q.get("type"),
+                "correct": _is_correct(q, ans) if mc else None,
+                "answer_text": ch[ans] if (mc and isinstance(ans, int) and 0 <= ans < len(ch)) else ans,
+                "correct_text": ch[q["answer"]] if (reveal and mc and isinstance(q.get("answer"), int)
+                                                   and 0 <= q["answer"] < len(ch)) else ""})
+        out.append({"id": t["id"], "title": t.get("title", ""), "feedback": fb.get("text", ""),
+                    "at": fb.get("at", ""), "seen": bool(fb.get("seen")), "answers": answers})
+    out.sort(key=lambda x: x["at"], reverse=True)
+    return out
+
+def mark_feedback_seen(student, tid):
+    t = load_test(tid)
+    fb = (((t or {}).get("responses") or {}).get(student) or {}).get("feedback")
+    if not fb:
+        return False
+    if not fb.get("seen"):
+        fb["seen"] = True
+        _write(_test_path(tid), t)
+    return True
 
 def submit_test(student, tid, answers):
     t = load_test(tid)
@@ -2028,7 +2255,7 @@ def test_detail(test):
         r = resp.get(name)
         row = {"student": name, "submitted": bool(r), "at": (r or {}).get("at", ""),
                "due": effective_due(test, name), "extended": name in overrides,
-               "answers": []}
+               "feedback": (r or {}).get("feedback"), "answers": []}
         if r:
             asked = r.get("asked") or []
             for qi, q in enumerate(qs):
@@ -2140,6 +2367,171 @@ def run_archive_sweep(only_ids=None):
     done = [t.get("id") for t in targets if delete_test(t.get("id"))]
     return {"ran": True, "archived": done, "pending": []}
 
+# ---------- class rules: award pass mark and mini-game limits (set by the teacher) ----------
+# Games are limited by attempts only: every round (until Luni crashes or the round ends)
+# uses one play, and plays are earned by passing quizzes and reaching new ranks.
+CLASS_RULE_DEFAULTS = {"pass_pct": 80, "games_on": True, "plays_per_award": 1, "plays_per_rank": 3, "daily_play_cap": 10}
+CLASS_RULE_CHOICES = {"pass_pct": (60, 70, 80, 90, 100), "plays_per_award": (0, 1, 2, 3),
+                      "plays_per_rank": (0, 1, 3, 5), "daily_play_cap": (3, 5, 10, 15, 20)}
+RANK_AT = [0, 3, 8, 15, 25, 40, 60, 100]          # same ladder as the app (gold stars)
+GAME_RANK = {"flight": 1, "trail": 2, "catch": 3}
+
+def class_rules(c):
+    r = dict(CLASS_RULE_DEFAULTS)
+    r.update({k: v for k, v in ((c or {}).get("rules") or {}).items() if k in r})
+    return r
+
+def set_class_rules(cid, rules):
+    with _clock(cid):
+        c = load_class(cid)
+        if not c:
+            return None
+        cur = class_rules(c)
+        for k, v in (rules or {}).items():
+            if k == "games_on":
+                cur[k] = bool(v)
+            elif k in CLASS_RULE_CHOICES and _toint(v) in CLASS_RULE_CHOICES[k]:
+                cur[k] = _toint(v)
+        c["rules"] = cur
+        _write_class(c)
+        return cur
+
+def student_rules(student):
+    """A child in several classes gets the strictest of their classes' rules."""
+    u = load_user(student) or {}
+    rs = [class_rules(load_class(cid)) for cid in (u.get("classes") or []) if load_class(cid)]
+    if not rs:
+        return dict(CLASS_RULE_DEFAULTS)
+    return {"pass_pct": max(r["pass_pct"] for r in rs), "games_on": all(r["games_on"] for r in rs),
+            "plays_per_award": min(r["plays_per_award"] for r in rs),
+            "plays_per_rank": min(r["plays_per_rank"] for r in rs),
+            "daily_play_cap": min(r["daily_play_cap"] for r in rs)}
+
+def _passes(correct, total, pct):
+    return total >= 1 and correct * 100 >= total * pct
+
+# Quiz attempts are kept on the server: which questions were handed out, and the FIRST
+# answer to each. The final score comes from here, never from what the browser says,
+# so a child can't post "3 of 3" or re-answer a question until it comes up right.
+_ATTEMPTS = {}
+_alock = threading.Lock()
+
+def attempt_start(student, key, idxs):
+    with _alock:
+        if len(_ATTEMPTS) > 500:
+            old = time.time() - 3 * 3600
+            for k in [k for k, a in _ATTEMPTS.items() if a["at"] < old]:
+                _ATTEMPTS.pop(k, None)
+        _ATTEMPTS[(student, key)] = {"served": list(idxs), "graded": {}, "at": time.time()}
+
+def attempt_grade(student, key, idx, ok):
+    with _alock:
+        a = _ATTEMPTS.get((student, key))
+        if a and idx in a["served"] and idx not in a["graded"]:
+            a["graded"][idx] = bool(ok)
+
+def attempt_finish(student, key):
+    """(correct, total) for the attempt, then forget it. (0, 0) if there was none."""
+    with _alock:
+        a = _ATTEMPTS.pop((student, key), None)
+    if not a:
+        return 0, 0
+    return sum(1 for v in a["graded"].values() if v), len(a["served"])
+
+def student_stars(data):
+    return (sum(1 for v in (data.get("videos") or {}).values() if v.get("passed"))
+            + sum(1 for b in (data.get("books") or {}).values() if b.get("passed")))
+
+def _rank(stars):
+    return max(i for i, at in enumerate(RANK_AT) if stars >= at)
+
+# ---------- mini games: plays are earned with awards, time is capped per day ----------
+def _game_state(data):
+    return data.setdefault("games", {"used": 0})
+
+def _play_events(data, r):
+    """Every reward the child's learning has earned, as (key, kind, plays). Keys are stable,
+    so each reward is paid out once."""
+    pa, ev = r["plays_per_award"], []
+    for vid, v in (data.get("videos") or {}).items():
+        if v.get("passed"):
+            ev.append(("q:" + vid, "quiz", pa))
+            if v.get("last_total") and v.get("best", 0) >= v["last_total"]:
+                ev.append(("p:" + vid, "perfect", 1 if pa else 0))
+    for bid, b in (data.get("books") or {}).items():
+        if b.get("passed"):
+            ev.append(("b:" + bid, "quiz", pa))
+            if b.get("total") and b.get("best", 0) >= b["total"]:
+                ev.append(("pb:" + bid, "perfect", 1 if pa else 0))
+    for d in (data.get("history") or []) + [data.get("today") or {}]:
+        if d.get("date") and (d.get("passed") or d.get("book_passed")):
+            ev.append(("d:" + d["date"], "days", 1 if pa else 0))
+    for i in range(1, _rank(student_stars(data)) + 1):
+        ev.append(("r:%d" % i, "rank", r["plays_per_rank"]))
+    return ev
+
+def _credit_plays(data, r):
+    """Pay out new rewards into the child's play bank, at most daily_play_cap plays a day.
+    Rewards past the cap are spent (marked paid at 0) so they can't pile up for later.
+    The first time this runs for a child, everything already earned is paid in full."""
+    g = _game_state(data)
+    first = "paid" not in g
+    paid = set(g.get("paid") or [])
+    g.setdefault("bank", 0)
+    by = g.setdefault("by", {"quiz": 0, "perfect": 0, "days": 0, "rank": 0})
+    today = _today_str()
+    if g.get("day") != today:
+        g["day"] = today; g["today"] = 0
+    for key, kind, plays in _play_events(data, r):
+        if key in paid:
+            continue
+        paid.add(key)
+        give = plays if first else max(0, min(plays, r["daily_play_cap"] - g["today"]))
+        if not first:
+            g["today"] += give
+        g["bank"] = g.get("bank", 0) + give
+        by[kind] = by.get(kind, 0) + give
+    g["paid"] = sorted(paid)
+    return g
+
+def _status(student, data):
+    r = student_rules(student)
+    g = _credit_plays(data, r)
+    stars = student_stars(data)
+    rank = _rank(stars)
+    left = max(0, g.get("bank", 0) - g.get("used", 0))
+    return {"on": r["games_on"], "plays_left": left,
+            "plays_per_award": r["plays_per_award"], "plays_per_rank": r["plays_per_rank"],
+            "daily_cap": r["daily_play_cap"], "earned_today": g.get("today", 0),
+            "rank": rank, "stars": stars, "earned": dict(g.get("by") or {})}
+
+@student_locked
+def game_status(student):
+    with _ulock("prog:" + student):
+        data, p = load_progress(student)
+        st = _status(student, data)
+        _save(data, p)
+        return st
+
+@student_locked
+def game_start(student, game):
+    """Spend one play on a round. Refused if games are off, the game is still locked, or
+    the child has no plays left."""
+    with _ulock("prog:" + student):
+        data, p = load_progress(student)
+        st = _status(student, data)
+        g = _game_state(data)
+        err = ("off" if not st["on"] else "locked" if st["rank"] < GAME_RANK.get(game, 99)
+               else "plays" if st["plays_left"] <= 0 else None)
+        if err:
+            _save(data, p)
+            return dict(st, ok=False, error=err)
+        g["used"] = g.get("used", 0) + 1
+        g["last"] = {"id": game, "at": _now()}
+        _save(data, p)
+        return dict(_status(student, data), ok=True)
+
+@student_locked
 def save_progress(student, vid, ok):
     data, p = load_progress(student)
     v = data["videos"].setdefault(vid, {})
@@ -2149,15 +2541,24 @@ def save_progress(student, vid, ok):
     data["last_active"] = _now()
     _save(data, p)
 
+@student_locked
 def log_event(student, vid, kind, status=None):
     data, p = load_progress(student)
     _roll_day(data)
     data["last_active"] = _now()
     if kind == "view" and vid:
         v = data["videos"].setdefault(vid, {}); v["viewed"] = v.get("viewed", 0) + 1
+        v["view_at"] = time.time()
         data["last_video"] = vid
     elif kind == "finish" and vid:
-        v = data["videos"].setdefault(vid, {}); v["finished"] = True
+        v = data["videos"].setdefault(vid, {})
+        # the player can't be skipped ahead, so the earliest a real finish can arrive is
+        # roughly the video's length after it started; anything quicker is not a watch
+        need = max(15, _toint((CAT.get(vid) or {}).get("duration_min")) * 60 * 0.6)
+        if not v.get("finished") and time.time() - (v.get("view_at") or time.time()) < need:
+            _save(data, p)
+            return False
+        v["finished"] = True
         data["last_video"] = vid
         if vid not in data["today"]["watched"]:
             data["today"]["watched"].append(vid)
@@ -2180,6 +2581,18 @@ def _today_str():
 def _fresh_day(d):
     return {"date": d, "stars": 0, "tries": {}, "passed": [], "failed": [], "quizzes": {}, "watched": []}
 
+def _learned(day):
+    """True when a day's record holds any learning: a video, a quiz or a book."""
+    return any(day.get(k) for k in ("stars", "tries", "watched", "passed", "books_read", "book_passed"))
+
+def learning_week(data):
+    """Monday to Sunday of this week: which days the child learned something."""
+    now = datetime.date.today()
+    days = {d.get("date") for d in (data.get("history") or []) + [data.get("today") or {}] if _learned(d)}
+    mon = now - datetime.timedelta(days=now.weekday())
+    return {"today": now.weekday(),
+            "days": [(mon + datetime.timedelta(days=i)).strftime("%Y-%m-%d") in days for i in range(7)]}
+
 def _roll_day(data):
     """Archive the previous day and start a fresh 'today' bucket when the date changes.
     Lazy daily reset so the dashboard starts clean every morning."""
@@ -2187,21 +2600,24 @@ def _roll_day(data):
     cur = data.get("today")
     if cur and cur.get("date") == today:
         return False
-    if cur and (cur.get("stars") or cur.get("tries") or cur.get("watched")):
+    if cur and _learned(cur):
         hist = data.setdefault("history", [])
         hist.append(cur)                       # archive the full day record (videos + scores)
         data["history"] = hist[-120:]
     data["today"] = _fresh_day(today)
     return True
 
+@student_locked
 def record_quiz(student, vid, correct, total):
-    """Record a finished quiz attempt. Pass = at least 2 of 3 correct (>= 2/3)."""
+    """Record a finished quiz attempt. The score is the server's own count (attempt_finish);
+    it earns the award only if the video was watched to the end AND the score reaches the
+    class pass mark (teacher setting, 80% by default)."""
     if vid not in CAT:
         return None
     data, p = load_progress(student)
     _roll_day(data)
     v = data["videos"].setdefault(vid, {})
-    passed = (total >= 1 and correct * 3 >= total * 2)
+    passed = bool(v.get("finished")) and _passes(correct, total, student_rules(student)["pass_pct"])
     v["last_score"] = correct
     v["last_total"] = total
     v["last_quiz"] = _now()
@@ -2234,11 +2650,14 @@ def record_quiz(student, vid, correct, total):
     _save(data, p)
     return passed
 
+@student_locked
 def record_book_quiz(student, bid, title, correct, total):
     """Record a finished book quiz. Pass = >=2/3. Reading stars add to the same daily bar."""
     data, p = load_progress(student)
     _roll_day(data)
-    passed = (total >= 1 and correct * 5 >= total * 3)      # 60%: 2 of 3, or 3 of 5
+    # the book must have been read to the last page, and the score must reach the pass mark
+    read = bool(((data.get("books") or {}).get(bid) or {}).get("read"))
+    passed = read and _passes(correct, total, student_rules(student)["pass_pct"])
     t = data["today"]
     t.setdefault("book_quizzes", {})
     t.setdefault("book_passed", [])
@@ -2247,6 +2666,7 @@ def record_book_quiz(student, bid, title, correct, total):
     bq["tries"] = bq.get("tries", 0) + 1; bq["passed"] = bool(passed or bq.get("passed"))
     rec = data.setdefault("books", {}).setdefault(bid, {})
     rec["title"] = title
+    rec["best"] = max(rec.get("best", 0), correct); rec["total"] = total
     if passed:
         rec["passed"] = True
         if bid not in t["book_passed"]:
@@ -2259,6 +2679,7 @@ def record_book_quiz(student, bid, title, correct, total):
     _save(data, p)
     return passed
 
+@student_locked
 def set_reading_mode(student, mode, bid, title, finished=False, page=None):
     """Track math/reading mode and the current book. A book only counts as READ once the child
     actually reaches the last page (finished=True) - opening it is not enough."""
@@ -2346,7 +2767,8 @@ def student_summary(data):
             "last_video": data.get("last_video", ""), "last_quiz_video": data.get("last_quiz_video", ""),
             "last_quiz_passed": data.get("last_quiz_passed"), "books": data.get("books", {}),
             "mode": data.get("mode", ""), "current_book": data.get("current_book"),
-            "grade": data.get("grade", ""), "tests": my_tests(data.get("name", ""))}
+            "grade": data.get("grade", ""), "tests": my_tests(data.get("name", "")),
+            "results": my_results(data.get("name", ""))}
 
 def perf_level(student):
     """Adaptive level from a student's quiz history: 'struggling' | 'advanced' | ''."""
@@ -2424,6 +2846,38 @@ def grade_band(grade):
         return "68"
     return ""
 
+_MATH_WORDS = re.compile(
+    r"(\d|[+\-*/=<>%×÷]|\b(maths?|add|adding|addition|plus|sum|subtract\w*|minus|take away|"
+    r"difference|multipl\w*|times|divid\w*|division|quotient|remainder|fraction\w*|half|halves|"
+    r"quarters?|thirds?|decimal\w*|percent\w*|ratios?|numbers?|digits?|count\w*|even|odd|prime|"
+    r"factors?|multiples?|place value|tens|ones|hundreds?|thousands?|millions?|round\w*|estimat\w*|"
+    r"shapes?|triangles?|squares?|rectangles?|circles?|polygons?|quadrilaterals?|angles?|lines?|"
+    r"area|perimeter|volume|length|width|height|measur\w*|inch\w*|feet|foot|met(er|re)s?|cm|km|"
+    r"grams?|kilo\w*|lit(er|re)s?|time|clock|hours?|minutes?|money|coins?|dollars?|cents?|"
+    r"graphs?|charts?|equations?|solve|calculat\w*|patterns?|greater|less than|more than|fewer|"
+    r"equal\w*|compare|algebra|variables?|negative|integers?|exponents?|average|mean|median|"
+    r"probability|geometry|symmetr\w*|coordinates?|zero|one|two|three|four|five|six|seven|eight|"
+    r"nine|ten|eleven|twelve|twenty|hundred|"
+    r"matem\w*|suma\w*|resta\w*|divisi\w*|fracci\w*|n[uú]mero\w*|soustraction|nombres?|"
+    r"mathe\w*|rechn\w*|zahl\w*|geteilt|br[uü]ch\w*)\b)", re.I)
+_FOLLOW_UP = re.compile(
+    r"^\s*(why|how|what|i don'?t|i do not|i still|again|explain|show|another|more|next|ok|okay|"
+    r"yes|no|huh|wait|can you|i get it|got it|thanks?|thank you|so|then|is it|"
+    r"por ?qu[eé]|c[oó]mo|pourquoi|comment|warum|wie)\b", re.I)
+
+def looks_like_math(question, history):
+    """Cheap first check for the math helper: numbers, symbols or math words, or a
+    short follow-up in a conversation already under way. Anything that slips past is
+    caught by the model replying OFFTOPIC (see MATH_HELP_SYS and _stream_llm)."""
+    q = question or ""
+    if _MATH_WORDS.search(q):
+        return True
+    had_answer = any(h.get("role") == "assistant" and h.get("content") for h in (history or []))
+    return had_answer and len(q.split()) <= 12 and bool(_FOLLOW_UP.search(q))
+
+def math_only_reply(lang):
+    return ui_strings(lang).get("math_only_reply") or UI["math_only_reply"]
+
 def helper_system(mode, subject, grade, lang, student):
     """Compose the single system prompt for one homework-helper turn.
 
@@ -2450,6 +2904,10 @@ def helper_system(mode, subject, grade, lang, student):
         # otherwise drift back to English partway through a long answer
         sys += (" Always reply in %s. Write your entire answer in %s, including every "
                 "heading and list item." % (LANGS[lang], LANGS[lang]))
+        # talking to a child: the informal "you" (tu / tú / du), never the formal one
+        sys += {"fr": " Address the child with \"tu\" in every sentence and every list item (\"lis\", never \"lisez\"); never use \"vous\" and never use pet names.",
+                "es": " Address the child with \"tú\", never \"usted\".",
+                "de": " Address the child with \"du\", never \"Sie\"."}.get(lang, "")
     return sys
 
 # ---------- HTTP ----------
@@ -2491,6 +2949,8 @@ class H(BaseHTTPRequestHandler):
             return self._static(path[len("/static/"):], cache=True)
         if path == "/api/langs":
             return self._send(200, LANGS)
+        if path == "/api/tts/status":
+            return self._send(200, tts_local.status())
         if path == "/api/setup":
             return self._send(200, {"configured": SETUP["configured"],
                                     "base_lang": SETUP["base_lang"]})
@@ -2506,6 +2966,9 @@ class H(BaseHTTPRequestHandler):
             except Exception:
                 seen = set()
             out = quiz_attempt(vid, lang, seen)
+            st = gate_student(q.get("session", [""])[0])
+            if st and out and out.get("questions"):
+                attempt_start(st, "v:" + vid, [x["bankIdx"] for x in out["questions"]])
             return self._send(404, {"error": "no quiz"}) if out is None else self._send(200, out)
         if path == "/api/books":
             bl = lang if lang in LANGS else "en"
@@ -2555,6 +3018,9 @@ class H(BaseHTTPRequestHandler):
             bid = path[len("/api/bookquiz/"):]
             bl = lang if lang in LANGS else "en"
             out = serve_bookquiz(bid, bl)
+            st = gate_student(q.get("session", [""])[0])
+            if st and out and out.get("questions"):
+                attempt_start(st, "b:" + bid, [x["qi"] for x in out["questions"]])
             return self._send(200, out) if out else self._send(200, {"questions": [], "ready": False})
         if path.startswith("/api/video/"):
             return self._video(path[len("/api/video/"):])
@@ -2643,11 +3109,12 @@ class H(BaseHTTPRequestHandler):
                         return self._send(404, {"error": "not found"})
                     out = []
                     for username in c.get("roster", []):
-                        data, p = load_progress(username)
-                        if not os.path.exists(p):
-                            continue
-                        if _roll_day(data):          # archive + reset a stale day on read
-                            _save(data, p)
+                        with _plock(username):
+                            data, p = load_progress(username)
+                            if not os.path.exists(p):
+                                continue
+                            if _roll_day(data):      # archive + reset a stale day on read
+                                _save(data, p)
                         out.append(data)
                     return self._send(200, {"students": out, "summary": class_summary(out)})
                 # action == "history": same shape as the old global endpoint, scoped to this roster
@@ -2746,6 +3213,16 @@ class H(BaseHTTPRequestHandler):
             data = self._json()
         except Exception:
             return self._send(400, {"error": "bad json"})
+        if path == "/api/tts":
+            body = data or {}
+            try:
+                wav = tts_local.speak_wav(str(body.get("text", "")), str(body.get("lang", "en")))
+            except Exception as e:
+                print("tts failed:", e)
+                wav = None
+            if wav is None:
+                return self._send(404, {"error": "no_voice"})
+            return self._send(200, wav, ctype="audio/wav")
         if path == "/api/ask":
             return self._ask(data)
         if path == "/api/chat":
@@ -2759,6 +3236,13 @@ class H(BaseHTTPRequestHandler):
             lang = data.get("lang") or "en"
             if role not in ("teacher", "student") or len(username) < 2 or len(password) < 4:
                 return self._send(400, {"error": "bad_request"})
+            if role == "teacher" and any_teacher():
+                ip = self.client_address[0]
+                if login_locked("#invite@" + ip, ip):
+                    return self._send(200, {"ok": False, "error": "locked"})
+                if not use_teacher_invite(data.get("teacher_code")):
+                    login_failed("#invite@" + ip, ip)          # wrong codes count toward the device lock
+                    return self._send(200, {"ok": False, "error": "teacher_code"})
             user = create_user(username, password, role, lang)
             if not user:
                 return self._send(200, {"ok": False, "error": "username_taken"})
@@ -2766,9 +3250,14 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "session": token, "role": user["role"],
                                     "username": user["username"], "lang": user.get("lang", "en")})
         if path == "/api/login":
+            ip = self.client_address[0]
+            if login_locked(data.get("username"), ip):
+                return self._send(200, {"ok": False, "error": "locked"})
             user = verify_login(data.get("username"), data.get("password"))
             if not user:
+                login_failed(data.get("username"), ip)
                 return self._send(200, {"ok": False, "error": "invalid_login"})
+            login_ok(user["username"])
             token = new_session(user["username"], user["role"])
             return self._send(200, {"ok": True, "session": token, "role": user["role"],
                                     "username": user["username"], "lang": user.get("lang", "en")})
@@ -2806,6 +3295,23 @@ class H(BaseHTTPRequestHandler):
             if not c:
                 return self._send(400, {"error": "bad_request"})
             return self._send(200, {"ok": True, "class": c})
+        if path == "/api/teacher/class_rules":
+            teacher = _session_teacher(data.get("session"))
+            cid = data.get("class_id")
+            if not teacher or not owns_class(teacher, cid):
+                return self._send(403, {"error": "forbidden"})
+            if data.get("reset"):
+                with _clock(cid):
+                    c = load_class(cid); c["rules"] = dict(CLASS_RULE_DEFAULTS); _write_class(c)
+            elif data.get("apply_all"):
+                # copy this class's rules to every class the teacher owns
+                src = class_rules(load_class(cid))
+                for oc in (load_user(teacher) or {}).get("classes_owned", []):
+                    if owns_class(teacher, oc):
+                        set_class_rules(oc, src)
+            elif data.get("rules") is not None:
+                set_class_rules(cid, data.get("rules"))
+            return self._send(200, {"ok": True, "rules": class_rules(load_class(cid)), "defaults": CLASS_RULE_DEFAULTS})
         if path == "/api/teacher/regenerate_code":
             teacher = _session_teacher(data.get("session"))
             cid = data.get("class_id")
@@ -2905,6 +3411,23 @@ class H(BaseHTTPRequestHandler):
             if status == "invalid_code":
                 return self._send(200, {"ok": False, "error": "invalid_code"})
             return self._send(200, {"ok": True, "status": status})
+        if path == "/api/teacher/invite":
+            teacher = _session_teacher(data.get("session"))
+            if not teacher:
+                return self._send(403, {"error": "forbidden"})
+            return self._send(200, dict(new_teacher_invite(teacher), ok=True))
+        if path == "/api/signup_info":
+            return self._send(200, {"teacher_needs_code": any_teacher()})
+        if path == "/api/teacher/feedback":
+            if not _session_teacher(data.get("session")):
+                return self._send(403, {"error": "forbidden"})
+            ok = set_feedback(data.get("testId"), data.get("student") or "", data.get("text") or "")
+            return self._send(200, {"ok": ok})
+        if path == "/api/test/feedback_seen":
+            student = gate_student(data.get("session"))
+            if not student:
+                return self._send(403, {"error": "forbidden"})
+            return self._send(200, {"ok": mark_feedback_seen(student, data.get("testId"))})
         if path == "/api/test/submit":
             student = gate_student(data.get("session"))
             if not student:
@@ -2916,7 +3439,7 @@ class H(BaseHTTPRequestHandler):
             if not student:
                 return self._send(403, {"error": "forbidden"})
             d, _ = load_progress(student)
-            return self._send(200, student_summary(d))
+            return self._send(200, dict(student_summary(d), week=learning_week(d)))
         if path == "/api/greeting":
             student = gate_student(data.get("session"))
             if not student:
@@ -2933,11 +3456,14 @@ class H(BaseHTTPRequestHandler):
             student = gate_student(data.get("session"))
             if not student:
                 return self._send(403, {"error": "forbidden"})
-            passed = record_quiz(student, data.get("id"),
-                                 _toint(data.get("correct")), _toint(data.get("total")))
+            correct, total = attempt_finish(student, "v:" + str(data.get("id")))
+            passed = record_quiz(student, data.get("id"), correct, total)
             if passed is None:
                 return self._send(400, {"error": "bad request"})
-            return self._send(200, {"passed": passed})
+            d, _ = load_progress(student)
+            return self._send(200, {"passed": passed, "correct": correct, "total": total,
+                                    "pass_pct": student_rules(student)["pass_pct"],
+                                    "watched": bool((d["videos"].get(data.get("id")) or {}).get("finished"))})
         if path == "/api/reading":
             student = gate_student(data.get("session"))
             if student:
@@ -2948,13 +3474,42 @@ class H(BaseHTTPRequestHandler):
             student = gate_student(data.get("session"))
             if not student:
                 return self._send(403, {"error": "forbidden"})
-            passed = record_book_quiz(student, data.get("bookId"),
-                                      data.get("title", ""), _toint(data.get("correct")),
-                                      _toint(data.get("total")))
+            correct, total = attempt_finish(student, "b:" + str(data.get("bookId")))
+            passed = record_book_quiz(student, data.get("bookId"), data.get("title", ""), correct, total)
             if passed is None:
                 return self._send(400, {"error": "bad request"})
-            return self._send(200, {"passed": passed})
+            return self._send(200, {"passed": passed, "correct": correct, "total": total,
+                                    "pass_pct": student_rules(student)["pass_pct"]})
+        if path == "/api/game/status":
+            student = gate_student(data.get("session"))
+            if not student:
+                return self._send(403, {"error": "forbidden"})
+            return self._send(200, game_status(student))
+        if path == "/api/game/start":
+            student = gate_student(data.get("session"))
+            if not student:
+                return self._send(403, {"error": "forbidden"})
+            return self._send(200, game_start(student, str(data.get("game") or "")))
+        if path == "/api/game/end":       # kept for older pages; rounds no longer run on a clock
+            student = gate_student(data.get("session"))
+            if not student:
+                return self._send(403, {"error": "forbidden"})
+            return self._send(200, game_status(student))
         return self._send(404, {"error": "not found"})
+
+    def _sse(self, objs):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        for obj in objs:
+            try:
+                self.wfile.write(("data: " + json.dumps(obj, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                return
 
     def _chat(self, data):
         question = (data.get("question") or "").strip()
@@ -2975,15 +3530,19 @@ class H(BaseHTTPRequestHandler):
         grade = str(data.get("grade") or "")
         if grade not in VALID_GRADES:
             grade = (load_progress(student)[0].get("grade") or "") if student else ""
+        math_mode = data.get("mode") == "math"
+        if math_mode and not looks_like_math(question, history):
+            # the math helper only does math: answer with the redirect, no model call
+            return self._sse([{"t": math_only_reply(lang), "offtopic": True}, {"done": True}])
         sys = helper_system(data.get("mode"), subject, grade, lang, student)
         msgs = [{"role": "system", "content": sys}]
         for h in history[-6:]:
             if h.get("role") in ("user", "assistant"):
                 msgs.append({"role": h["role"], "content": h.get("content", "")[:800]})
         msgs.append({"role": "user", "content": question[:700]})
-        return self._stream_llm(msgs, max_tokens=350)
+        return self._stream_llm(msgs, max_tokens=350, offtopic_lang=lang if math_mode else None)
 
-    def _stream_llm(self, msgs, max_tokens=320, temp=0.5):
+    def _stream_llm(self, msgs, max_tokens=320, temp=0.5, offtopic_lang=None):
         body = json.dumps({"model": MODEL, "messages": msgs, "max_tokens": max_tokens,
                            "temperature": temp, "stream": True}).encode("utf-8")
         req = urllib.request.Request(LLAMA, data=body,
@@ -3003,6 +3562,7 @@ class H(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 return False
         try:
+            held = ""
             with _LLM_SEM:
                 with urllib.request.urlopen(req, timeout=LLM_TIMEOUT) as r:
                     for raw in r:
@@ -3016,6 +3576,18 @@ class H(BaseHTTPRequestHandler):
                             delta = json.loads(payload)["choices"][0].get("delta", {}).get("content", "")
                         except Exception:
                             delta = ""
+                        if offtopic_lang is not None and delta:
+                            # math helper: hold back the start of the reply so a model
+                            # answer of OFFTOPIC is swapped for the friendly redirect
+                            held += delta
+                            head = held.strip().upper()
+                            if head.startswith("OFFTOPIC"):
+                                emit({"t": math_only_reply(offtopic_lang), "offtopic": True})
+                                emit({"done": True})
+                                return
+                            if len(head) < 8 and "OFFTOPIC".startswith(head):
+                                continue
+                            delta, offtopic_lang = held, None
                         if delta and not emit({"t": delta}):
                             return
         except Exception:
@@ -3074,6 +3646,11 @@ class H(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "bad quiz request"})
             item = qs[qi]
             ok = (ans == item.get("answer"))
+            if student:
+                attempt_grade(student, "b:" + str(data.get("bookId")), qi, ok)
+            hand = bookquiz_feedback(item, ok, lang)
+            if hand:
+                return self._send(200, {"correct": ok, "answerIndex": item.get("answer"), "feedback": hand})
             fb = ("Yes! " if ok else "Not quite. ") + item.get("explain", "")
             return self._send(200, {"correct": ok, "answerIndex": item.get("answer"),
                                     "feedback": tr(fb, lang) if lang != "en" else fb})
@@ -3086,6 +3663,7 @@ class H(BaseHTTPRequestHandler):
             item = qs[bi]
             ok = (ans == item.get("answer"))
             if student:
+                attempt_grade(student, "v:" + str(vid), bi, ok)
                 save_progress(student, vid, ok)
             fb = ("Yes! " if ok else "Not quite. ") + item.get("explain", "")
             return self._send(200, {"correct": ok, "answerIndex": item.get("answer"),

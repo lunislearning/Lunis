@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does the thin dog see on their walk?", "choices": ["Bird", "Tree", "River"], "answer": 0, "explain": "The dog sees a bird on their walk."}, {"type": "mc", "q": "Why does the king run after the dog?", "choices": ["To catch the dog", "To get the bird", "To be thin"], "answer": 2, "explain": "The king runs after the dog to be thin."}, {"type": "mc", "q": "What happens at the end of the story?", "choices": ["The dog wins", "The bird is caught", "The dog is caught"], "answer": 2, "explain": "At the end, the king catches the dog."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does the dog run after?",
+   "choices": [
+    "A bird",
+    "A cat",
+    "A ball"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Après quoi court le chien ?",
+     "choices": [
+      "Un oiseau",
+      "Un chat",
+      "Une balle"
+     ]
+    },
+    "es": {
+     "q": "¿Detrás de qué corre el perro?",
+     "choices": [
+      "De un pájaro",
+      "De un gato",
+      "De una pelota"
+     ]
+    },
+    "de": {
+     "q": "Wem läuft der Hund hinterher?",
+     "choices": [
+      "Einem Vogel",
+      "Einer Katze",
+      "Einem Ball"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How long do the king and the dog run?",
+   "choices": [
+    "For many days",
+    "For one hour",
+    "For one minute"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Combien de temps le roi et le chien courent-ils ?",
+     "choices": [
+      "Pendant de nombreux jours",
+      "Pendant une heure",
+      "Pendant une minute"
+     ]
+    },
+    "es": {
+     "q": "¿Cuánto tiempo corren el rey y el perro?",
+     "choices": [
+      "Muchos días",
+      "Una hora",
+      "Un minuto"
+     ]
+    },
+    "de": {
+     "q": "Wie lange rennen der König und der Hund?",
+     "choices": [
+      "Viele Tage lang",
+      "Eine Stunde lang",
+      "Eine Minute lang"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How is the king different at the end?",
+   "choices": [
+    "He is very old",
+    "He is thin",
+    "He is fat"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "En quoi le roi a-t-il changé à la fin ?",
+     "choices": [
+      "Il est très vieux",
+      "Il est mince",
+      "Il est gros"
+     ]
+    },
+    "es": {
+     "q": "¿En qué ha cambiado el rey al final?",
+     "choices": [
+      "Es muy viejo",
+      "Está delgado",
+      "Está gordo"
+     ]
+    },
+    "de": {
+     "q": "Was ist am Ende anders am König?",
+     "choices": [
+      "Er ist sehr alt",
+      "Er ist dünn",
+      "Er ist dick"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

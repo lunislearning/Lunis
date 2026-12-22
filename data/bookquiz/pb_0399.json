@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the cat see falling from the sky?", "choices": ["rain", "birds", "fishes"], "answer": 2, "explain": "The cat saw fishes falling from the sky like a rain."}, {"type": "mc", "q": "Why did the cat want to eat so many fishes?", "choices": ["to be a tiger", "to get bigger", "to fly"], "answer": 0, "explain": "The cat thought if she eats enough fishes, she will grow up and become a tiger."}, {"type": "mc", "q": "What did the cat dream about?", "choices": ["eating fish", "becoming a tiger", "dreaming"], "answer": 1, "explain": "The cat thought if she eats enough fishes, she will grow up and become a tiger."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What did the cat see falling from the sky?",
+   "choices": [
+    "Snow",
+    "Fish",
+    "Birds"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le chat a vu tomber du ciel ?",
+     "choices": [
+      "De la neige",
+      "Des poissons",
+      "Des oiseaux"
+     ]
+    },
+    "es": {
+     "q": "¿Qué vio caer del cielo la gata?",
+     "choices": [
+      "Nieve",
+      "Peces",
+      "Pájaros"
+     ]
+    },
+    "de": {
+     "q": "Was sah die Katze vom Himmel fallen?",
+     "choices": [
+      "Schnee",
+      "Fische",
+      "Vögel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What did the cat think she would become?",
+   "choices": [
+    "A fish",
+    "A bird",
+    "A tiger"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que pensait devenir le chat ?",
+     "choices": [
+      "Un poisson",
+      "Un oiseau",
+      "Un tigre"
+     ]
+    },
+    "es": {
+     "q": "¿En qué creía la gata que se convertiría?",
+     "choices": [
+      "En un pez",
+      "En un pájaro",
+      "En un tigre"
+     ]
+    },
+    "de": {
+     "q": "Was glaubte die Katze zu werden?",
+     "choices": [
+      "Ein Fisch",
+      "Ein Vogel",
+      "Ein Tiger"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What would the cat have to do for that?",
+   "choices": [
+    "Sleep all day",
+    "Learn to swim",
+    "Eat enough fish"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que devait faire le chat pour cela ?",
+     "choices": [
+      "Dormir toute la journée",
+      "Apprendre à nager",
+      "Manger assez de poissons"
+     ]
+    },
+    "es": {
+     "q": "¿Qué tenía que hacer la gata para eso?",
+     "choices": [
+      "Dormir todo el día",
+      "Aprender a nadar",
+      "Comer suficientes peces"
+     ]
+    },
+    "de": {
+     "q": "Was müsste die Katze dafür tun?",
+     "choices": [
+      "Den ganzen Tag schlafen",
+      "Schwimmen lernen",
+      "Genug Fische fressen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

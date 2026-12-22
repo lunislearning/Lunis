@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Why does the beggar child look sad?", "choices": ["hungry", "happy", "thirsty"], "answer": 0, "explain": "The beggar child has no food."}, {"type": "mc", "q": "Who are the children on the street dreaming about?", "choices": ["the beggar children", "the food they see", "the rich people"], "answer": 1, "explain": "The children on the street dream about the food that others throw away."}, {"type": "mc", "q": "What does the narrator want the reader to learn?", "choices": ["eat less", "share food", "throw away more"], "answer": 1, "explain": "The narrator wants the reader to learn to share the food that they don't eat."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does the poem ask us not to do?",
+   "choices": [
+    "Play outside",
+    "Waste food",
+    "Sing loudly"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que nous demande de ne pas faire le poème ?",
+     "choices": [
+      "Jouer dehors",
+      "Gaspiller la nourriture",
+      "Chanter fort"
+     ]
+    },
+    "es": {
+     "q": "¿Qué nos pide el poema que no hagamos?",
+     "choices": [
+      "Jugar afuera",
+      "Desperdiciar comida",
+      "Cantar fuerte"
+     ]
+    },
+    "de": {
+     "q": "Was sollen wir laut dem Gedicht nicht tun?",
+     "choices": [
+      "Draußen spielen",
+      "Essen verschwenden",
+      "Laut singen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do the children on the street dream about?",
+   "choices": [
+    "Food",
+    "Toys",
+    "A car"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "De quoi rêvent les enfants de la rue ?",
+     "choices": [
+      "De nourriture",
+      "De jouets",
+      "D'une voiture"
+     ]
+    },
+    "es": {
+     "q": "¿Con qué sueñan los niños de la calle?",
+     "choices": [
+      "Con comida",
+      "Con juguetes",
+      "Con un coche"
+     ]
+    },
+    "de": {
+     "q": "Wovon träumen die Kinder auf der Straße?",
+     "choices": [
+      "Von Essen",
+      "Von Spielzeug",
+      "Von einem Auto"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What could the food you throw away give someone?",
+   "choices": [
+    "Money",
+    "Happiness",
+    "A cold"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que pourrait apporter à quelqu'un la nourriture que tu jettes ?",
+     "choices": [
+      "De l'argent",
+      "De la joie",
+      "Un rhume"
+     ]
+    },
+    "es": {
+     "q": "¿Qué podría darle a alguien la comida que tiras?",
+     "choices": [
+      "Dinero",
+      "Alegría",
+      "Un resfriado"
+     ]
+    },
+    "de": {
+     "q": "Was könnte das Essen, das du wegwirfst, jemandem schenken?",
+     "choices": [
+      "Geld",
+      "Freude",
+      "Eine Erkältung"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

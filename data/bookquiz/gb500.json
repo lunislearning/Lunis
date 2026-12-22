@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What did the wood say to Mastro Cherry as he was about to hit it?", "choices": ["'Please be careful!'", "'I am a king!'", "'Do not hurt me!'"], "answer": 0, "explain": "The wood warned Mastro Cherry to be careful before he hit it."}, {"type": "mc", "q": "Why did Mastro Cherry stop when he was about to chop the wood?", "choices": ["He heard a voice say 'Please be careful!'", "He saw a king under the table", "He felt very sleepy"], "answer": 0, "explain": "The wood's voice stopped Mastro Cherry from hitting it."}, {"type": "mc", "q": "What did Mastro Cherry decide to use the wood for?", "choices": ["To make a table leg", "To build a toy house", "To carve a chess set"], "answer": 0, "explain": "Mastro Cherry initially planned to use the wood to make a table leg."}, {"type": "mc", "q": "What did Mastro Cherry initially plan to use the wood for?", "choices": ["table leg", "chair arm", "table top"], "answer": 0, "explain": "Mastro Cherry planned to make the wood into the leg of a table."}, {"type": "mc", "q": "Why did the wood speak to Mastro Cherry?", "choices": ["it was in pain", "it was hungry", "it wanted to be part of a table"], "answer": 2, "explain": "The wood spoke to ask Mastro Cherry to be careful and not hit it too hard."}, {"type": "mc", "q": "What did Mastro Cherry do after hearing the wood’s voice?", "choices": ["he continued to peel the bark", "he stopped and looked around", "he resumed the hatchet blow"], "answer": 1, "explain": "Mastro Cherry stopped and looked around to find the source of the voice."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who carves Pinocchio from wood?",
+   "choices": [
+    "Geppetto",
+    "The Fairy",
+    "The Fox"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui sculpte Pinocchio dans le bois ?",
+     "choices": [
+      "Geppetto",
+      "La Fée",
+      "Le Renard"
+     ]
+    },
+    "es": {
+     "q": "¿Quién talla a Pinocho en madera?",
+     "choices": [
+      "Geppetto",
+      "El Hada",
+      "El Zorro"
+     ]
+    },
+    "de": {
+     "q": "Wer schnitzt Pinocchio aus Holz?",
+     "choices": [
+      "Geppetto",
+      "Die Fee",
+      "Der Fuchs"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What happens when Pinocchio tells lies to the Fairy?",
+   "choices": [
+    "He shrinks",
+    "His nose grows",
+    "He falls asleep"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que se passe-t-il quand Pinocchio ment à la Fée ?",
+     "choices": [
+      "Il rapetisse",
+      "Son nez s'allonge",
+      "Il s'endort"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pasa cuando Pinocho le miente al Hada?",
+     "choices": [
+      "Se encoge",
+      "Le crece la nariz",
+      "Se duerme"
+     ]
+    },
+    "de": {
+     "q": "Was passiert, wenn Pinocchio die Fee anlügt?",
+     "choices": [
+      "Er schrumpft",
+      "Seine Nase wächst",
+      "Er schläft ein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who tricks Pinocchio to get his gold coins?",
+   "choices": [
+    "The Fox and the Cat",
+    "Two policemen",
+    "The Cricket"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui trompe Pinocchio pour avoir ses pièces d'or ?",
+     "choices": [
+      "Le Renard et le Chat",
+      "Deux policiers",
+      "Le Grillon"
+     ]
+    },
+    "es": {
+     "q": "¿Quiénes engañan a Pinocho por sus monedas de oro?",
+     "choices": [
+      "El Zorro y el Gato",
+      "Dos policías",
+      "El Grillo"
+     ]
+    },
+    "de": {
+     "q": "Wer betrügt Pinocchio um seine Goldmünzen?",
+     "choices": [
+      "Der Fuchs und die Katze",
+      "Zwei Polizisten",
+      "Die Grille"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Pinocchio turn into after months of only playing?",
+   "choices": [
+    "A fish",
+    "A bird",
+    "A donkey"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "En quoi Pinocchio se transforme-t-il après des mois passés à jouer ?",
+     "choices": [
+      "En poisson",
+      "En oiseau",
+      "En âne"
+     ]
+    },
+    "es": {
+     "q": "¿En qué se convierte Pinocho tras meses de solo jugar?",
+     "choices": [
+      "En un pez",
+      "En un pájaro",
+      "En un burro"
+     ]
+    },
+    "de": {
+     "q": "In was verwandelt sich Pinocchio, nachdem er monatelang nur gespielt hat?",
+     "choices": [
+      "In einen Fisch",
+      "In einen Vogel",
+      "In einen Esel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Pinocchio become at the end?",
+   "choices": [
+    "A tree",
+    "A real boy",
+    "A king"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que devient Pinocchio à la fin ?",
+     "choices": [
+      "Un arbre",
+      "Un vrai garçon",
+      "Un roi"
+     ]
+    },
+    "es": {
+     "q": "¿En qué se convierte Pinocho al final?",
+     "choices": [
+      "En un árbol",
+      "En un niño de verdad",
+      "En un rey"
+     ]
+    },
+    "de": {
+     "q": "Was wird Pinocchio am Ende?",
+     "choices": [
+      "Ein Baum",
+      "Ein richtiger Junge",
+      "Ein König"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

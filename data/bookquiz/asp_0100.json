@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did Jaaka do on the Nile to catch fish?", "choices": ["fish", "row a boat", "use a hook"], "answer": 2, "explain": "Jaaka uses a hook to catch fish."}, {"type": "mc", "q": "Why was Jaaka sad at the end of the story?", "choices": ["He lost money", "He was not able to catch fish", "He missed a fish he wanted"], "answer": 1, "explain": "Jaaka could not fish due to bad weather."}, {"type": "mc", "q": "What did Jaaka buy to prepare for the next day?", "choices": ["a new fishing net", "a new hook", "a new boat"], "answer": 1, "explain": "Jaaka buys a new hook to fish tomorrow."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where does Jaaka fish?",
+   "choices": [
+    "On the river Nile",
+    "In a small pond",
+    "In the sea"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où Jaaka pêche-t-il ?",
+     "choices": [
+      "Sur le Nil",
+      "Dans un petit étang",
+      "Dans la mer"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde pesca Jaaka?",
+     "choices": [
+      "En el río Nilo",
+      "En un estanque pequeño",
+      "En el mar"
+     ]
+    },
+    "de": {
+     "q": "Wo fischt Jaaka?",
+     "choices": [
+      "Auf dem Nil",
+      "In einem kleinen Teich",
+      "Im Meer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What swam away with Jaaka's hook?",
+   "choices": [
+    "A perch",
+    "A turtle",
+    "A crocodile"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui est parti avec l'hameçon de Jaaka ?",
+     "choices": [
+      "Une perche",
+      "Une tortue",
+      "Un crocodile"
+     ]
+    },
+    "es": {
+     "q": "¿Qué se fue nadando con el anzuelo de Jaaka?",
+     "choices": [
+      "Una perca",
+      "Una tortuga",
+      "Un cocodrilo"
+     ]
+    },
+    "de": {
+     "q": "Was schwamm mit Jaakas Haken davon?",
+     "choices": [
+      "Ein Barsch",
+      "Eine Schildkröte",
+      "Ein Krokodil"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does Jaaka think tomorrow will be good?",
+   "choices": [
+    "He found the old hook",
+    "He bought a new boat",
+    "He bought a new hook"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Jaaka pense-t-il que demain ira bien ?",
+     "choices": [
+      "Il a retrouvé l'ancien hameçon",
+      "Il a acheté un nouveau bateau",
+      "Il a acheté un nouvel hameçon"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué cree Jaaka que mañana le irá bien?",
+     "choices": [
+      "Encontró el anzuelo viejo",
+      "Compró un bote nuevo",
+      "Compró un anzuelo nuevo"
+     ]
+    },
+    "de": {
+     "q": "Warum glaubt Jaaka, dass morgen ein guter Tag wird?",
+     "choices": [
+      "Er hat den alten Haken gefunden",
+      "Er hat ein neues Boot gekauft",
+      "Er hat einen neuen Haken gekauft"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

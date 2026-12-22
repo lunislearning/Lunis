@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does Phileas Fogg bet he can do?",
+   "choices": [
+    "Go around the world in 80 days",
+    "Swim across the sea",
+    "Climb the highest mountain"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que parie Phileas Fogg ?",
+     "choices": [
+      "Faire le tour du monde en 80 jours",
+      "Traverser la mer à la nage",
+      "Gravir la plus haute montagne"
+     ]
+    },
+    "es": {
+     "q": "¿Qué apuesta Phileas Fogg que puede hacer?",
+     "choices": [
+      "Dar la vuelta al mundo en 80 días",
+      "Cruzar el mar a nado",
+      "Subir la montaña más alta"
+     ]
+    },
+    "de": {
+     "q": "Worum wettet Phileas Fogg?",
+     "choices": [
+      "Dass er in 80 Tagen um die Welt reist",
+      "Dass er durch das Meer schwimmt",
+      "Dass er den höchsten Berg besteigt"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Passepartout?",
+   "choices": [
+    "Fogg's servant",
+    "A ship's captain",
+    "Fogg's brother"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est Passepartout ?",
+     "choices": [
+      "Le domestique de Fogg",
+      "Un capitaine de navire",
+      "Le frère de Fogg"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Passepartout?",
+     "choices": [
+      "El criado de Fogg",
+      "Un capitán de barco",
+      "El hermano de Fogg"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Passepartout?",
+     "choices": [
+      "Foggs Diener",
+      "Ein Schiffskapitän",
+      "Foggs Bruder"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which animal does Fogg buy to cross part of India?",
+   "choices": [
+    "A camel",
+    "A horse",
+    "An elephant"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quel animal Fogg achète-t-il pour traverser une partie de l'Inde ?",
+     "choices": [
+      "Un chameau",
+      "Un cheval",
+      "Un éléphant"
+     ]
+    },
+    "es": {
+     "q": "¿Qué animal compra Fogg para cruzar parte de la India?",
+     "choices": [
+      "Un camello",
+      "Un caballo",
+      "Un elefante"
+     ]
+    },
+    "de": {
+     "q": "Welches Tier kauft Fogg, um durch einen Teil Indiens zu reisen?",
+     "choices": [
+      "Ein Kamel",
+      "Ein Pferd",
+      "Einen Elefanten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does the detective Fix follow Fogg?",
+   "choices": [
+    "He is lost",
+    "He thinks Fogg robbed a bank",
+    "He wants to win the bet"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi le détective Fix suit-il Fogg ?",
+     "choices": [
+      "Il est perdu",
+      "Il croit que Fogg a volé une banque",
+      "Il veut gagner le pari"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué el detective Fix sigue a Fogg?",
+     "choices": [
+      "Está perdido",
+      "Cree que Fogg robó un banco",
+      "Quiere ganar la apuesta"
+     ]
+    },
+    "de": {
+     "q": "Warum folgt der Detektiv Fix Fogg?",
+     "choices": [
+      "Er hat sich verirrt",
+      "Er glaubt, Fogg habe eine Bank ausgeraubt",
+      "Er will die Wette gewinnen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does Fogg win even though he thinks he is late?",
+   "choices": [
+    "His friends stopped the clock",
+    "Someone else finished the trip",
+    "He gained a day by travelling east"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Fogg gagne-t-il alors qu'il se croit en retard ?",
+     "choices": [
+      "Ses amis ont arrêté l'horloge",
+      "Quelqu'un d'autre a fini le voyage",
+      "Il a gagné un jour en voyageant vers l'est"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué gana Fogg aunque cree que llegó tarde?",
+     "choices": [
+      "Sus amigos pararon el reloj",
+      "Otra persona terminó el viaje",
+      "Ganó un día al viajar hacia el este"
+     ]
+    },
+    "de": {
+     "q": "Warum gewinnt Fogg, obwohl er glaubt, zu spät zu sein?",
+     "choices": [
+      "Seine Freunde haben die Uhr angehalten",
+      "Jemand anderes hat die Reise beendet",
+      "Er hat auf der Reise nach Osten einen Tag gewonnen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

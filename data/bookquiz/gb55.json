@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "How does Dorothy get to the Land of Oz?",
+   "choices": [
+    "She walks there",
+    "A cyclone carries her house",
+    "She takes a train"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment Dorothy arrive-t-elle au pays d'Oz ?",
+     "choices": [
+      "Elle y va à pied",
+      "Un cyclone emporte sa maison",
+      "Elle prend un train"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo llega Dorothy a la tierra de Oz?",
+     "choices": [
+      "Llega caminando",
+      "Un ciclón se lleva su casa",
+      "Toma un tren"
+     ]
+    },
+    "de": {
+     "q": "Wie kommt Dorothy in das Land Oz?",
+     "choices": [
+      "Sie geht zu Fuß",
+      "Ein Wirbelsturm trägt ihr Haus fort",
+      "Sie fährt mit dem Zug"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the Scarecrow want?",
+   "choices": [
+    "Courage",
+    "Brains",
+    "A heart"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que veut l'Épouvantail ?",
+     "choices": [
+      "Du courage",
+      "Un cerveau",
+      "Un cœur"
+     ]
+    },
+    "es": {
+     "q": "¿Qué quiere el Espantapájaros?",
+     "choices": [
+      "Valor",
+      "Un cerebro",
+      "Un corazón"
+     ]
+    },
+    "de": {
+     "q": "Was wünscht sich die Vogelscheuche?",
+     "choices": [
+      "Mut",
+      "Verstand",
+      "Ein Herz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the Tin Woodman want?",
+   "choices": [
+    "Brains",
+    "A new axe",
+    "A heart"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que veut le Bûcheron en fer-blanc ?",
+     "choices": [
+      "Un cerveau",
+      "Une nouvelle hache",
+      "Un cœur"
+     ]
+    },
+    "es": {
+     "q": "¿Qué quiere el Leñador de Hojalata?",
+     "choices": [
+      "Un cerebro",
+      "Un hacha nueva",
+      "Un corazón"
+     ]
+    },
+    "de": {
+     "q": "Was wünscht sich der Blechholzfäller?",
+     "choices": [
+      "Verstand",
+      "Eine neue Axt",
+      "Ein Herz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does Dorothy destroy the Wicked Witch?",
+   "choices": [
+    "She sings to her",
+    "She throws water on her",
+    "She locks her in a room"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment Dorothy détruit-elle la Méchante Sorcière ?",
+     "choices": [
+      "Elle lui chante une chanson",
+      "Elle lui jette de l'eau",
+      "Elle l'enferme dans une pièce"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo acaba Dorothy con la Bruja Malvada?",
+     "choices": [
+      "Le canta una canción",
+      "Le echa agua encima",
+      "La encierra en un cuarto"
+     ]
+    },
+    "de": {
+     "q": "Wie besiegt Dorothy die böse Hexe?",
+     "choices": [
+      "Sie singt ihr etwas vor",
+      "Sie übergießt sie mit Wasser",
+      "Sie sperrt sie ein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What takes Dorothy home to Kansas?",
+   "choices": [
+    "A flying horse",
+    "The Wizard's balloon",
+    "The Silver Shoes"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui ramène Dorothy au Kansas ?",
+     "choices": [
+      "Un cheval volant",
+      "Le ballon du Magicien",
+      "Les Souliers d'argent"
+     ]
+    },
+    "es": {
+     "q": "¿Qué lleva a Dorothy de vuelta a Kansas?",
+     "choices": [
+      "Un caballo volador",
+      "El globo del Mago",
+      "Los Zapatos de Plata"
+     ]
+    },
+    "de": {
+     "q": "Was bringt Dorothy zurück nach Kansas?",
+     "choices": [
+      "Ein fliegendes Pferd",
+      "Der Ballon des Zauberers",
+      "Die silbernen Schuhe"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

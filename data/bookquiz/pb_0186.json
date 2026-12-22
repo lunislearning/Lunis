@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What did the rabbit hide under the rock?", "choices": ["Grass", "Leaf", "Rock"], "answer": 1, "explain": "The rabbit hid a leaf under the rock."}, {"type": "mc", "q": "How did the rabbit feel when it saw the fox?", "choices": ["Happy", "Sad", "Scared"], "answer": 2, "explain": "The rabbit was scared when it saw the fox."}, {"type": "mc", "q": "What did the rabbit say to the fox?", "choices": ["Hi", "Please go away", "Don't come near me"], "answer": 1, "explain": "The rabbit said please go away to the fox."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What rises from the mountain in the first picture?",
+   "choices": [
+    "A rainbow",
+    "A balloon",
+    "A big cloud of smoke"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui sort de la montagne sur la première image ?",
+     "choices": [
+      "Un arc-en-ciel",
+      "Un ballon",
+      "Un gros nuage de fumée"
+     ]
+    },
+    "es": {
+     "q": "¿Qué sale de la montaña en la primera imagen?",
+     "choices": [
+      "Un arcoíris",
+      "Un globo",
+      "Una gran nube de humo"
+     ]
+    },
+    "de": {
+     "q": "Was steigt im ersten Bild aus dem Berg auf?",
+     "choices": [
+      "Ein Regenbogen",
+      "Ein Ballon",
+      "Eine große Rauchwolke"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What building stands in the sea?",
+   "choices": [
+    "A castle",
+    "A lighthouse",
+    "A school"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel bâtiment se dresse dans la mer ?",
+     "choices": [
+      "Un château",
+      "Un phare",
+      "Une école"
+     ]
+    },
+    "es": {
+     "q": "¿Qué edificio hay en el mar?",
+     "choices": [
+      "Un castillo",
+      "Un faro",
+      "Una escuela"
+     ]
+    },
+    "de": {
+     "q": "Welches Gebäude steht im Meer?",
+     "choices": [
+      "Ein Schloss",
+      "Ein Leuchtturm",
+      "Eine Schule"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What time of day is it in the picture with the sea?",
+   "choices": [
+    "Noon",
+    "Night",
+    "Morning"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "À quel moment de la journée se passe l'image avec la mer ?",
+     "choices": [
+      "Midi",
+      "La nuit",
+      "Le matin"
+     ]
+    },
+    "es": {
+     "q": "¿Qué momento del día es en la imagen del mar?",
+     "choices": [
+      "Mediodía",
+      "De noche",
+      "Por la mañana"
+     ]
+    },
+    "de": {
+     "q": "Welche Tageszeit ist es auf dem Bild mit dem Meer?",
+     "choices": [
+      "Mittag",
+      "Nacht",
+      "Morgen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

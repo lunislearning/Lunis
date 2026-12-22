@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "Who are the warriors fighting?", "choices": ["evil", "animals", "people", "friends"], "answer": 0, "explain": "The warriors fight evil to protect their India."}, {"type": "mc", "q": "What do the warriors do when they are victorious?", "choices": ["fight", "celebrate", "run away", "cry"], "answer": 1, "explain": "The warriors took back their India after fighting back with full might."}, {"type": "mc", "q": "What activity does the story mention with enthusiasm?", "choices": ["swimming", "reading", "singing", "dancing"], "answer": 0, "explain": "The story mentions swimming in the beach as awesome."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What do the three warriors protect?",
+   "choices": [
+    "India",
+    "A castle",
+    "A treasure"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que protègent les trois guerriers ?",
+     "choices": [
+      "L'Inde",
+      "Un château",
+      "Un trésor"
+     ]
+    },
+    "es": {
+     "q": "¿Qué protegen los tres guerreros?",
+     "choices": [
+      "La India",
+      "Un castillo",
+      "Un tesoro"
+     ]
+    },
+    "de": {
+     "q": "Was beschützen die drei Krieger?",
+     "choices": [
+      "Indien",
+      "Ein Schloss",
+      "Einen Schatz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What happened when the warriors fought back?",
+   "choices": [
+    "They took back India",
+    "They lost again",
+    "They went to sleep"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que s'est-il passé quand les guerriers ont riposté ?",
+     "choices": [
+      "Ils ont repris l'Inde",
+      "Ils ont encore perdu",
+      "Ils se sont endormis"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pasó cuando los guerreros volvieron a luchar?",
+     "choices": [
+      "Recuperaron la India",
+      "Perdieron otra vez",
+      "Se durmieron"
+     ]
+    },
+    "de": {
+     "q": "Was geschah, als die Krieger zurückschlugen?",
+     "choices": [
+      "Sie holten Indien zurück",
+      "Sie verloren wieder",
+      "Sie schliefen ein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where do they love to swim?",
+   "choices": [
+    "At the beach",
+    "In a river",
+    "In a pool"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où aiment-ils nager ?",
+     "choices": [
+      "À la plage",
+      "Dans une rivière",
+      "À la piscine"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde les encanta nadar?",
+     "choices": [
+      "En la playa",
+      "En un río",
+      "En una piscina"
+     ]
+    },
+    "de": {
+     "q": "Wo schwimmen sie so gern?",
+     "choices": [
+      "Am Strand",
+      "In einem Fluss",
+      "Im Schwimmbad"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

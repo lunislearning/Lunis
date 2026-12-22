@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What season is last in the story?", "choices": ["Summer", "Autumn", "Winter", "Spring"], "answer": 2, "explain": "Winter is mentioned last in the story."}, {"type": "mc", "q": "What is the first season mentioned?", "choices": ["Summer", "Autumn", "Winter", "Spring"], "answer": 3, "explain": "Spring is mentioned first in the story."}, {"type": "mc", "q": "Which season comes after Summer?", "choices": ["Autumn", "Winter", "Spring"], "answer": 0, "explain": "Autumn follows Summer in the sequence of seasons."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which season comes first in the book?",
+   "choices": [
+    "Summer",
+    "Winter",
+    "Spring"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quelle saison vient en premier dans le livre ?",
+     "choices": [
+      "L'été",
+      "L'hiver",
+      "Le printemps"
+     ]
+    },
+    "es": {
+     "q": "¿Qué estación sale primero en el libro?",
+     "choices": [
+      "El verano",
+      "El invierno",
+      "La primavera"
+     ]
+    },
+    "de": {
+     "q": "Welche Jahreszeit kommt im Buch zuerst?",
+     "choices": [
+      "Der Sommer",
+      "Der Winter",
+      "Der Frühling"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which season comes after summer?",
+   "choices": [
+    "Autumn",
+    "Winter",
+    "Spring"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quelle saison vient après l'été ?",
+     "choices": [
+      "L'automne",
+      "L'hiver",
+      "Le printemps"
+     ]
+    },
+    "es": {
+     "q": "¿Qué estación viene después del verano?",
+     "choices": [
+      "El otoño",
+      "El invierno",
+      "La primavera"
+     ]
+    },
+    "de": {
+     "q": "Welche Jahreszeit kommt nach dem Sommer?",
+     "choices": [
+      "Der Herbst",
+      "Der Winter",
+      "Der Frühling"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which season comes last in the book?",
+   "choices": [
+    "Summer",
+    "Autumn",
+    "Spring"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quelle saison vient en dernier dans le livre ?",
+     "choices": [
+      "L'été",
+      "L'automne",
+      "Le printemps"
+     ]
+    },
+    "es": {
+     "q": "¿Qué estación sale al final del libro?",
+     "choices": [
+      "El verano",
+      "El otoño",
+      "La primavera"
+     ]
+    },
+    "de": {
+     "q": "Welche Jahreszeit kommt im Buch zuletzt?",
+     "choices": [
+      "Der Sommer",
+      "Der Herbst",
+      "Der Frühling"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who were Matthew and Marilla expecting?",
+   "choices": [
+    "A teacher",
+    "Twins",
+    "A boy"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui Matthew et Marilla attendaient-ils ?",
+     "choices": [
+      "Un professeur",
+      "Des jumeaux",
+      "Un garçon"
+     ]
+    },
+    "es": {
+     "q": "¿A quién esperaban Matthew y Marilla?",
+     "choices": [
+      "A un maestro",
+      "A unos gemelos",
+      "A un niño"
+     ]
+    },
+    "de": {
+     "q": "Wen haben Matthew und Marilla erwartet?",
+     "choices": [
+      "Einen Lehrer",
+      "Zwillinge",
+      "Einen Jungen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What colour is Anne's hair?",
+   "choices": [
+    "Red",
+    "Blond",
+    "Black"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "De quelle couleur sont les cheveux d'Anne ?",
+     "choices": [
+      "Roux",
+      "Blonds",
+      "Noirs"
+     ]
+    },
+    "es": {
+     "q": "¿De qué color es el pelo de Ana?",
+     "choices": [
+      "Rojo",
+      "Rubio",
+      "Negro"
+     ]
+    },
+    "de": {
+     "q": "Welche Farbe haben Annes Haare?",
+     "choices": [
+      "Rot",
+      "Blond",
+      "Schwarz"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What happens when Anne dyes her hair?",
+   "choices": [
+    "It turns gold",
+    "It falls out",
+    "It turns green"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que se passe-t-il quand Anne se teint les cheveux ?",
+     "choices": [
+      "Ils deviennent dorés",
+      "Ils tombent",
+      "Ils deviennent verts"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pasa cuando Ana se tiñe el pelo?",
+     "choices": [
+      "Se le pone dorado",
+      "Se le cae",
+      "Se le pone verde"
+     ]
+    },
+    "de": {
+     "q": "Was passiert, als Anne sich die Haare färbt?",
+     "choices": [
+      "Sie werden golden",
+      "Sie fallen aus",
+      "Sie werden grün"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Anne's best friend?",
+   "choices": [
+    "Diana Barry",
+    "Rachel Lynde",
+    "Josie Pye"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est la meilleure amie d'Anne ?",
+     "choices": [
+      "Diana Barry",
+      "Rachel Lynde",
+      "Josie Pye"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es la mejor amiga de Ana?",
+     "choices": [
+      "Diana Barry",
+      "Rachel Lynde",
+      "Josie Pye"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Annes beste Freundin?",
+     "choices": [
+      "Diana Barry",
+      "Rachel Lynde",
+      "Josie Pye"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Anne do when Gilbert calls her \"Carrots\"?",
+   "choices": [
+    "She laughs",
+    "She breaks her slate on his head",
+    "She gives him a carrot"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que fait Anne quand Gilbert l'appelle « Carottes » ?",
+     "choices": [
+      "Elle rit",
+      "Elle casse son ardoise sur sa tête",
+      "Elle lui donne une carotte"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hace Ana cuando Gilbert la llama «Zanahorias»?",
+     "choices": [
+      "Se ríe",
+      "Le rompe la pizarra en la cabeza",
+      "Le da una zanahoria"
+     ]
+    },
+    "de": {
+     "q": "Was macht Anne, als Gilbert sie „Karotte“ nennt?",
+     "choices": [
+      "Sie lacht",
+      "Sie zerbricht ihre Schiefertafel auf seinem Kopf",
+      "Sie gibt ihm eine Karotte"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

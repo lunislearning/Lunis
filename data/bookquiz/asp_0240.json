@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does Ndalo like to do?", "choices": ["read books", "eat carrots", "graze cows"], "answer": 0, "explain": "Ndalo likes to read books, as stated in the story."}, {"type": "mc", "q": "Who gives fresh water to Pendo after school?", "choices": ["Ndalo", "Pendo", "Father"], "answer": 0, "explain": "Ndalo gives fresh water to Pendo after school, as mentioned in the story."}, {"type": "mc", "q": "What does Father do with Pendo's milk?", "choices": ["eat it", "sell it", "drink it"], "answer": 1, "explain": "Father sells Pendo's milk, as stated in the story."}, {"type": "mc", "q": "What does Ndalo do after school with Pendo?", "choices": ["Play games", "Graze the cow", "Read books"], "answer": 1, "explain": "Ndalo grazes Pendo after school."}, {"type": "mc", "q": "Who gives grain to Pendo?", "choices": ["Father", "Ndalo", "Pendo itself"], "answer": 0, "explain": "Father gives grain to Pendo."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Who is Pendo?",
+   "choices": [
+    "A boy",
+    "A dog",
+    "A cow"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui est Pendo ?",
+     "choices": [
+      "Un garçon",
+      "Un chien",
+      "Une vache"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Pendo?",
+     "choices": [
+      "Un niño",
+      "Un perro",
+      "Una vaca"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Pendo?",
+     "choices": [
+      "Ein Junge",
+      "Ein Hund",
+      "Eine Kuh"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Ndalo like to do?",
+   "choices": [
+    "Read books",
+    "Cook",
+    "Play drums"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Ndalo aime faire ?",
+     "choices": [
+      "Lire des livres",
+      "Cuisiner",
+      "Jouer du tambour"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta hacer a Ndalo?",
+     "choices": [
+      "Leer libros",
+      "Cocinar",
+      "Tocar el tambor"
+     ]
+    },
+    "de": {
+     "q": "Was macht Ndalo gern?",
+     "choices": [
+      "Bücher lesen",
+      "Kochen",
+      "Trommeln"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Pendo like to eat?",
+   "choices": [
+    "Fish",
+    "Bread",
+    "Carrots"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Pendo aime manger ?",
+     "choices": [
+      "Du poisson",
+      "Du pain",
+      "Des carottes"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le gusta comer a Pendo?",
+     "choices": [
+      "Pescado",
+      "Pan",
+      "Zanahorias"
+     ]
+    },
+    "de": {
+     "q": "Was frisst Pendo gern?",
+     "choices": [
+      "Fisch",
+      "Brot",
+      "Karotten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who milks Pendo?",
+   "choices": [
+    "Father",
+    "Mother",
+    "The teacher"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui trait Pendo ?",
+     "choices": [
+      "Le père",
+      "La mère",
+      "Le maître d'école"
+     ]
+    },
+    "es": {
+     "q": "¿Quién ordeña a Pendo?",
+     "choices": [
+      "El padre",
+      "La madre",
+      "El maestro"
+     ]
+    },
+    "de": {
+     "q": "Wer melkt Pendo?",
+     "choices": [
+      "Der Vater",
+      "Die Mutter",
+      "Der Lehrer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why does Ndalo say thank you to Pendo?",
+   "choices": [
+    "Pendo carries him to school",
+    "Pendo finds his book",
+    "Pendo gives fresh milk"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Ndalo dit-il merci à Pendo ?",
+     "choices": [
+      "Pendo l'emmène à l'école",
+      "Pendo retrouve son livre",
+      "Pendo donne du lait frais"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué Ndalo le da las gracias a Pendo?",
+     "choices": [
+      "Pendo lo lleva a la escuela",
+      "Pendo encuentra su libro",
+      "Pendo da leche fresca"
+     ]
+    },
+    "de": {
+     "q": "Warum bedankt sich Ndalo bei Pendo?",
+     "choices": [
+      "Pendo trägt ihn zur Schule",
+      "Pendo findet sein Buch",
+      "Pendo gibt frische Milch"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

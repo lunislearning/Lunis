@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does Peter Pan lose at the Darlings' house?",
+   "choices": [
+    "His hat",
+    "His sword",
+    "His shadow"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que perd Peter Pan chez les Darling ?",
+     "choices": [
+      "Son chapeau",
+      "Son épée",
+      "Son ombre"
+     ]
+    },
+    "es": {
+     "q": "¿Qué pierde Peter Pan en casa de los Darling?",
+     "choices": [
+      "Su sombrero",
+      "Su espada",
+      "Su sombra"
+     ]
+    },
+    "de": {
+     "q": "Was verliert Peter Pan im Haus der Darlings?",
+     "choices": [
+      "Seinen Hut",
+      "Sein Schwert",
+      "Seinen Schatten"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Nana?",
+   "choices": [
+    "A pirate",
+    "A fairy",
+    "The children's dog"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qui est Nana ?",
+     "choices": [
+      "Une pirate",
+      "Une fée",
+      "La chienne des enfants"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es Nana?",
+     "choices": [
+      "Una pirata",
+      "Un hada",
+      "La perra de los niños"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Nana?",
+     "choices": [
+      "Eine Piratin",
+      "Eine Fee",
+      "Die Hündin der Kinder"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Peter never want to do?",
+   "choices": [
+    "Fly",
+    "Grow up",
+    "Fight pirates"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que ne veut jamais faire Peter ?",
+     "choices": [
+      "Voler",
+      "Grandir",
+      "Combattre les pirates"
+     ]
+    },
+    "es": {
+     "q": "¿Qué no quiere hacer nunca Peter?",
+     "choices": [
+      "Volar",
+      "Crecer",
+      "Luchar contra piratas"
+     ]
+    },
+    "de": {
+     "q": "Was will Peter niemals tun?",
+     "choices": [
+      "Fliegen",
+      "Erwachsen werden",
+      "Gegen Piraten kämpfen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is Captain Hook afraid of?",
+   "choices": [
+    "Wendy",
+    "The dark",
+    "The crocodile"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "De quoi le capitaine Crochet a-t-il peur ?",
+     "choices": [
+      "De Wendy",
+      "Du noir",
+      "Du crocodile"
+     ]
+    },
+    "es": {
+     "q": "¿A qué le tiene miedo el capitán Garfio?",
+     "choices": [
+      "A Wendy",
+      "A la oscuridad",
+      "Al cocodrilo"
+     ]
+    },
+    "de": {
+     "q": "Wovor hat Kapitän Hook Angst?",
+     "choices": [
+      "Vor Wendy",
+      "Vor der Dunkelheit",
+      "Vor dem Krokodil"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How can you tell the crocodile is near?",
+   "choices": [
+    "You smell smoke",
+    "You hear a clock ticking",
+    "You see a light"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment sait-on que le crocodile est proche ?",
+     "choices": [
+      "On sent de la fumée",
+      "On entend le tic-tac d'une horloge",
+      "On voit une lumière"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se sabe que el cocodrilo está cerca?",
+     "choices": [
+      "Se huele humo",
+      "Se oye el tictac de un reloj",
+      "Se ve una luz"
+     ]
+    },
+    "de": {
+     "q": "Woran merkt man, dass das Krokodil in der Nähe ist?",
+     "choices": [
+      "Man riecht Rauch",
+      "Man hört eine Uhr ticken",
+      "Man sieht ein Licht"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

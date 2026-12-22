@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does Hamisi wish he had?", "choices": ["a beautiful shirt", "a new school uniform", "a toy", "a snack"], "answer": 0, "explain": "Hamisi wishes he had a shirt like the boy he saw in the market."}, {"type": "mc", "q": "What does Hamisi want his dad to buy?", "choices": ["a new school uniform", "a beautiful shirt", "a toy", "a snack"], "answer": 1, "explain": "Hamisi asks his dad to buy a shirt like the one he saw in the market."}, {"type": "mc", "q": "Why is Hamisi's dad surprised when paying for the uniform?", "choices": ["He has extra money", "The shirt is very expensive", "The change is not correct", "The uniform is not needed"], "answer": 2, "explain": "Hamisi's dad is surprised because there is still money left over to buy a shirt, not enough for the uniform."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Why do Hamisi and his dad go to the market?",
+   "choices": [
+    "To buy food",
+    "To sell shirts",
+    "To buy a school uniform"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi Hamisi et son père vont-ils au marché ?",
+     "choices": [
+      "Pour acheter à manger",
+      "Pour vendre des chemises",
+      "Pour acheter un uniforme d'école"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué van al mercado Hamisi y su papá?",
+     "choices": [
+      "Para comprar comida",
+      "Para vender camisas",
+      "Para comprar un uniforme escolar"
+     ]
+    },
+    "de": {
+     "q": "Warum gehen Hamisi und sein Vater auf den Markt?",
+     "choices": [
+      "Um Essen zu kaufen",
+      "Um Hemden zu verkaufen",
+      "Um eine Schuluniform zu kaufen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Hamisi wish for?",
+   "choices": [
+    "New shoes",
+    "A beautiful shirt",
+    "A toy car"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que souhaite Hamisi ?",
+     "choices": [
+      "De nouvelles chaussures",
+      "Une belle chemise",
+      "Une petite voiture"
+     ]
+    },
+    "es": {
+     "q": "¿Qué desea Hamisi?",
+     "choices": [
+      "Zapatos nuevos",
+      "Una camisa bonita",
+      "Un carrito de juguete"
+     ]
+    },
+    "de": {
+     "q": "Was wünscht sich Hamisi?",
+     "choices": [
+      "Neue Schuhe",
+      "Ein schönes Hemd",
+      "Ein Spielzeugauto"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why is it Hamisi's lucky day?",
+   "choices": [
+    "He finds a shirt on the road",
+    "There is enough money left for a shirt",
+    "There is no school"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi est-ce le jour de chance de Hamisi ?",
+     "choices": [
+      "Il trouve une chemise sur la route",
+      "Il reste assez d'argent pour une chemise",
+      "Il n'y a pas école"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué es el día de suerte de Hamisi?",
+     "choices": [
+      "Encuentra una camisa en el camino",
+      "Sobra dinero para una camisa",
+      "No hay clases"
+     ]
+    },
+    "de": {
+     "q": "Warum ist es Hamisis Glückstag?",
+     "choices": [
+      "Er findet ein Hemd auf der Straße",
+      "Es ist noch genug Geld für ein Hemd da",
+      "Es ist keine Schule"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

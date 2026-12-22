@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does the wind do to the narrator's kite?", "choices": ["Bites the kite", "Tears the kite", "Carries the kite"], "answer": 1, "explain": "The wind tears the kite from the narrator's hand."}, {"type": "mc", "q": "What does the narrator do when the wind becomes a tornado?", "choices": ["Runs after the kite", "Cries out", "Finds the kite"], "answer": 0, "explain": "The narrator runs after his kite when the wind becomes a tornado."}, {"type": "mc", "q": "What does the narrator think might be happening to his kite?", "choices": ["It is caught in a tree", "It is still flying in the sky", "It has been carried away"], "answer": 1, "explain": "The narrator thinks his kite might be still flying in the sky."}, {"type": "mc", "q": "What happens after the narrator runs after the kite?", "choices": ["it gets caught in a tree", "the wind becomes a tornado", "it flies away"], "answer": 1, "explain": "The narrator runs after the kite and it becomes a tornado."}, {"type": "mc", "q": "What does the narrator feel after the wind stops?", "choices": ["excited", "confused", "bored"], "answer": 1, "explain": "The narrator cannot see their kite and cannot hear the wind anymore."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What does the wind take from the child's hand?",
+   "choices": [
+    "A hat",
+    "A book",
+    "A kite"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le vent arrache de la main de l'enfant ?",
+     "choices": [
+      "Un chapeau",
+      "Un livre",
+      "Un cerf-volant"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le quita el viento de la mano al niño?",
+     "choices": [
+      "Un sombrero",
+      "Un libro",
+      "Una cometa"
+     ]
+    },
+    "de": {
+     "q": "Was reißt der Wind dem Kind aus der Hand?",
+     "choices": [
+      "Einen Hut",
+      "Ein Buch",
+      "Einen Drachen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does the wind become?",
+   "choices": [
+    "A river",
+    "A rainbow",
+    "A tornado"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "En quoi le vent se transforme-t-il ?",
+     "choices": [
+      "Une rivière",
+      "Un arc-en-ciel",
+      "Une tornade"
+     ]
+    },
+    "es": {
+     "q": "¿En qué se convierte el viento?",
+     "choices": [
+      "En un río",
+      "En un arcoíris",
+      "En un tornado"
+     ]
+    },
+    "de": {
+     "q": "Was wird aus dem Wind?",
+     "choices": [
+      "Ein Fluss",
+      "Ein Regenbogen",
+      "Ein Tornado"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What happens to the child in the tornado?",
+   "choices": [
+    "The child spins around",
+    "The child finds the kite",
+    "The child falls asleep"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'arrive-t-il à l'enfant dans la tornade ?",
+     "choices": [
+      "L'enfant tourne sur lui-même",
+      "L'enfant trouve le cerf-volant",
+      "L'enfant s'endort"
+     ]
+    },
+    "es": {
+     "q": "¿Qué le pasa al niño en el tornado?",
+     "choices": [
+      "Da vueltas",
+      "Encuentra la cometa",
+      "Se duerme"
+     ]
+    },
+    "de": {
+     "q": "Was passiert mit dem Kind im Tornado?",
+     "choices": [
+      "Es dreht sich im Kreis",
+      "Es findet den Drachen",
+      "Es schläft ein"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where might the kite be?",
+   "choices": [
+    "In a shop",
+    "Under the bed",
+    "Caught in a tree"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Où est peut-être le cerf-volant ?",
+     "choices": [
+      "Dans un magasin",
+      "Sous le lit",
+      "Coincé dans un arbre"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde podría estar la cometa?",
+     "choices": [
+      "En una tienda",
+      "Debajo de la cama",
+      "Atrapada en un árbol"
+     ]
+    },
+    "de": {
+     "q": "Wo könnte der Drachen sein?",
+     "choices": [
+      "In einem Laden",
+      "Unter dem Bett",
+      "In einem Baum hängen geblieben"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Why must the child go home at the end?",
+   "choices": [
+    "The wind may roar again",
+    "School is starting",
+    "It is time to eat"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Pourquoi l'enfant doit-il rentrer à la fin ?",
+     "choices": [
+      "Le vent peut se remettre à rugir",
+      "L'école commence",
+      "C'est l'heure de manger"
+     ]
+    },
+    "es": {
+     "q": "¿Por qué el niño debe volver a casa al final?",
+     "choices": [
+      "El viento puede volver a rugir",
+      "Empieza la escuela",
+      "Es hora de comer"
+     ]
+    },
+    "de": {
+     "q": "Warum muss das Kind am Ende nach Hause gehen?",
+     "choices": [
+      "Der Wind könnte wieder brausen",
+      "Die Schule fängt an",
+      "Es gibt Essen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

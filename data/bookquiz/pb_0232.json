@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What does the friend do when the narrator is happy?", "choices": ["laughs", "cries", "plays", "sleeps"], "answer": 2, "explain": "The friend is always with the narrator and shares their emotions."}, {"type": "mc", "q": "What do the narrator and their friend do all day long?", "choices": ["eat ice cream", "watch TV", "play", "read books"], "answer": 2, "explain": "The story mentions they play until they are tired."}, {"type": "mc", "q": "What happens when the narrator is in their dream?", "choices": ["they fall asleep", "they have nightmares", "they are sad", "they play with the friend"], "answer": 3, "explain": "The friend is mentioned to be in the narrator's dream."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where does the child see the friend?",
+   "choices": [
+    "At the market",
+    "In the mirror",
+    "At school"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Où l'enfant voit-il son amie ?",
+     "choices": [
+      "Au marché",
+      "Dans le miroir",
+      "À l'école"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde ve la niña a su amiga?",
+     "choices": [
+      "En el mercado",
+      "En el espejo",
+      "En la escuela"
+     ]
+    },
+    "de": {
+     "q": "Wo sieht das Kind die Freundin?",
+     "choices": [
+      "Auf dem Markt",
+      "Im Spiegel",
+      "In der Schule"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How does the friend feel when the child is sad?",
+   "choices": [
+    "Angry",
+    "Happy",
+    "Sad too"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Comment se sent l'amie quand l'enfant est triste ?",
+     "choices": [
+      "Fâchée",
+      "Contente",
+      "Triste aussi"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo se siente la amiga cuando la niña está triste?",
+     "choices": [
+      "Enojada",
+      "Contenta",
+      "También triste"
+     ]
+    },
+    "de": {
+     "q": "Wie fühlt sich die Freundin, wenn das Kind traurig ist?",
+     "choices": [
+      "Wütend",
+      "Fröhlich",
+      "Auch traurig"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is the best friend really?",
+   "choices": [
+    "The child's own reflection",
+    "A sister",
+    "A cat"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est vraiment la meilleure amie ?",
+     "choices": [
+      "Le reflet de l'enfant",
+      "Une sœur",
+      "Un chat"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es en realidad la mejor amiga?",
+     "choices": [
+      "El reflejo de la niña",
+      "Una hermana",
+      "Un gato"
+     ]
+    },
+    "de": {
+     "q": "Wer ist die beste Freundin wirklich?",
+     "choices": [
+      "Das Spiegelbild des Kindes",
+      "Eine Schwester",
+      "Eine Katze"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

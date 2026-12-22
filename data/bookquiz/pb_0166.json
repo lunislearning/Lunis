@@ -1,1 +1,114 @@
-{"questions": [{"type": "mc", "q": "What kind of bird is the bulbul?", "choices": ["sunbird", "bulbul", "flamingo", "vulture"], "answer": 1, "explain": "The bulbul is described as a bulbul in the list of birds."}, {"type": "mc", "q": "Which bird likes to eat seeds and insects?", "choices": ["bulbul", "sunbird", "flamingo", "vulture"], "answer": 0, "explain": "Bulbuls are described as eating seeds and insects in the story."}, {"type": "mc", "q": "What bird flies the highest?", "choices": ["flamingo", "vulture", "sunbird", "bulbul"], "answer": 1, "explain": "Vultures are known to fly at very high altitudes."}], "count": 3}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Which birds come first in the book?",
+   "choices": [
+    "Flamingoes",
+    "Sparrows",
+    "Hornbills"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quels oiseaux viennent en premier dans le livre ?",
+     "choices": [
+      "Les flamants",
+      "Les moineaux",
+      "Les calaos"
+     ]
+    },
+    "es": {
+     "q": "¿Qué aves salen primero en el libro?",
+     "choices": [
+      "Los flamencos",
+      "Los gorriones",
+      "Los cálaos"
+     ]
+    },
+    "de": {
+     "q": "Welche Vögel kommen im Buch zuerst?",
+     "choices": [
+      "Flamingos",
+      "Spatzen",
+      "Nashornvögel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which bird comes last in the book?",
+   "choices": [
+    "The vulture",
+    "The sparrow",
+    "The sunbird"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel oiseau vient en dernier dans le livre ?",
+     "choices": [
+      "Le vautour",
+      "Le moineau",
+      "Le souimanga"
+     ]
+    },
+    "es": {
+     "q": "¿Qué ave sale al final del libro?",
+     "choices": [
+      "El buitre",
+      "El gorrión",
+      "El suimanga"
+     ]
+    },
+    "de": {
+     "q": "Welcher Vogel kommt im Buch zuletzt?",
+     "choices": [
+      "Der Geier",
+      "Der Spatz",
+      "Der Nektarvogel"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which bird is not in the book?",
+   "choices": [
+    "The penguin",
+    "The weaver bird",
+    "The bulbul"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel oiseau n'est pas dans le livre ?",
+     "choices": [
+      "Le pingouin",
+      "Le tisserin",
+      "Le bulbul"
+     ]
+    },
+    "es": {
+     "q": "¿Qué ave no está en el libro?",
+     "choices": [
+      "El pingüino",
+      "El tejedor",
+      "El bulbul"
+     ]
+    },
+    "de": {
+     "q": "Welcher Vogel kommt nicht im Buch vor?",
+     "choices": [
+      "Der Pinguin",
+      "Der Webervogel",
+      "Der Bülbül"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 3,
+ "by": "hand"
+}

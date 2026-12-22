@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Where do the invaders come from?",
+   "choices": [
+    "Mars",
+    "The Moon",
+    "The sea"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "D'où viennent les envahisseurs ?",
+     "choices": [
+      "De Mars",
+      "De la Lune",
+      "De la mer"
+     ]
+    },
+    "es": {
+     "q": "¿De dónde vienen los invasores?",
+     "choices": [
+      "De Marte",
+      "De la Luna",
+      "Del mar"
+     ]
+    },
+    "de": {
+     "q": "Woher kommen die Angreifer?",
+     "choices": [
+      "Vom Mars",
+      "Vom Mond",
+      "Aus dem Meer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do they arrive in?",
+   "choices": [
+    "Metal cylinders",
+    "Ships",
+    "Balloons"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Dans quoi arrivent-ils ?",
+     "choices": [
+      "Des cylindres de métal",
+      "Des bateaux",
+      "Des ballons"
+     ]
+    },
+    "es": {
+     "q": "¿En qué llegan?",
+     "choices": [
+      "En cilindros de metal",
+      "En barcos",
+      "En globos"
+     ]
+    },
+    "de": {
+     "q": "Worin kommen sie an?",
+     "choices": [
+      "In Metallzylindern",
+      "In Schiffen",
+      "In Ballons"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "How many legs do their fighting machines have?",
+   "choices": [
+    "2",
+    "3",
+    "8"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Combien de jambes ont leurs machines de combat ?",
+     "choices": [
+      "2",
+      "3",
+      "8"
+     ]
+    },
+    "es": {
+     "q": "¿Cuántas patas tienen sus máquinas de guerra?",
+     "choices": [
+      "2",
+      "3",
+      "8"
+     ]
+    },
+    "de": {
+     "q": "Wie viele Beine haben ihre Kampfmaschinen?",
+     "choices": [
+      "2",
+      "3",
+      "8"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which weapon sets things on fire?",
+   "choices": [
+    "The Heat-Ray",
+    "A cannon",
+    "The Black Smoke"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quelle arme met le feu ?",
+     "choices": [
+      "Le Rayon Ardent",
+      "Un canon",
+      "La Fumée Noire"
+     ]
+    },
+    "es": {
+     "q": "¿Qué arma prende fuego a las cosas?",
+     "choices": [
+      "El Rayo de Calor",
+      "Un cañón",
+      "El Humo Negro"
+     ]
+    },
+    "de": {
+     "q": "Welche Waffe setzt alles in Brand?",
+     "choices": [
+      "Der Hitzestrahl",
+      "Eine Kanone",
+      "Der Schwarze Rauch"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What finally kills the invaders?",
+   "choices": [
+    "Tiny germs",
+    "The army",
+    "The cold"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce qui tue finalement les envahisseurs ?",
+     "choices": [
+      "De minuscules microbes",
+      "L'armée",
+      "Le froid"
+     ]
+    },
+    "es": {
+     "q": "¿Qué mata al final a los invasores?",
+     "choices": [
+      "Microbios diminutos",
+      "El ejército",
+      "El frío"
+     ]
+    },
+    "de": {
+     "q": "Was tötet die Angreifer am Ende?",
+     "choices": [
+      "Winzige Bakterien",
+      "Die Armee",
+      "Die Kälte"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

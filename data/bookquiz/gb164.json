@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "Which group of people were most curious about the mysterious creature?", "choices": ["merchants", "naval officers", "all the people mentioned"], "answer": 2, "explain": "All the mentioned groups were interested in the creature."}, {"type": "mc", "q": "What was the creature described as being larger than?", "choices": ["a whale", "a ship", "a log book"], "answer": 0, "explain": "The creature was larger than a whale."}, {"type": "mc", "q": "How did the creature move compared to a whale?", "choices": ["slowly", "as fast as a ship", "much faster"], "answer": 2, "explain": "The creature was infinitely more rapid than a whale."}, {"type": "mc", "q": "What was the object observed in the sea?", "choices": ["whale", "ship", "monster"], "answer": 2, "explain": "The object was described as being infinitely larger and more rapid than a whale."}, {"type": "mc", "q": "How did the object look in the night?", "choices": ["shiny", "dark", "phosphorescent"], "answer": 2, "explain": "The object was described as occasionally phosphorescent, which means it could glow in the night."}, {"type": "mc", "q": "Which of the following statements is true about the object?", "choices": ["it was a cetacean", "it was a mile in width", "it was larger than any known whale"], "answer": 2, "explain": "The object was described as infinitely larger than known cetaceans."}], "count": 6}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What do people first think the Nautilus is?",
+   "choices": [
+    "A plane",
+    "An island",
+    "A sea monster"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Au début, que croit-on que le Nautilus est ?",
+     "choices": [
+      "Un avion",
+      "Une île",
+      "Un monstre marin"
+     ]
+    },
+    "es": {
+     "q": "Al principio, ¿qué cree la gente que es el Nautilus?",
+     "choices": [
+      "Un avión",
+      "Una isla",
+      "Un monstruo marino"
+     ]
+    },
+    "de": {
+     "q": "Wofür halten die Leute die Nautilus zuerst?",
+     "choices": [
+      "Für ein Flugzeug",
+      "Für eine Insel",
+      "Für ein Seeungeheuer"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is the Nautilus really?",
+   "choices": [
+    "A castle",
+    "A whale",
+    "A submarine"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que le Nautilus en réalité ?",
+     "choices": [
+      "Un château",
+      "Une baleine",
+      "Un sous-marin"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es en realidad el Nautilus?",
+     "choices": [
+      "Un castillo",
+      "Una ballena",
+      "Un submarino"
+     ]
+    },
+    "de": {
+     "q": "Was ist die Nautilus wirklich?",
+     "choices": [
+      "Ein Schloss",
+      "Ein Wal",
+      "Ein U-Boot"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is the captain of the Nautilus?",
+   "choices": [
+    "Conseil",
+    "Nemo",
+    "Ned Land"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qui est le capitaine du Nautilus ?",
+     "choices": [
+      "Conseil",
+      "Nemo",
+      "Ned Land"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es el capitán del Nautilus?",
+     "choices": [
+      "Conseil",
+      "Nemo",
+      "Ned Land"
+     ]
+    },
+    "de": {
+     "q": "Wer ist der Kapitän der Nautilus?",
+     "choices": [
+      "Conseil",
+      "Nemo",
+      "Ned Land"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What is Ned Land's job?",
+   "choices": [
+    "Harpooner",
+    "Doctor",
+    "Cook"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel est le métier de Ned Land ?",
+     "choices": [
+      "Harponneur",
+      "Médecin",
+      "Cuisinier"
+     ]
+    },
+    "es": {
+     "q": "¿Cuál es el trabajo de Ned Land?",
+     "choices": [
+      "Arponero",
+      "Médico",
+      "Cocinero"
+     ]
+    },
+    "de": {
+     "q": "Was ist Ned Lands Beruf?",
+     "choices": [
+      "Harpunier",
+      "Arzt",
+      "Koch"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Ned Land want most?",
+   "choices": [
+    "To find gold",
+    "To become captain",
+    "To escape"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Que veut Ned Land par-dessus tout ?",
+     "choices": [
+      "Trouver de l'or",
+      "Devenir capitaine",
+      "S'échapper"
+     ]
+    },
+    "es": {
+     "q": "¿Qué quiere Ned Land más que nada?",
+     "choices": [
+      "Encontrar oro",
+      "Ser capitán",
+      "Escapar"
+     ]
+    },
+    "de": {
+     "q": "Was will Ned Land am meisten?",
+     "choices": [
+      "Gold finden",
+      "Kapitän werden",
+      "Fliehen"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

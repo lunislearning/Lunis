@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What do the children find in the gravel-pit?",
+   "choices": [
+    "A dragon",
+    "A sand-fairy",
+    "A treasure chest"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que trouvent les enfants dans la carrière ?",
+     "choices": [
+      "Un dragon",
+      "Une fée des sables",
+      "Un coffre au trésor"
+     ]
+    },
+    "es": {
+     "q": "¿Qué encuentran los niños en la cantera?",
+     "choices": [
+      "Un dragón",
+      "Un duende de arena",
+      "Un cofre del tesoro"
+     ]
+    },
+    "de": {
+     "q": "Was finden die Kinder in der Kiesgrube?",
+     "choices": [
+      "Einen Drachen",
+      "Einen Sandelf",
+      "Eine Schatztruhe"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What can the Psammead do?",
+   "choices": [
+    "Grant wishes",
+    "Read minds",
+    "Breathe fire"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Que peut faire le Psammead ?",
+     "choices": [
+      "Exaucer des vœux",
+      "Lire dans les pensées",
+      "Cracher du feu"
+     ]
+    },
+    "es": {
+     "q": "¿Qué puede hacer el Psammead?",
+     "choices": [
+      "Conceder deseos",
+      "Leer la mente",
+      "Echar fuego"
+     ]
+    },
+    "de": {
+     "q": "Was kann der Psammead?",
+     "choices": [
+      "Wünsche erfüllen",
+      "Gedanken lesen",
+      "Feuer speien"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "When do the wishes end?",
+   "choices": [
+    "At sunset",
+    "At noon",
+    "After a year"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quand les vœux prennent-ils fin ?",
+     "choices": [
+      "Au coucher du soleil",
+      "À midi",
+      "Après un an"
+     ]
+    },
+    "es": {
+     "q": "¿Cuándo terminan los deseos?",
+     "choices": [
+      "Al ponerse el sol",
+      "Al mediodía",
+      "Después de un año"
+     ]
+    },
+    "de": {
+     "q": "Wann hören die Wünsche auf?",
+     "choices": [
+      "Bei Sonnenuntergang",
+      "Am Mittag",
+      "Nach einem Jahr"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What do the children call their baby brother?",
+   "choices": [
+    "The Bear",
+    "The Lamb",
+    "The Mouse"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Comment les enfants appellent-ils leur petit frère ?",
+     "choices": [
+      "L'Ours",
+      "L'Agneau",
+      "La Souris"
+     ]
+    },
+    "es": {
+     "q": "¿Cómo llaman los niños a su hermanito?",
+     "choices": [
+      "El Osito",
+      "El Corderito",
+      "El Ratón"
+     ]
+    },
+    "de": {
+     "q": "Wie nennen die Kinder ihren kleinen Bruder?",
+     "choices": [
+      "Der Bär",
+      "Das Lamm",
+      "Die Maus"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Where are the children stuck when their wings disappear?",
+   "choices": [
+    "On a church tower",
+    "On an island",
+    "In a tree"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Où les enfants sont-ils coincés quand leurs ailes disparaissent ?",
+     "choices": [
+      "Sur la tour d'une église",
+      "Sur une île",
+      "Dans un arbre"
+     ]
+    },
+    "es": {
+     "q": "¿Dónde se quedan atrapados los niños cuando desaparecen sus alas?",
+     "choices": [
+      "En la torre de una iglesia",
+      "En una isla",
+      "En un árbol"
+     ]
+    },
+    "de": {
+     "q": "Wo sitzen die Kinder fest, als ihre Flügel verschwinden?",
+     "choices": [
+      "Auf einem Kirchturm",
+      "Auf einer Insel",
+      "Auf einem Baum"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

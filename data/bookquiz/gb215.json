@@ -1,0 +1,186 @@
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is Buck?",
+   "choices": [
+    "A horse",
+    "A dog",
+    "A bear"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que Buck ?",
+     "choices": [
+      "Un cheval",
+      "Un chien",
+      "Un ours"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es Buck?",
+     "choices": [
+      "Un caballo",
+      "Un perro",
+      "Un oso"
+     ]
+    },
+    "de": {
+     "q": "Was ist Buck?",
+     "choices": [
+      "Ein Pferd",
+      "Ein Hund",
+      "Ein Bär"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What work must Buck do in the north?",
+   "choices": [
+    "Pull a sled",
+    "Guard sheep",
+    "Catch fish"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Quel travail Buck doit-il faire dans le Nord ?",
+     "choices": [
+      "Tirer un traîneau",
+      "Garder des moutons",
+      "Attraper des poissons"
+     ]
+    },
+    "es": {
+     "q": "¿Qué trabajo debe hacer Buck en el norte?",
+     "choices": [
+      "Tirar de un trineo",
+      "Cuidar ovejas",
+      "Atrapar peces"
+     ]
+    },
+    "de": {
+     "q": "Welche Arbeit muss Buck im Norden tun?",
+     "choices": [
+      "Einen Schlitten ziehen",
+      "Schafe hüten",
+      "Fische fangen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who is Buck's enemy in the team?",
+   "choices": [
+    "Spitz",
+    "Curly",
+    "Dave"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui est l'ennemi de Buck dans l'équipe ?",
+     "choices": [
+      "Spitz",
+      "Curly",
+      "Dave"
+     ]
+    },
+    "es": {
+     "q": "¿Quién es el enemigo de Buck en el equipo?",
+     "choices": [
+      "Spitz",
+      "Curly",
+      "Dave"
+     ]
+    },
+    "de": {
+     "q": "Wer ist Bucks Feind im Gespann?",
+     "choices": [
+      "Spitz",
+      "Curly",
+      "Dave"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Which man does Buck love most?",
+   "choices": [
+    "François",
+    "John Thornton",
+    "Hal"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Quel homme Buck aime-t-il le plus ?",
+     "choices": [
+      "François",
+      "John Thornton",
+      "Hal"
+     ]
+    },
+    "es": {
+     "q": "¿A qué hombre quiere más Buck?",
+     "choices": [
+      "François",
+      "John Thornton",
+      "Hal"
+     ]
+    },
+    "de": {
+     "q": "Welchen Menschen liebt Buck am meisten?",
+     "choices": [
+      "François",
+      "John Thornton",
+      "Hal"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "Who does Buck join at the end?",
+   "choices": [
+    "The wolves",
+    "The bears",
+    "A circus"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qui Buck rejoint-il à la fin ?",
+     "choices": [
+      "Les loups",
+      "Les ours",
+      "Un cirque"
+     ]
+    },
+    "es": {
+     "q": "¿A quiénes se une Buck al final?",
+     "choices": [
+      "A los lobos",
+      "A los osos",
+      "A un circo"
+     ]
+    },
+    "de": {
+     "q": "Wem schließt sich Buck am Ende an?",
+     "choices": [
+      "Den Wölfen",
+      "Den Bären",
+      "Einem Zirkus"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

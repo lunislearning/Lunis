@@ -1,1 +1,186 @@
-{"questions": [{"type": "mc", "q": "What does the supercow do by day?", "choices": ["kicking a ball", "flying a kite", "both", "sleeping"], "answer": 2, "explain": "Cow performs both activities by day."}, {"type": "mc", "q": "What does the supercow do by night?", "choices": ["saving lives", "fighting crime", "both", "reading"], "answer": 2, "explain": "Cow performs both activities by night."}, {"type": "mc", "q": "What does the supercow do when someone makes a wish?", "choices": ["fly away", "save lives", "fight crime", "visit someone"], "answer": 3, "explain": "Cow might come to visit you too when someone makes a wish."}, {"type": "mc", "q": "What does Supercow do by night?", "choices": ["Saving lives", "Flying a kite", "Fighting crime"], "answer": 0, "explain": "Supercow performs these actions at night."}, {"type": "mc", "q": "What does Supercow do by day?", "choices": ["Kicking a ball", "Flying a kite", "Saving lives"], "answer": 0, "explain": "Supercow performs these actions by day."}], "count": 5}
+{
+ "questions": [
+  {
+   "type": "mc",
+   "q": "What is Cow by day?",
+   "choices": [
+    "An ordinary cow",
+    "A supercow",
+    "A teacher"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Qu'est-ce que la vache pendant la journée ?",
+     "choices": [
+      "Une vache ordinaire",
+      "Une super vache",
+      "Une maîtresse"
+     ]
+    },
+    "es": {
+     "q": "¿Qué es la vaca durante el día?",
+     "choices": [
+      "Una vaca normal",
+      "Una supervaca",
+      "Una maestra"
+     ]
+    },
+    "de": {
+     "q": "Was ist die Kuh am Tag?",
+     "choices": [
+      "Eine ganz normale Kuh",
+      "Eine Superkuh",
+      "Eine Lehrerin"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Cow fly?",
+   "choices": [
+    "A balloon",
+    "A plane",
+    "A kite"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Avec quoi la vache joue-t-elle dans le vent ?",
+     "choices": [
+      "Un ballon",
+      "Un avion",
+      "Un cerf-volant"
+     ]
+    },
+    "es": {
+     "q": "¿Qué hace volar la vaca?",
+     "choices": [
+      "Un globo",
+      "Un avión",
+      "Una cometa"
+     ]
+    },
+    "de": {
+     "q": "Was lässt die Kuh steigen?",
+     "choices": [
+      "Einen Ballon",
+      "Ein Flugzeug",
+      "Einen Drachen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "When is Cow a supercow?",
+   "choices": [
+    "In the morning",
+    "On Mondays",
+    "By night"
+   ],
+   "answer": 2,
+   "tr": {
+    "fr": {
+     "q": "Quand la vache est-elle une super vache ?",
+     "choices": [
+      "Le matin",
+      "Le lundi",
+      "La nuit"
+     ]
+    },
+    "es": {
+     "q": "¿Cuándo es una supervaca?",
+     "choices": [
+      "Por la mañana",
+      "Los lunes",
+      "De noche"
+     ]
+    },
+    "de": {
+     "q": "Wann ist die Kuh eine Superkuh?",
+     "choices": [
+      "Am Morgen",
+      "Am Montag",
+      "In der Nacht"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What does Supercow fight?",
+   "choices": [
+    "Crime",
+    "Fire",
+    "Dragons"
+   ],
+   "answer": 0,
+   "tr": {
+    "fr": {
+     "q": "Contre quoi la super vache se bat-elle ?",
+     "choices": [
+      "Le crime",
+      "Le feu",
+      "Les dragons"
+     ]
+    },
+    "es": {
+     "q": "¿Contra qué lucha la supervaca?",
+     "choices": [
+      "El crimen",
+      "El fuego",
+      "Los dragones"
+     ]
+    },
+    "de": {
+     "q": "Wogegen kämpft die Superkuh?",
+     "choices": [
+      "Gegen Verbrechen",
+      "Gegen Feuer",
+      "Gegen Drachen"
+     ]
+    }
+   }
+  },
+  {
+   "type": "mc",
+   "q": "What should you do if you want Cow to visit you?",
+   "choices": [
+    "Shout very loudly",
+    "Close your eyes and make a wish",
+    "Write a letter"
+   ],
+   "answer": 1,
+   "tr": {
+    "fr": {
+     "q": "Que faut-il faire pour que la vache vienne te voir ?",
+     "choices": [
+      "Crier très fort",
+      "Fermer les yeux et faire un vœu",
+      "Écrire une lettre"
+     ]
+    },
+    "es": {
+     "q": "¿Qué debes hacer para que la vaca te visite?",
+     "choices": [
+      "Gritar muy fuerte",
+      "Cerrar los ojos y pedir un deseo",
+      "Escribir una carta"
+     ]
+    },
+    "de": {
+     "q": "Was sollst du tun, damit die Kuh dich besucht?",
+     "choices": [
+      "Ganz laut rufen",
+      "Die Augen schließen und dir etwas wünschen",
+      "Einen Brief schreiben"
+     ]
+    }
+   }
+  }
+ ],
+ "count": 5,
+ "by": "hand"
+}

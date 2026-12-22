@@ -16,11 +16,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lunis</title>
-<link rel="stylesheet" href="/static/style.css?v=70">
+<link rel="stylesheet" href="/static/style.css?v=190">
 </head>
 <body>
 <header id="topbar">
-  <button id="backBtn" class="iconbtn hidden" aria-label="Back">
+  <button id="backBtn" class="iconbtn hidden" aria-label="Back" data-i18n-aria="aria_back">
     <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="brand" id="brandHome">
@@ -33,7 +33,7 @@
   <span id="topbarDivider" class="topbar-divider hidden"></span>
   <span id="topbarTeacherLabel" class="topbar-teacher-label hidden" data-i18n="dash_title_topbar">Teacher dashboard</span>
   <div class="spacer"></div>
-  <button id="testBell" class="test-bell hidden" aria-label="You have a new test" title="You have a new test!">
+  <button id="testBell" class="test-bell hidden" aria-label="You have a new test" data-i18n-aria="test_have" title="You have a new test!">
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a6 6 0 0 0-6 6c0 4-1.5 6-3 7h18c-1.5-1-3-3-3-7a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <span class="bell-dot"></span>
   </button>
@@ -45,7 +45,7 @@
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 14 18 8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10.3 19a2 2 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       <span id="notifCount" class="notif-count hidden"></span>
     </button>
-    <div id="notifPanel" class="notif-panel hidden" role="dialog" aria-label="Notifications">
+    <div id="notifPanel" class="notif-panel hidden" role="dialog" aria-label="Notifications" data-i18n-aria="notifications">
       <div class="notif-head">
         <span class="notif-head-t" data-i18n="notifications">Notifications</span>
         <button id="notifMarkAll" class="notif-markall" data-i18n="mark_all_read">Mark all read</button>
@@ -54,6 +54,8 @@
     </div>
   </div>
   <div id="profileWrap" class="profile-wrap hidden">
+    <!-- gold stars earned; tapping opens Awards (the same page as the menu item) -->
+    <button id="starChip" class="star-chip" type="button" aria-label="My awards" data-i18n-aria="view_rewards"><span class="star-chip-ic" aria-hidden="true"></span><span id="starChipN" class="star-chip-n">0</span></button>
     <button id="profileBtn" class="profile-btn" aria-haspopup="true">
       <span id="profStar" class="prof-star">⭐</span>
       <span id="profName" class="prof-name"></span>
@@ -171,6 +173,11 @@
         <input id="signupPw" class="field" type="password" autocomplete="new-password">
         <label class="lbl" data-i18n="language_lbl">Language</label>
         <select id="signupLang" class="field"></select>
+        <div id="signupCodeBox" class="hidden">
+          <label class="lbl" for="signupCode" data-i18n="teacher_code_lbl">Teacher invite code</label>
+          <input id="signupCode" class="field" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em">
+          <p class="signup-hint" data-i18n="teacher_code_hint">Ask a teacher who already uses Lunis to make one for you (Class tab).</p>
+        </div>
         <div id="signupErr" class="login-err hidden"></div>
         <button id="signupBtn" class="btn primary continue-btn" data-i18n="signup_btn">Create Account</button>
       </div>
@@ -212,81 +219,131 @@
     </div>
   </section>
 
-  <!-- STUDENT HOME (personalized) -->
+  <!-- STUDENT HOME (personalized): the math "path of lights" -->
   <section id="home" class="screen hidden">
-    <div class="home-wrap">
+    <div class="home-wrap path-home">
       <div class="home-hero">
         <p id="homeEyebrow" class="home-eyebrow"></p>
         <h1 id="homeHeading" class="home-heading"></h1>
       </div>
-      <div id="nextStep" class="nextstep hidden"></div>
-      <div id="todoSection" class="home-section hidden">
-        <h3 class="home-lbl" data-i18n="todo_list_title">My To-Do List</h3>
-        <div id="todoList" class="todo-list"></div>
-      </div>
-      <div class="home-section">
-        <h3 class="home-lbl" data-i18n="explore_title">Explore</h3>
-        <div class="explore-grid">
-          <button id="browseBtn" class="explore-card">
-            <span class="ec-top">
-              <span class="icon-badge sq tint-navy"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor"/></svg></span>
-              <span class="ec-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-            <span class="ec-title" data-i18n="browse">Browse lessons by grade</span>
-            <span class="ec-sub" data-i18n="browse_sub">Find lessons for any grade level</span>
-          </button>
-          <button id="helperBtn" class="explore-card gold">
-            <span class="ec-top">
-              <span class="icon-badge sq tint-gold"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4h16v11H8l-4 4z" fill="currentColor"/></svg></span>
-              <span class="ec-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-            <span class="ec-title"><span data-i18n="math_helper">Math Helper</span><span class="ec-tag" data-i18n="ai_badge">AI</span></span>
-            <span class="ec-sub" data-i18n="math_helper_sub">Ask me about math</span>
-          </button>
-          <button id="achBtn" class="explore-card ach">
-            <span class="ec-top">
-              <span class="icon-badge sq tint-cream"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17.8 5.9 20.6l1.5-6.7L2.3 8.9l6.8-.6z" fill="currentColor"/></svg></span>
-              <span class="ec-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-            <span class="ec-title" data-i18n="ach_btn">My Achievement Box</span>
-            <span class="ec-sub" data-i18n="ach_btn_sub">See the badges you've earned</span>
-          </button>
-        </div>
-      </div>
-      <div class="card code-card">
-        <div class="code-row">
-          <input id="code" class="field" style="text-transform:uppercase" data-i18n-ph="signin_code" placeholder="Lesson code" autocomplete="off">
-          <button id="startBtn" class="btn accent" data-i18n="start">Start</button>
-        </div>
+      <div id="pathGuide" class="ff-slot" aria-live="polite"></div>
+      <div class="path-layout">
+        <section class="path-main" aria-labelledby="pathTitle">
+          <div class="path-banner">
+            <p id="pathEyebrow" class="path-eyebrow"></p>
+            <h2 id="pathTitle" class="path-title"></h2>
+            <div class="path-progress">
+              <span id="pathPips" class="path-pips" aria-hidden="true"></span>
+              <span id="pathCount" class="path-count"></span>
+            </div>
+          </div>
+          <ol id="pathList" class="path-list"></ol>
+          <button id="pathNext" class="path-next hidden" type="button"></button>
+          <div id="nextStep" class="nextstep hidden"></div>
+        </section>
+
+        <aside class="path-side" aria-label="More" data-i18n-aria="aria_more">
+          <div id="todoSection" class="side-sec hidden">
+            <h3 class="side-title" data-i18n="todo_list_title">My To-Do List</h3>
+            <div id="todoList" class="todo-list"></div>
+          </div>
+          <div id="pathTests" class="side-sec hidden">
+            <h3 class="side-title" data-i18n="path_from_teacher">From your teacher</h3>
+            <div id="pathTestList" class="side-links"></div>
+          </div>
+          <div class="side-sec explore-sec">
+            <h3 class="side-title" data-i18n="explore_title">Explore</h3>
+            <div class="side-links">
+              <button id="browseBtn" class="side-link" type="button">
+                <span class="side-ic ic-terra"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/></svg></span>
+                <span class="side-link-main"><span class="side-link-t" data-i18n="browse">Browse lessons by grade</span>
+                <span class="side-link-s" data-i18n="browse_sub">Find lessons for any grade level</span></span>
+                <svg class="side-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="helperBtn" class="side-link" type="button">
+                <span class="side-ic ic-sage"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h-1A.5.5 0 0 1 4 15.5z" fill="currentColor"/><circle cx="9" cy="9.5" r="1.4" fill="#fff"/><circle cx="15" cy="9.5" r="1.4" fill="#fff"/></svg></span>
+                <span class="side-link-main"><span class="side-link-t"><span data-i18n="math_helper">Math Helper</span> <span class="ec-tag" data-i18n="ai_badge">AI</span></span>
+                <span class="side-link-s" data-i18n="math_helper_sub">Ask me about math</span></span>
+                <svg class="side-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="achBtn" class="side-link" type="button">
+                <span class="side-ic ic-gold"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></span>
+                <span class="side-link-main"><span class="side-link-t" data-i18n="ach_btn">My Achievement Box</span>
+                <span class="side-link-s" data-i18n="ach_btn_sub">See the badges you've earned</span></span>
+                <svg class="side-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="side-sec code-sec">
+            <button id="browseLink" class="path-browse" type="button"><span data-i18n="browse">Browse lessons by grade</span> <span aria-hidden="true">&rarr;</span></button>
+            <label id="codeLbl" class="side-title" for="code" data-i18n="path_code_label">Have a lesson code?</label>
+            <div class="code-row">
+              <input id="code" class="field" style="text-transform:uppercase" placeholder="ABC123" aria-labelledby="codeLbl" autocomplete="off">
+              <button id="startBtn" class="btn primary" data-i18n="start">Start</button>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
   <!-- ACHIEVEMENT BOX / PROFILE (scoped: math / reading / about-me) -->
   <section id="achievements" class="screen hidden">
-    <h2 id="achTitle" class="screen-title" data-i18n="ach_title">My Achievement Box</h2>
-    <div class="profile-grid">
-      <div class="profile-col-main">
-        <div class="card profile-card">
-          <h3 class="profile-card-h" data-i18n="ach_showcase">Showcase</h3>
+    <!-- awards: a navy hero with Luni, the star count and the showcase gems, then
+         raised stat chips, then every award as a medal card -->
+    <div class="ach-hero">
+      <div id="achLuni" class="ff ach-luni" aria-hidden="true"></div>
+      <div class="ach-hero-main">
+        <h2 id="achTitle" class="ach-hero-title" data-i18n="ach_title">My Achievement Box</h2>
+        <p class="ach-hero-count"><span id="achStarNum" class="ach-hero-n">0</span> <span id="achStarLbl">gold stars</span></p>
+        <div id="achRank" class="ach-rank"></div>
+        <div class="ach-show">
+          <span class="ach-show-l" data-i18n="ach_showcase">Showcase</span>
           <div id="achShowcase" class="showcase-row"></div>
         </div>
-        <div class="card profile-card">
-          <h3 class="profile-card-h" data-i18n="ach_all_awards">All My Awards</h3>
-          <div id="achGrid" class="ach-grid"></div>
-          <p id="achEmpty" class="muted-note hidden" data-i18n="ach_empty">Finish a video or pass a quiz to earn your first star!</p>
-        </div>
       </div>
-      <div class="profile-col-side">
-        <div class="card profile-card">
-          <h3 class="profile-card-h" data-i18n="ach_badge_counts">Badge Counts</h3>
-          <div id="achStats" class="ach-stats"></div>
-        </div>
-      </div>
+    </div>
+    <div id="achGames" class="ach-games"></div>
+    <div id="achStats" class="ach-stats"></div>
+    <div id="achGoals" class="ach-goals"></div>
+    <div class="ach-all">
+      <h3 class="ach-all-h" data-i18n="ach_all_awards">All My Awards</h3>
+      <div id="achGrid" class="ach-grid"></div>
+      <div id="achEmptyFF" class="ff ff-empty hidden" aria-hidden="true"></div>
+      <p id="achEmpty" class="muted-note hidden" data-i18n="ach_empty">Finish a video or pass a quiz to earn your first star!</p>
     </div>
   </section>
 
   <!-- ASSIGNED TEST (student takes a teacher-built test) -->
+  <!-- GAMES HUB (from the subjects screen) -->
+  <section id="games" class="screen hidden">
+    <div class="gh-head">
+      <h2 class="gh-title" data-i18n="games_title">My games</h2>
+      <div class="gh-tokens" id="ghTokens"><span class="gh-coin" aria-hidden="true"></span><b id="ghPlays">0</b><span data-i18n="gh_plays">plays</span></div>
+    </div>
+    <p id="gamesInfo" class="gh-info"></p>
+    <div id="gamesHub" class="gh-grid"></div>
+    <div id="ghEarn" class="gh-earn"></div>
+  </section>
+
+  <!-- MINI GAMES (unlocked by rank, opened from Awards or the games hub) -->
+  <section id="game" class="screen hidden">
+    <div class="game-head">
+      <h2 id="gameTitle" class="screen-title"></h2>
+      <div class="game-score"><span id="gameScore" class="game-score-n">0</span><span id="gameBest" class="game-best"></span></div>
+    </div>
+    <div id="gameStage" class="game-stage">
+      <canvas id="gameCanvas" width="360" height="480"></canvas>
+      <div id="gameOver" class="game-over hidden"></div>
+    </div>
+    <div id="gamePad" class="game-pad hidden" aria-hidden="true">
+      <button data-dir="ArrowUp" class="gp-up" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button data-dir="ArrowLeft" class="gp-left" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button data-dir="ArrowDown" class="gp-down" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button data-dir="ArrowRight" class="gp-right" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
   <section id="test" class="screen hidden">
     <h2 id="testHeading" class="screen-title">Your Test</h2>
     <p class="helper-sub" data-i18n="test_sub">Answer every question, then send it to your teacher.</p>
@@ -305,43 +362,38 @@
         <h1 class="home-heading" id="subjHi">Hi!</h1>
         <p class="home-eyebrow-sub" data-i18n="subj_q">What do you want to do today?</p>
       </div>
-      <div class="subject-row">
-        <button id="subjMath" class="subject-tile math">
-          <span class="subj-deco subj-deco-math" aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="14" y="60" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60 96 L74 74 L88 96 Z" fill="none" stroke="currentColor" stroke-width="2"/><text x="88" y="42" font-size="34" fill="currentColor" font-family="inherit">7</text><path d="M46 30v14M39 37h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <span class="subj-tile-top">
-            <span class="subj-tile-ic"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="12.3" r="1" fill="currentColor"/><circle cx="12" cy="12.3" r="1" fill="currentColor"/><circle cx="15.5" cy="12.3" r="1" fill="currentColor"/><circle cx="8.5" cy="16.3" r="1" fill="currentColor"/><circle cx="12" cy="16.3" r="1" fill="currentColor"/><circle cx="15.5" cy="16.3" r="1" fill="currentColor"/></svg></span>
-          </span>
-          <span class="subj-tile-text">
-            <span class="subj-tile-title" data-i18n="subj_math">Math</span>
-            <span class="subj-tile-sub" data-i18n="subj_math_sub">Watch lessons &amp; take quizzes</span>
-          </span>
+      <div id="subjGuide" class="ff-slot"></div>
+      <div id="subjNews"></div>
+      <!-- where the child stands: rank with progress, stars, game plays -->
+      <div class="home-stats">
+        <button id="homeRank" class="hs-rank" type="button"></button>
+        <div id="homeWeek" class="hs-week"></div>
+      </div>
+      <!-- Luni's night sky: the four places to go are stars on one dotted trail -->
+      <div class="sky" id="sky">
+        <svg class="sky-trail" aria-hidden="true"><path id="skyTrail"/></svg>
+        <button id="subjMath" class="sky-node n-math" type="button">
+          <span class="sky-orb"><span class="sky-ic"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="8" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.5" cy="12.3" r="1" fill="currentColor"/><circle cx="12" cy="12.3" r="1" fill="currentColor"/><circle cx="15.5" cy="12.3" r="1" fill="currentColor"/><circle cx="8.5" cy="16.3" r="1" fill="currentColor"/><circle cx="12" cy="16.3" r="1" fill="currentColor"/><circle cx="15.5" cy="16.3" r="1" fill="currentColor"/></svg></span></span>
+          <span class="sky-label" data-i18n="subj_math">Math</span>
+          <span class="sky-sub" data-i18n="subj_math_sub" id="subjMathSub">Watch lessons &amp; take quizzes</span>
         </button>
-        <button id="subjReading" class="subject-tile reading">
-          <span class="subj-deco subj-deco-reading" aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M60 96 L102 84 V52 L60 64 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M74 68v24M88 64v24" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-          <span class="subj-tile-top">
-            <span class="subj-tile-ic"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 6c-1.5-1.2-3.6-2-6-2v13c2.4 0 4.5.8 6 2 1.5-1.2 3.6-2 6-2V4c-2.4 0-4.5.8-6 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.6"/></svg></span>
-          </span>
-          <span class="subj-tile-text">
-            <span class="subj-tile-title" data-i18n="subj_reading">Reading</span>
-            <span class="subj-tile-sub" data-i18n="subj_reading_sub">Read fun storybooks</span>
-          </span>
+        <button id="subjReading" class="sky-node n-reading" type="button">
+          <span class="sky-orb"><span class="sky-ic"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 6c-1.5-1.2-3.6-2-6-2v13c2.4 0 4.5.8 6 2 1.5-1.2 3.6-2 6-2V4c-2.4 0-4.5.8-6 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="2.2"/></svg></span></span>
+          <span class="sky-label" data-i18n="subj_reading">Reading</span>
+          <span class="sky-sub" data-i18n="subj_reading_sub" id="subjReadingSub">Read fun storybooks</span>
         </button>
-        <button id="subjHelper" class="subject-tile helper">
-          <span class="subj-tile-top">
-            <span class="subj-tile-tag" data-i18n="quick_chat">Quick Chat</span>
-            <span class="subj-tile-sparkle">✦</span>
-          </span>
-          <span class="subj-tile-ic"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 4h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .7-1 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.6" r=".9" fill="currentColor"/></svg></span>
-          <span class="subj-tile-text">
-            <span class="subj-tile-title" data-i18n="helper_btn">Homework Helper</span>
-            <span class="subj-tile-sub" data-i18n="helper_any_sub">Ask me about any subject</span>
-          </span>
+        <button id="subjHelper" class="sky-node n-helper" type="button">
+          <span class="sky-orb"><span class="sky-ic"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 4h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .7-1 1.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.6" r=".9" fill="currentColor"/></svg></span></span>
+          <span class="sky-label" data-i18n="helper_btn">Homework Helper</span>
+          <span class="sky-sub" data-i18n="helper_any_sub" id="subjHelperSub">Ask me about any subject</span>
+        </button>
+        <button id="homeGames" class="sky-node n-games" type="button">
+          <span class="sky-orb"><span class="sky-ic"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="2.5" y="7" width="19" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 10.5v4M5.5 12.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="11.2" r="1.2" fill="currentColor"/><circle cx="18" cy="13.8" r="1.2" fill="currentColor"/></svg></span><span class="sky-badge hidden" id="skyGamesBadge"></span></span>
+          <span class="sky-label" data-i18n="games_title">My games</span>
+          <span class="sky-sub" id="homeGamesSub"></span>
         </button>
       </div>
+      <button id="homeNext" class="next-card hidden" type="button"></button>
     </div>
   </section>
 
@@ -362,6 +414,9 @@
         </button>
       </div>
     </div>
+    <div id="readHero" class="read-hero"></div>
+    <div id="keepReading" class="keep-reading hidden"></div>
+    <h3 class="shelf-h" data-i18n="shelf_by_grade">Books for every grade</h3>
     <div class="grade-tabbar" id="gradeTabBar"></div>
     <div class="active-grade-head" id="activeGradeHead"></div>
     <div id="bookShelves" class="book-grid"></div>
@@ -440,6 +495,62 @@
   </div>
 
   <!-- TEACHER DASHBOARD -->
+  <!-- TEACHER DASHBOARD (2026-12-21): minimal, one main action per screen.
+       Script: tdash.js (scoped to this section). Styles: #tdash in style.css. -->
+  <section id="tdash" class="screen hidden">
+<div class="td">
+
+  <!-- no class yet -->
+  <section id="setup" class="hidden" style="max-width:480px;margin:24px auto 0">
+    <h1 class="td-h1" data-i18n="first_class_t">Create your first class</h1>
+    <p class="td-sub" data-i18n="first_class_s">Students join it with a code you'll get next.</p>
+    <div class="td-card" style="margin-top:24px">
+      <div id="classForm"></div>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div id="tdBanner"></div>
+    <div id="tdPending"></div>
+
+    <div class="td-bar-row">
+      <nav class="td-tabs" role="tablist">
+        <button class="td-tab on" data-tab="students" role="tab" data-i18n="tab_students">Students</button>
+        <button class="td-tab" data-tab="tests" role="tab" data-i18n="tab_tests">Tests</button>
+        <button class="td-tab" data-tab="class" role="tab" data-i18n="tab_class">Class</button>
+      </nav>
+      <select id="tdClassSelect" class="td-classpill hidden" aria-label="Class" data-i18n-aria="select_class"></select>
+      <span id="className" class="td-classpill hidden"></span>
+      <div class="td-menu-wrap" id="menuWrap">
+        <button id="menuBtn" class="td-menu-btn" aria-haspopup="true" aria-label="Menu" data-i18n-aria="aria_menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <div id="menu" class="td-menu hidden"><button id="signOut" data-i18n="sign_out">Sign out</button></div>
+      </div>
+    </div>
+
+    <!-- STUDENTS -->
+    <section id="tab-students">
+      <div id="studentsList"></div>
+      <div id="studentOne" class="hidden"></div>
+    </section>
+
+    <!-- TESTS -->
+    <section id="tab-tests" class="hidden">
+      <div id="testsList"></div>
+      <div id="testOne" class="hidden"></div>
+      <div id="builder" class="hidden"></div>
+    </section>
+
+    <!-- CLASS -->
+    <section id="tab-class" class="hidden">
+      <div id="classInfo"></div>
+    </section>
+  </section>
+</div>
+    <div id="fullCode" class="td-full hidden" role="dialog" aria-label="Access code" data-i18n-aria="code_lbl"></div>
+  </section>
+
   <section id="dashboard" class="screen hidden">
     <div class="dash-shell">
       <nav class="dash-sidebar">
@@ -725,10 +836,7 @@
     <!-- hero: the helper gets a face (the Lunis mark) so the chat reads as a
          someone to talk to rather than a form to fill in -->
     <div class="helper-hero">
-      <svg class="helper-mark" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="49" fill="#16233B"/><circle cx="50" cy="43" r="25" fill="#F3EAC2"/>
-        <path d="M50 24 L67 50 L50 80 L33 50 Z" fill="#FCC419"/>
-      </svg>
+      <div class="helper-mark ff" id="helperMark" aria-hidden="true"></div>
       <div class="helper-hero-txt">
         <h2 class="screen-title" data-i18n="helper_title">Homework Helper</h2>
         <p class="helper-sub" data-i18n="helper_sub">Ask me anything about your schoolwork.</p>
@@ -740,7 +848,7 @@
          line below. Only the answer language stays a select, and it hides itself when
          there is just one verified answer language. Both choices still ride with every
          message and are composed into the model's system prompt server-side. -->
-    <div class="helper-opts" role="group" aria-label="Helper settings">
+    <div class="helper-opts" role="group" aria-label="Helper settings" data-i18n-aria="aria_helper_set">
       <label class="hopt">
         <span class="hopt-l" data-i18n="language_word">Language</span>
         <select id="hLang" class="hopt-sel"></select>
@@ -765,32 +873,36 @@
   <section id="lesson" class="screen hidden">
     <div class="lesson-grid">
       <div class="lesson-main">
+        <!-- the three steps of a lesson: watch, quiz, done -->
+        <ol id="lsteps" class="lsteps" aria-label="Lesson steps" data-i18n-aria="aria_lsteps"></ol>
         <div class="player" id="player">
           <video id="vid" playsinline preload="metadata" crossorigin="anonymous"></video>
           <!-- captions are rendered here by renderCue() rather than by the browser, so
                they can be sized reliably and kept clear of the control bar -->
           <div id="capOverlay" class="cap-overlay hidden" aria-live="polite" aria-atomic="true"></div>
-          <button class="bigplay" id="bigplay" aria-label="Play">
+          <button class="bigplay" id="bigplay" aria-label="Play" data-i18n-aria="aria_play">
             <svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
           </button>
           <div class="ctrls" id="ctrls">
-            <button class="cbtn" id="playBtn" aria-label="Play / Pause">
+            <button class="cbtn" id="playBtn" aria-label="Play / Pause" data-i18n-aria="aria_playpause">
               <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
             </button>
             <span class="time" id="cur">0:00</span>
-            <div class="seek" id="seek"><div class="seek-fill" id="prog"></div><div class="seek-knob" id="knob"></div></div>
+            <div class="seek" id="seek"><div class="seek-max" id="seekMax"></div><div class="seek-fill" id="prog"></div><div class="seek-knob" id="knob"></div></div>
             <span class="time" id="dur">0:00</span>
-            <button class="cbtn cc on" id="ccBtn" aria-label="Captions">CC</button>
-            <button class="cbtn" id="muteBtn" aria-label="Mute">
+            <button class="cbtn cc on" id="ccBtn" aria-label="Captions" data-i18n-aria="captions_lbl">CC</button>
+            <button class="cbtn" id="muteBtn" aria-label="Mute" data-i18n-aria="aria_mute">
               <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M15.5 8.8a4 4 0 0 1 0 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
-            <button class="cbtn" id="setBtn" aria-label="Caption settings">
+            <button class="cbtn" id="setBtn" aria-label="Caption settings" data-i18n-aria="aria_cc_set">
               <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </button>
-            <button class="cbtn" id="fsBtn" aria-label="Fullscreen">
+            <button class="cbtn" id="fsBtn" aria-label="Fullscreen" data-i18n-aria="aria_fs">
               <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
+          <!-- shown when the video ends: the next step, never an autoplay countdown -->
+          <div id="endCard" class="end-card hidden" role="dialog" aria-live="polite"></div>
           <div class="settings hidden" id="settings">
             <div class="set-row"><span data-i18n="captions_lbl">Captions</span><select id="capLang"></select></div>
             <div class="set-row"><span data-i18n="caption_size_lbl">Caption size</span>
@@ -814,6 +926,10 @@
           </div>
         </div>
         <p id="ldesc" class="lesson-desc"></p>
+        <div class="lesson-go">
+          <button id="askToggle" class="btn lgo-ask" type="button" data-i18n="ask_luni">Ask a question</button>
+          <button id="toQuiz" class="btn lgo-quiz" type="button" data-i18n="go_quiz">Go to the quiz</button>
+        </div>
         <div class="lesson-actions">
           <button id="markComplete" class="btn status-complete">
             <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -840,9 +956,10 @@
         </div>
         <div id="quiz" class="pane hidden"><div id="qbox"></div></div>
 
-        <div class="side-section">
-          <h3 class="side-h" data-i18n="next_videos">Next Videos</h3>
-          <div id="nextVideos" class="thumb-list"></div>
+        <div class="side-section lrail-sec">
+          <h3 class="side-h" id="lrailTitle" data-i18n="in_this_topic">In this topic</h3>
+          <ol id="lrail" class="lrail"></ol>
+          <div id="nextVideos" class="thumb-list hidden"></div>
         </div>
       </div>
     </div>
@@ -925,6 +1042,9 @@
 </div>
 
 <div id="loading" class="hidden"><div class="loadbox"><span class="spinner"></span><span data-i18n="loading">Loading...</span></div></div>
-<script src="/static/app.js?v=57"></script>
+<!-- before app.js: a signed-in teacher is sent to the dashboard as soon as app.js starts -->
+<script src="/static/tdash.js?v=24"></script>
+<script src="/static/app.js?v=129"></script>
+<script src="/static/games.js?v=8"></script>
 </body>
 </html>
