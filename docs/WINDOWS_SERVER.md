@@ -164,8 +164,11 @@ No router and no internet are needed. At the end, the installer shows:
 ```
 STUDENTS:  join Wi-Fi  Lunis
            password    lunis4821
-           then open   http://192.168.137.1:8090
+           then open   http://lunis.lan   (or http://192.168.137.1:8090)
 ```
+
+`lunis.lan` works on the hotspot only. It needs port 80 to be free on the PC; if another
+program uses it, students type `http://lunis.lan:8090`.
 
 Write those three lines on the board. Up to 8 devices can join, which is Windows' limit
 for Mobile Hotspot.

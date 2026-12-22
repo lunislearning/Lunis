@@ -17,7 +17,7 @@
 #
 #  The PC also broadcasts its own Wi-Fi ("Lunis") with Windows' Mobile
 #  Hotspot, so students' phones and tablets can connect with no router and
-#  no internet: they join "Lunis" and open http://192.168.137.1:8090.
+#  no internet: they join "Lunis" and open http://lunis.lan.
 #
 #  Optional switches:
 #    -NoTranslate     skip LibreTranslate (saves ~1.5 GB; app stays English-only)
@@ -96,7 +96,7 @@ if ($Uninstall) {
     }
     $rules = Get-NetFirewallRule -DisplayName "Lunis (TCP *)" -ErrorAction SilentlyContinue
     if ($rules) {
-        Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -Command Remove-NetFirewallRule -DisplayName 'Lunis (TCP *)'"
+        Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -Command Remove-NetFirewallRule -DisplayName 'Lunis (TCP *)'; `$h='$env:SystemRoot\System32\drivers\etc\hosts'; `$k=@(Get-Content `$h | Where-Object { `$_ -notmatch 'lunis\.lan # Lunis' }); [IO.File]::WriteAllLines(`$h, `$k)"
     }
     if ($Purge) {
         $h = ((& $pyExe $Service paths) | Out-String | ConvertFrom-Json).home
@@ -338,6 +338,17 @@ $adminCmds = @()
 if (-not (Get-NetFirewallRule -DisplayName "Lunis (TCP $port)" -ErrorAction SilentlyContinue)) {
     $adminCmds += "New-NetFirewallRule -DisplayName 'Lunis (TCP $port)' -Direction Inbound -Protocol TCP -LocalPort $port -Action Allow -Profile Any | Out-Null"
 }
+# Friendly address: Windows' hotspot answers name lookups from this PC's hosts file, so
+# students type http://lunis.lan. The app itself also listens on port 80 (easy_port).
+$hostsFile = Join-Path $env:SystemRoot "System32\drivers\etc\hosts"
+function Test-EasyName { return [bool](Select-String -Path $hostsFile -Pattern '^\s*192\.168\.137\.1\s+lunis\.lan\b' -Quiet -ErrorAction SilentlyContinue) }
+function Test-EasyPort { return [bool](Get-NetFirewallRule -DisplayName "Lunis (TCP 80)" -ErrorAction SilentlyContinue) }
+if (-not $NoHotspot -and -not (Test-EasyPort)) {
+    $adminCmds += "New-NetFirewallRule -DisplayName 'Lunis (TCP 80)' -Direction Inbound -Protocol TCP -LocalPort 80 -LocalAddress 192.168.137.1 -Action Allow -Profile Any | Out-Null"
+}
+if (-not $NoHotspot -and -not (Test-EasyName)) {
+    $adminCmds += "[IO.File]::AppendAllText('$hostsFile', [Environment]::NewLine + '192.168.137.1 lunis.lan # Lunis' + [Environment]::NewLine)"
+}
 function Test-NoPeerlessTimeout {
     try { return ((Get-ItemProperty -Path $icsKey -Name PeerlessTimeoutEnabled -ErrorAction Stop).PeerlessTimeoutEnabled -eq 0) } catch { return $false }
 }
@@ -360,7 +371,7 @@ if ($adminCmds.Count -eq 0) {
             Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -Command $cmd"
             for ($i = 0; $i -lt 90; $i++) {
                 if ((Get-NetFirewallRule -DisplayName "Lunis (TCP $port)" -ErrorAction SilentlyContinue) -and
-                    ($NoHotspot -or (Test-NoPeerlessTimeout))) { break }
+                    ($NoHotspot -or ((Test-NoPeerlessTimeout) -and (Test-EasyName) -and (Test-EasyPort)))) { break }
                 Start-Sleep 1
             }
         }
@@ -369,6 +380,8 @@ if ($adminCmds.Count -eq 0) {
         if (-not $NoHotspot) {
             if (Test-NoPeerlessTimeout) { OK "hotspot stays on with no devices connected" }
             else { Warn "hotspot may switch off when idle (Lunis turns it back on within a minute)" }
+            if ((Test-EasyName) -and (Test-EasyPort)) { OK "students can type http://lunis.lan" }
+            else { Warn "http://lunis.lan was not set up - students use http://192.168.137.1:$port" }
         }
     } catch { Warn "admin step failed ($($_.Exception.Message)). Other devices may be blocked until you allow Python through Windows Firewall." }
 }
@@ -481,7 +494,7 @@ if ($HotspotOn) {
     Write-Host ""
     Write-Host "   STUDENTS:  join Wi-Fi  $HotspotName" -ForegroundColor Green
     Write-Host "              password    $HotspotPass" -ForegroundColor Green
-    Write-Host "              then open   http://192.168.137.1:$port" -ForegroundColor Green
+    Write-Host "              then open   http://lunis.lan   (or http://192.168.137.1:$port)" -ForegroundColor Green
 }
 Write-Host ""
 Write-Host "   Notes:"

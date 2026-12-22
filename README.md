@@ -156,7 +156,8 @@ The server makes its own Wi-Fi, so no router and no internet are needed.
 1. On the student's device, join the Wi-Fi the installer showed (**Lunis** unless you
    chose another name) with its password.
 2. If the phone warns that the network has no internet, choose **Stay connected**.
-3. Open the browser and go to the address: `http://lunis.lan` on an Ubuntu server,
+3. Open the browser and go to the address: `http://lunis.lan`. If that does
+   not open, use `http://10.42.0.1:8090` on an Ubuntu server or
    `http://192.168.137.1:8090` on a Windows server.
 
 A Windows server takes up to 8 devices at once. For more, or if the computer has no

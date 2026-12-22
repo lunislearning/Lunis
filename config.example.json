@@ -3,6 +3,7 @@
 
   "host": "0.0.0.0",
   "port": 8090,
+  "easy_port": 80,
 
   "llama_url": "http://127.0.0.1:8080/v1/chat/completions",
   "model": "qwen2.5-3b-instruct-q4_k_m.gguf",

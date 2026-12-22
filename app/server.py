@@ -54,6 +54,9 @@ def _conf(key, default):
 
 HOST = _conf("host", "0.0.0.0")                 # bind address (0.0.0.0 = all interfaces / LAN)
 PORT = int(_conf("port", 8090))
+# Windows: also answer on port 80, so students can type http://lunis.lan with no number
+# (Ubuntu redirects port 80 in the hotspot instead). 0 turns it off.
+EASY_PORT = int(_conf("easy_port", 80 if os.name == "nt" else 0))
 LLAMA = _conf("llama_url", "http://127.0.0.1:8080/v1/chat/completions")
 LTRANS = _conf("libretranslate_url", "http://127.0.0.1:5000/translate")
 MODEL = _conf("model", "qwen2.5-3b-instruct-q4_k_m.gguf")
@@ -3706,9 +3709,25 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 128
     allow_reuse_address = True
 
+class EasyServer(Server):
+    allow_reuse_address = False      # on Windows, True could share a port another program already uses
+
+def start_easy_port():
+    """A second door on port 80. If another program has the port, Lunis runs without it."""
+    if not EASY_PORT or EASY_PORT == PORT:
+        return None
+    try:
+        s = EasyServer((HOST, EASY_PORT), H)
+    except OSError as e:
+        print("port %d not available (%s); students add :%d to the address" % (EASY_PORT, e, PORT))
+        return None
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s
+
 if __name__ == "__main__":
     # warm every language's small caches in the background so first use is instant
     for _l in LANGS:
         ensure_lang_cache(_l)
     print("Lunis on %s:%d  videos:%d  langs:%s" % (HOST, PORT, len(CATALOG), ",".join(LANGS)))
+    start_easy_port()
     Server((HOST, PORT), H).serve_forever()
