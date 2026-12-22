@@ -438,16 +438,16 @@ if ($NoHotspot) {
     OK "name and password saved"
 }
 function Get-Hotspot {
-    $r = Run-Native powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" (Join-Path $Repo "server\hotspot-windows.ps1") "status"
+    $r = Run-Native powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" (Join-Path $Repo "server\hotspot-windows.ps1") "status" "-Password" $HotspotPass
     try { return ($r.Out -split "`n" | Where-Object { $_ -like "{*" } | Select-Object -Last 1) | ConvertFrom-Json } catch { return $null }
 }
-# Wait until the Wi-Fi is on under the right name, twice in a row, so a hotspot that is
+# Wait until the Wi-Fi is on with the right name and password, twice in a row, so a hotspot that is
 # only just switching over does not count. Returns "" or the reason it is not on.
 function Wait-Hotspot($Seconds = 90) {
     $end = (Get-Date).AddSeconds($Seconds); $good = 0; $n = 0; $why = "Windows did not say why"
     while ((Get-Date) -lt $end) {
         $h = Get-Hotspot; $n++
-        if ($h -and $h.ok -and "$($h.state)" -eq "On" -and $h.ssid -ceq $HotspotName) { $good++; if ($good -ge 2) { return "" } }
+        if ($h -and $h.ok -and "$($h.state)" -eq "On" -and $h.ssid -ceq $HotspotName -and $h.password_ok) { $good++; if ($good -ge 2) { return "" } }
         else {
             $good = 0
             if ($h -and $h.error) { $why = "$($h.error)" } elseif ($h) { $why = "the hotspot is $("$($h.state)".ToLower())" }

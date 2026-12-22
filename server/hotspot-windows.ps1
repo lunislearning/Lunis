@@ -2,7 +2,7 @@
 # WinRT tethering API, so the box broadcasts its own network with no router and no
 # internet. Students join it and open http://192.168.137.1:8090.
 #
-#   hotspot-windows.ps1 status
+#   hotspot-windows.ps1 status [-Password secret123]   (password_ok: is this the password in use)
 #   hotspot-windows.ps1 ensure -Ssid Lunis -Password secret123   (start if off; reconfigure if changed)
 #   hotspot-windows.ps1 stop
 #
@@ -72,6 +72,7 @@ function Get-Config {
 function Get-State {
     $c = Get-Config
     @{ ok = $true; state = "$($manager.TetheringOperationalState)"; ssid = $c.Ssid
+       password_ok = (-not $Password -or $c.Passphrase -ceq $Password)
        clients = $manager.ClientCount; max_clients = $manager.MaxClientCount; profile = $profileName }
 }
 
@@ -88,8 +89,9 @@ try {
         'ensure' {
             $c = Get-Config
             $changed = $false
-            if ($Ssid -and $c.Ssid -ne $Ssid) { $c.Ssid = $Ssid; $changed = $true }
-            if ($Password -and $c.Passphrase -ne $Password) { $c.Passphrase = $Password; $changed = $true }
+            # -cne: capitals matter in a Wi-Fi name and password
+            if ($Ssid -and $c.Ssid -cne $Ssid) { $c.Ssid = $Ssid; $changed = $true }
+            if ($Password -and $c.Passphrase -cne $Password) { $c.Passphrase = $Password; $changed = $true }
             $on = "$($manager.TetheringOperationalState)" -eq 'On'
             if ($changed) {
                 if ($on) { Wait-Op ($manager.StopTetheringAsync()) $RT | Out-Null; $on = $false }
