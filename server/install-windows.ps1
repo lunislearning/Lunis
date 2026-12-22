@@ -374,26 +374,33 @@ if ($adminCmds.Count -eq 0) {
 }
 
 # --- 6b. classroom Wi-Fi (Mobile Hotspot) --------------------------------
-$HotspotOn = $false
+# The settings are saved whether or not the hotspot starts now, so the supervisor keeps
+# trying every minute. hotspot-result.txt tells the setup window what really happened.
+$HotspotOn = $false; $HotspotLive = $false; $HotspotWhy = ""
+$hsResult = Join-Path $paths.home "hotspot-result.txt"
 if ($NoHotspot) {
     & $Py $Service hotspot off | Out-Null
+    Remove-Item $hsResult -ErrorAction SilentlyContinue
 } else {
     Step "Classroom Wi-Fi (Mobile Hotspot)"
-    $probe = Run-Native powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" (Join-Path $Repo "server\hotspot-windows.ps1") "status"
-    $hs = $null; try { $hs = ($probe.Out -split "`n" | Where-Object { $_ -like "{*" } | Select-Object -Last 1) | ConvertFrom-Json } catch { }
-    if (-not $hs -or -not $hs.ok) {
-        $why = if ($hs) { $hs.error } else { $probe.Out }
-        Warn "this PC can't run a Wi-Fi hotspot ($why)."
-        Warn "Use a cheap Wi-Fi router instead - see docs\WINDOWS_SERVER.md."
-    } else {
-        $hsFile = Join-Path $paths.home "hotspot.json"
-        $pass = $HotspotPassword
-        if (-not $pass -and (Test-Path $hsFile)) { try { $pass = (Get-Content $hsFile -Raw | ConvertFrom-Json).password } catch { } }
-        if (-not $pass) { $pass = "lunis" + (Get-Random -Minimum 1000 -Maximum 10000) }
+    $hsFile = Join-Path $paths.home "hotspot.json"
+    $pass = $HotspotPassword
+    if (-not $pass -and (Test-Path $hsFile)) { try { $pass = (Get-Content $hsFile -Raw | ConvertFrom-Json).password } catch { } }
+    if (-not $pass) { $pass = "lunis" + (Get-Random -Minimum 1000 -Maximum 10000) }
+    $HotspotOn = $true; $HotspotPass = $pass
+    # the admin step above restarts Windows' hotspot service, which can take a few seconds
+    for ($try = 1; $try -le 4 -and -not $HotspotLive; $try++) {
+        if ($try -gt 1) { Start-Sleep 4 }
         $r = Run-Native $Py $Service hotspot on --ssid $HotspotName --password $pass
-        if ($r.Code -eq 0) { $HotspotOn = $true; $HotspotPass = $pass; OK "broadcasting Wi-Fi `"$HotspotName`"" }
-        else { Warn "hotspot did not start: $($r.Out)"; Warn "Lunis will keep retrying every minute." ; $HotspotOn = $true; $HotspotPass = $pass }
+        $HotspotLive = ($r.Code -eq 0)
     }
+    if ($HotspotLive) { OK "broadcasting Wi-Fi `"$HotspotName`"" }
+    else {
+        $HotspotWhy = ("$($r.Out)" -split "`n" | Select-Object -Last 1).Trim()
+        Warn "the Wi-Fi did not start: $HotspotWhy"
+        Warn "Lunis keeps trying every minute. If it never appears, use a Wi-Fi router - see docs\WINDOWS_SERVER.md."
+    }
+    $(if ($HotspotLive) { "on" } else { "off" }) | Out-File $hsResult -Encoding ascii
 }
 
 # --- 7. auto-start at sign-in ------------------------------------------
@@ -465,6 +472,11 @@ else { Write-Host "   App not answering yet - check: server\Lunis Server.cmd" -F
 Write-Host "  =======================================" -ForegroundColor Cyan
 Write-Host "   On this PC:        http://127.0.0.1:$port"
 foreach ($ip in $ips) { if ($ip -ne "192.168.137.1") { Write-Host "   From other devices: http://${ip}:$port" } }
+if ($HotspotOn -and -not $HotspotLive) {
+    Write-Host ""
+    Write-Host "   The classroom Wi-Fi has NOT started yet. Lunis keeps trying every minute." -ForegroundColor Yellow
+    Write-Host "   Try Windows Settings > Network & internet > Mobile hotspot, or use a router." -ForegroundColor Yellow
+}
 if ($HotspotOn) {
     Write-Host ""
     Write-Host "   STUDENTS:  join Wi-Fi  $HotspotName" -ForegroundColor Green
@@ -485,7 +497,7 @@ if ($HotspotOn) {
 } else {
     Write-Host "    - Kids' Wi-Fi with no internet: a cheap Wi-Fi router (docs\WINDOWS_SERVER.md)."
 }
-Write-Host "    - First time you open it, an on-screen wizard sets the teacher password."
+Write-Host "    - First time you open it, pick a language, then create the first teacher account."
 Write-Host ""
 if ($code -eq 200 -and -not $NoPauseOnSuccess) { Start-Process "http://127.0.0.1:$port" }
 if (-not $NoPause -and -not ($NoPauseOnSuccess -and $code -eq 200)) { Read-Host "  Done. Press Enter to close" }
