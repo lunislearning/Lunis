@@ -46,8 +46,10 @@ param(
     [string]$LlamaZip = "",
     [string]$ModelFile = "",
     [string]$OfflineDir = "",
+    [string]$Language = "",       # en, fr, es or de: the school's language on a new install
     [switch]$NoPause,
-    [switch]$NoPauseOnSuccess     # used by the LunisSetup.exe wizard: close the console when all went well
+    [switch]$NoPauseOnSuccess,    # close the console when all went well
+    [switch]$Wizard               # run by LunisSetup.exe: no console, progress as "@@" lines (see lunis.iss)
 )
 
 $ErrorActionPreference = "Stop"
@@ -60,6 +62,13 @@ $TaskName = "Lunis Server"
 $ModelName = "qwen2.5-3b-instruct-q4_k_m.gguf"
 $ModelUrl = if ($env:LUNIS_MODEL_URL) { $env:LUNIS_MODEL_URL } else {
     "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf?download=true" }
+
+# What the setup window shows while this runs. Lines are "@@STEP|number|total|name" (lunis.iss
+# has the words for each name, in every language), "@@PCT|0-100" (-1 for "no percentage")
+# and "@@RESULT|name|value".
+$StepCount = 8
+function Tell($n, $name) { if ($Wizard) { Write-Host "@@STEP|$n|$StepCount|$name"; Write-Host "@@PCT|-1" } }
+function Report($name, $value) { if ($Wizard) { Write-Host "@@RESULT|$name|$value" } }
 
 function Step($m){ Write-Host "`n==> $m" -ForegroundColor Cyan }
 function OK($m)  { Write-Host "    [ok] $m" -ForegroundColor Green }
@@ -77,6 +86,22 @@ function Run-Native {
     try { $out = & $Exe @Rest 2>&1 | ForEach-Object { "$_" } }
     finally { $ErrorActionPreference = $prev }
     return [pscustomobject]@{ Code = $LASTEXITCODE; Out = ($out -join "`n") }
+}
+# Download a file. In the setup window the size on disk becomes a percentage.
+function Get-BigFile($Url, $Out, $Bytes = 0, [switch]$Resume) {
+    $a = @("-L", "--fail", "--retry", "5", "-o", "`"$Out`"")
+    if ($Resume) { $a += @("-C", "-") }
+    if (-not $Wizard) { & curl.exe @($a -replace '"', '') $Url | Out-Host; return $LASTEXITCODE }
+    $p = Start-Process curl.exe -ArgumentList ($a + @("-sS", "`"$Url`"")) -NoNewWindow -PassThru
+    $null = $p.Handle                       # without this, ExitCode stays empty
+    while (-not $p.HasExited) {
+        if ($Bytes -gt 0 -and (Test-Path $Out)) {
+            Write-Host "@@PCT|$([math]::Min(99, [math]::Floor(100 * (Get-Item $Out).Length / $Bytes)))"
+        }
+        Start-Sleep 1
+    }
+    $p.WaitForExit()
+    return $p.ExitCode
 }
 function Update-Path {
     $env:Path = ([Environment]::GetEnvironmentVariable('Path','Machine'), [Environment]::GetEnvironmentVariable('Path','User')) -join ';'
@@ -134,6 +159,7 @@ if ($OfflineDir) {
 # --- 1. Python ---------------------------------------------------------
 # One interpreter runs the app, the supervisor and LibreTranslate's venv.
 # 3.12 / 3.11 are preferred: LibreTranslate's ML wheels lag the newest Python.
+Tell 1 "Python"
 Step "Checking Python"
 function Find-Python {
     if (Get-Command py -ErrorAction SilentlyContinue) {
@@ -203,134 +229,14 @@ $LtVenv    = Join-Path $LunisHome "libretranslate-venv"
 New-Item -ItemType Directory -Force $LunisHome, $ModelDir | Out-Null
 OK "Runtime folder: $LunisHome"
 
-# --- 2. llama.cpp (prebuilt official Windows release) ------------------
-# The "cpu" build loads the best kernel for this CPU at runtime, so the same
-# zip works on a 2012 laptop without AVX2 and on a modern one.
-Step "AI engine (llama.cpp)"
-if ($paths.llama_server) {
-    OK "already installed ($($paths.llama_server))"
-} else {
-    $zip = $LlamaZip
-    if (-not $zip) {
-        $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
-        $want = "bin-win-cpu-$arch.zip"
-        $tagFilter = $env:LUNIS_LLAMA_TAG
-        Write-Host "    finding the latest llama.cpp $want ..."
-        $rels = Invoke-RestMethod "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" -Headers @{ "User-Agent" = "lunis-installer" }
-        $asset = $null
-        foreach ($r in $rels) {
-            if ($tagFilter -and $r.tag_name -ne $tagFilter) { continue }
-            $asset = $r.assets | Where-Object { $_.name -like "llama-*-$want" } | Select-Object -First 1
-            if ($asset) { $tag = $r.tag_name; break }
-        }
-        if (-not $asset) { Fail "Could not find a llama.cpp Windows release ($want). Download it by hand from github.com/ggml-org/llama.cpp/releases and re-run with -LlamaZip <file>." }
-        $zip = Join-Path $env:TEMP $asset.name
-        Write-Host "    downloading $($asset.name) ($tag, $([math]::Round($asset.size/1MB)) MB)"
-        & curl.exe -L --fail --retry 3 -o $zip $asset.browser_download_url
-        if ($LASTEXITCODE -ne 0) { Fail "llama.cpp download failed." }
-    }
-    if (Test-Path $LlamaDir) { Remove-Item -Recurse -Force $LlamaDir }
-    Expand-Archive -Path $zip -DestinationPath $LlamaDir -Force
-    $paths = (& $Py $Service paths) | Out-String | ConvertFrom-Json
-    if (-not $paths.llama_server) { Fail "llama-server.exe was not in $zip." }
-    OK "installed to $LlamaDir"
-}
-$r = Run-Native $paths.llama_server --version
-if ($r.Code -ne 0) {
-    Warn "llama-server.exe would not run: $($r.Out)"
-    $vc = if ($Offline) { Get-ChildItem $OffWin -Filter "vc_redist*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 } else { $null }
-    if ($vc) { Warn "Install the Visual C++ runtime from the bundle: $($vc.FullName) - then re-run." }
-    else { Warn "Install the Microsoft Visual C++ Redistributable (winget install Microsoft.VCRedist.2015+.x64) and re-run." }
-} else { OK "llama-server runs ($(($r.Out -split "`n" | Where-Object { $_ -like 'version*' } | Select-Object -First 1)))" }
-
-# --- 3. the model (~1.9 GB, one time) ----------------------------------
-Step "AI model ($ModelName)"
-$modelPath = Join-Path $ModelDir $ModelName
-if (Test-Path $modelPath) {
-    OK "already present"
-} elseif ($ModelFile) {
-    Write-Host "    copying the model (~1.9 GB) from $ModelFile"
-    Copy-Item $ModelFile "$modelPath.part"
-    Move-Item -Force "$modelPath.part" $modelPath
-    OK "copied"
-} elseif ($Offline) {
-    Fail "The offline bundle has no models\$ModelName."
-} else {
-    Write-Host "    downloading ~1.9 GB - this can take a while (it resumes if interrupted)"
-    & curl.exe -L --fail --retry 5 -C - -o "$modelPath.part" $ModelUrl
-    if ($LASTEXITCODE -ne 0) { Fail "Model download failed. Run the installer again to resume." }
-    Move-Item -Force "$modelPath.part" $modelPath
-    OK "downloaded"
-}
-
-# --- 4. LibreTranslate (offline translation) ---------------------------
-Step "Translator (LibreTranslate)"
-$LtPy = Join-Path $LtVenv "Scripts\python.exe"
-if ($NoTranslate) {
-    Warn "skipped (-NoTranslate) - the app will stay in English"
-} else {
-    $haveLt = $false
-    if (Test-Path $LtPy) { $haveLt = ((Run-Native $LtPy -c "import libretranslate").Code -eq 0) }
-    if ($haveLt) {
-        OK "already installed"
-    } else {
-        Write-Host "    creating its own virtualenv and installing (~1 GB of packages, several minutes)"
-        & $Py -m venv $LtVenv
-        if ($Offline) {
-            & $LtPy -m pip install --disable-pip-version-check --no-index --find-links (Join-Path $OffWin "wheels") libretranslate
-        } else {
-            & $LtPy -m pip install --disable-pip-version-check -q --upgrade pip
-            & $LtPy -m pip install --disable-pip-version-check libretranslate
-        }
-        if ($LASTEXITCODE -ne 0 -and -not $Offline) {
-            # a stale or locked file in pip's shared cache is a common cause - retry without it
-            Warn "pip failed; retrying once without pip's download cache"
-            & $LtPy -m pip install --disable-pip-version-check --no-cache-dir libretranslate
-        }
-        if ($LASTEXITCODE -ne 0) { Fail "pip could not install LibreTranslate (see the messages above). Re-run with -NoTranslate to skip it." }
-        OK "installed"
-    }
-    if ($Offline) {
-        # language models + sentence models: copy the bundled Argos data folder
-        $argosSrc = Join-Path $Offline "argos-translate"
-        $argosDst = Join-Path $env:USERPROFILE ".local\share\argos-translate"
-        Write-Host "    copying the en/fr/es/de language models from the bundle"
-        New-Item -ItemType Directory -Force $argosDst | Out-Null
-        & robocopy.exe $argosSrc $argosDst /E /NFL /NDL /NJH /NJS /NP | Out-Null
-        & $LtPy (Join-Path $PSScriptRoot "lt_models.py") --check en fr es de
-    } else {
-    # Fetch the en/fr/es/de language models NOW, while there is internet - the
-    # classroom box may never see the internet again.
-    Write-Host "    downloading the en/fr/es/de language models (one time)"
-    & $LtPy (Join-Path $PSScriptRoot "lt_models.py") en fr es de
-    }
-    if ($LASTEXITCODE -ne 0) { Warn "language models not all installed - LibreTranslate will try again on first start (needs internet then)" }
-    else { OK "language models ready" }
-}
-
-# --- 4b. lesson videos (public repo only) --------------------------------
-# The public repo keeps the videos out of git (see NOTICE.md) and ships a
-# downloader; the dev repo has them checked in. Fetch only when the script exists.
-if ((Test-Path (Join-Path $Repo "scripts\fetch_content.py")) -and -not $Offline) {
-    Step "Lesson videos (~570 MB, one time)"
-    Push-Location $Repo
-    $r = Run-Native $Py scripts\fetch_content.py --download
-    Pop-Location
-    if ($r.Code -eq 0) { OK "lesson videos ready" }
-    else { Warn "could not download the lesson videos - everything else works. Retry: `"$Py`" scripts\fetch_content.py --download" }
-}
-
-# --- 5. transcripts the AI reads ---------------------------------------
-Step "Preparing lesson transcripts"
-Push-Location $Repo
-try { $env:PYTHONUTF8 = "1"; & $Py app\prep.py | Out-Null; OK "done" } catch { Warn "prep.py had a hiccup (non-fatal)" }
-Pop-Location
-
-# --- 6. one admin prompt: firewall + hotspot that stays on -------------
+# --- 1b. one admin prompt: firewall + hotspot that stays on ------------
+# Early on purpose: the person who started setup is still here to click Yes, and
+# Windows' hotspot service (restarted below) has time to settle before it is needed.
 # The firewall rule lets classroom devices reach port 8090. The registry value stops
 # Mobile Hotspot from switching itself off when no device has been connected for a
 # few minutes (the supervisor would turn it back on, but students would see the
 # network vanish in between).
+Tell 1 "Permission"
 Step "Firewall and hotspot settings (one Windows permission prompt)"
 $port = $paths.ports.app
 $icsKey = "HKLM:\SYSTEM\CurrentControlSet\Services\icssvc\Settings"
@@ -386,34 +292,173 @@ if ($adminCmds.Count -eq 0) {
     } catch { Warn "admin step failed ($($_.Exception.Message)). Other devices may be blocked until you allow Python through Windows Firewall." }
 }
 
-# --- 6b. classroom Wi-Fi (Mobile Hotspot) --------------------------------
-# The settings are saved whether or not the hotspot starts now, so the supervisor keeps
-# trying every minute. hotspot-result.txt tells the setup window what really happened.
+# --- 2. llama.cpp (prebuilt official Windows release) ------------------
+# The "cpu" build loads the best kernel for this CPU at runtime, so the same
+# zip works on a 2012 laptop without AVX2 and on a modern one.
+Tell 2 "Engine"
+Step "AI engine (llama.cpp)"
+if ($paths.llama_server) {
+    OK "already installed ($($paths.llama_server))"
+} else {
+    $zip = $LlamaZip
+    if (-not $zip) {
+        $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
+        $want = "bin-win-cpu-$arch.zip"
+        $tagFilter = $env:LUNIS_LLAMA_TAG
+        Write-Host "    finding the latest llama.cpp $want ..."
+        $rels = Invoke-RestMethod "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" -Headers @{ "User-Agent" = "lunis-installer" }
+        $asset = $null
+        foreach ($r in $rels) {
+            if ($tagFilter -and $r.tag_name -ne $tagFilter) { continue }
+            $asset = $r.assets | Where-Object { $_.name -like "llama-*-$want" } | Select-Object -First 1
+            if ($asset) { $tag = $r.tag_name; break }
+        }
+        if (-not $asset) { Fail "Could not find a llama.cpp Windows release ($want). Download it by hand from github.com/ggml-org/llama.cpp/releases and re-run with -LlamaZip <file>." }
+        $zip = Join-Path $env:TEMP $asset.name
+        Write-Host "    downloading $($asset.name) ($tag, $([math]::Round($asset.size/1MB)) MB)"
+        if ((Get-BigFile $asset.browser_download_url $zip $asset.size) -ne 0) { Fail "llama.cpp download failed." }
+    }
+    if (Test-Path $LlamaDir) { Remove-Item -Recurse -Force $LlamaDir }
+    Expand-Archive -Path $zip -DestinationPath $LlamaDir -Force
+    $paths = (& $Py $Service paths) | Out-String | ConvertFrom-Json
+    if (-not $paths.llama_server) { Fail "llama-server.exe was not in $zip." }
+    OK "installed to $LlamaDir"
+}
+$r = Run-Native $paths.llama_server --version
+if ($r.Code -ne 0) {
+    Warn "llama-server.exe would not run: $($r.Out)"
+    $vc = if ($Offline) { Get-ChildItem $OffWin -Filter "vc_redist*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 } else { $null }
+    if ($vc) { Warn "Install the Visual C++ runtime from the bundle: $($vc.FullName) - then re-run." }
+    else { Warn "Install the Microsoft Visual C++ Redistributable (winget install Microsoft.VCRedist.2015+.x64) and re-run." }
+} else { OK "llama-server runs ($(($r.Out -split "`n" | Where-Object { $_ -like 'version*' } | Select-Object -First 1)))" }
+
+# --- 3. the model (~1.9 GB, one time) ----------------------------------
+Tell 3 "Model"
+Step "AI model ($ModelName)"
+$modelPath = Join-Path $ModelDir $ModelName
+if (Test-Path $modelPath) {
+    OK "already present"
+} elseif ($ModelFile) {
+    Write-Host "    copying the model (~1.9 GB) from $ModelFile"
+    Copy-Item $ModelFile "$modelPath.part"
+    Move-Item -Force "$modelPath.part" $modelPath
+    OK "copied"
+} elseif ($Offline) {
+    Fail "The offline bundle has no models\$ModelName."
+} else {
+    Write-Host "    downloading ~1.9 GB - this can take a while (it resumes if interrupted)"
+    if ((Get-BigFile $ModelUrl "$modelPath.part" 1929903264 -Resume) -ne 0) { Fail "Model download failed. Run the installer again to resume." }
+    Move-Item -Force "$modelPath.part" $modelPath
+    OK "downloaded"
+}
+
+# --- 4. LibreTranslate (offline translation) ---------------------------
+Tell 4 "Translator"
+Step "Translator (LibreTranslate)"
+$LtPy = Join-Path $LtVenv "Scripts\python.exe"
+if ($NoTranslate) {
+    Warn "skipped (-NoTranslate) - the app will stay in English"
+} else {
+    $haveLt = $false
+    if (Test-Path $LtPy) { $haveLt = ((Run-Native $LtPy -c "import libretranslate").Code -eq 0) }
+    if ($haveLt) {
+        OK "already installed"
+    } else {
+        Write-Host "    creating its own virtualenv and installing (~1 GB of packages, several minutes)"
+        & $Py -m venv $LtVenv
+        if ($Offline) {
+            & $LtPy -m pip install --disable-pip-version-check --no-index --find-links (Join-Path $OffWin "wheels") libretranslate
+        } else {
+            & $LtPy -m pip install --disable-pip-version-check -q --upgrade pip
+            & $LtPy -m pip install --disable-pip-version-check libretranslate
+        }
+        if ($LASTEXITCODE -ne 0 -and -not $Offline) {
+            # a stale or locked file in pip's shared cache is a common cause - retry without it
+            Warn "pip failed; retrying once without pip's download cache"
+            & $LtPy -m pip install --disable-pip-version-check --no-cache-dir libretranslate
+        }
+        if ($LASTEXITCODE -ne 0) { Fail "pip could not install LibreTranslate (see the messages above). Re-run with -NoTranslate to skip it." }
+        OK "installed"
+    }
+    if ($Offline) {
+        # language models + sentence models: copy the bundled Argos data folder
+        $argosSrc = Join-Path $Offline "argos-translate"
+        $argosDst = Join-Path $env:USERPROFILE ".local\share\argos-translate"
+        Write-Host "    copying the en/fr/es/de language models from the bundle"
+        New-Item -ItemType Directory -Force $argosDst | Out-Null
+        & robocopy.exe $argosSrc $argosDst /E /NFL /NDL /NJH /NJS /NP | Out-Null
+        & $LtPy (Join-Path $PSScriptRoot "lt_models.py") --check en fr es de
+    } else {
+    # Fetch the en/fr/es/de language models NOW, while there is internet - the
+    # classroom box may never see the internet again.
+    Write-Host "    downloading the en/fr/es/de language models (one time)"
+    & $LtPy (Join-Path $PSScriptRoot "lt_models.py") en fr es de
+    }
+    if ($LASTEXITCODE -ne 0) { Warn "language models not all installed - LibreTranslate will try again on first start (needs internet then)" }
+    else { OK "language models ready" }
+}
+
+# --- 4b. lesson videos (public repo only) --------------------------------
+# The public repo keeps the videos out of git (see NOTICE.md) and ships a
+# downloader; the dev repo has them checked in. Fetch only when the script exists.
+if ((Test-Path (Join-Path $Repo "scripts\fetch_content.py")) -and -not $Offline) {
+    Tell 5 "Videos"
+    Step "Lesson videos (~570 MB, one time)"
+    Push-Location $Repo
+    $r = Run-Native $Py scripts\fetch_content.py --download
+    Pop-Location
+    if ($r.Code -eq 0) { OK "lesson videos ready" }
+    else { Warn "could not download the lesson videos - everything else works. Retry: `"$Py`" scripts\fetch_content.py --download" }
+}
+
+# --- 5. transcripts the AI reads ---------------------------------------
+Tell 6 "Lessons"
+Step "Preparing lesson transcripts"
+Push-Location $Repo
+try { $env:PYTHONUTF8 = "1"; & $Py app\prep.py | Out-Null; OK "done" } catch { Warn "prep.py had a hiccup (non-fatal)" }
+Pop-Location
+
+# --- 6. classroom Wi-Fi (Mobile Hotspot) --------------------------------
+# Only the settings are saved here. Lunis itself (the supervisor) turns the Wi-Fi on when
+# it starts and checks it every minute; the last step below waits until it is really on.
+# An older copy is stopped first: it would switch the hotspot off again as it closes.
 $HotspotOn = $false; $HotspotLive = $false; $HotspotWhy = ""
-$hsResult = Join-Path $paths.home "hotspot-result.txt"
+if (-not $NoAutoStart) { & $Py $Service stop | Out-Null }
 if ($NoHotspot) {
     & $Py $Service hotspot off | Out-Null
-    Remove-Item $hsResult -ErrorAction SilentlyContinue
 } else {
+    Tell 7 "Wifi"
     Step "Classroom Wi-Fi (Mobile Hotspot)"
     $hsFile = Join-Path $paths.home "hotspot.json"
     $pass = $HotspotPassword
     if (-not $pass -and (Test-Path $hsFile)) { try { $pass = (Get-Content $hsFile -Raw | ConvertFrom-Json).password } catch { } }
     if (-not $pass) { $pass = "lunis" + (Get-Random -Minimum 1000 -Maximum 10000) }
     $HotspotOn = $true; $HotspotPass = $pass
-    # the admin step above restarts Windows' hotspot service, which can take a few seconds
-    for ($try = 1; $try -le 4 -and -not $HotspotLive; $try++) {
-        if ($try -gt 1) { Start-Sleep 4 }
-        $r = Run-Native $Py $Service hotspot on --ssid $HotspotName --password $pass
-        $HotspotLive = ($r.Code -eq 0)
+    Run-Native $Py $Service hotspot on --ssid $HotspotName --password $pass | Out-Null
+    OK "name and password saved"
+}
+function Get-Hotspot {
+    $r = Run-Native powershell "-NoProfile" "-ExecutionPolicy" "Bypass" "-File" (Join-Path $Repo "server\hotspot-windows.ps1") "status"
+    try { return ($r.Out -split "`n" | Where-Object { $_ -like "{*" } | Select-Object -Last 1) | ConvertFrom-Json } catch { return $null }
+}
+# Wait until the Wi-Fi is on under the right name, twice in a row, so a hotspot that is
+# only just switching over does not count. Returns "" or the reason it is not on.
+function Wait-Hotspot($Seconds = 90) {
+    $end = (Get-Date).AddSeconds($Seconds); $good = 0; $n = 0; $why = "Windows did not say why"
+    while ((Get-Date) -lt $end) {
+        $h = Get-Hotspot; $n++
+        if ($h -and $h.ok -and "$($h.state)" -eq "On" -and $h.ssid -ceq $HotspotName) { $good++; if ($good -ge 2) { return "" } }
+        else {
+            $good = 0
+            if ($h -and $h.error) { $why = "$($h.error)" } elseif ($h) { $why = "the hotspot is $("$($h.state)".ToLower())" }
+            if ($n % 6 -eq 0) {             # the supervisor has had its chance: ask Windows ourselves
+                $r = Run-Native $Py $Service hotspot on --ssid $HotspotName --password $HotspotPass
+                if ($r.Code -ne 0) { $why = ("$($r.Out)" -split "`n" | Select-Object -Last 1).Trim() }
+            }
+        }
+        Start-Sleep 3
     }
-    if ($HotspotLive) { OK "broadcasting Wi-Fi `"$HotspotName`"" }
-    else {
-        $HotspotWhy = ("$($r.Out)" -split "`n" | Select-Object -Last 1).Trim()
-        Warn "the Wi-Fi did not start: $HotspotWhy"
-        Warn "Lunis keeps trying every minute. If it never appears, use a Wi-Fi router - see docs\WINDOWS_SERVER.md."
-    }
-    $(if ($HotspotLive) { "on" } else { "off" }) | Out-File $hsResult -Encoding ascii
+    return $why
 }
 
 # --- 7. auto-start at sign-in ------------------------------------------
@@ -423,7 +468,6 @@ if ($NoAutoStart) {
     Warn "skipped (-NoAutoStart). Start it with:  `"$Py`" `"$Service`" run"
 } else {
     Step "Auto-start at sign-in (Scheduled Task '$TaskName')"
-    & $Py $Service stop | Out-Null          # an older copy may be running
     $action   = New-ScheduledTaskAction -Execute $PyW -Argument "`"$Service`" run" -WorkingDirectory $Repo
     # the real account name: over SSH or in some sessions $env:USERDOMAIN says WORKGROUP
     $me = [Security.Principal.WindowsIdentity]::GetCurrent().Name
@@ -460,10 +504,12 @@ try {
     $desk = [Environment]::GetFolderPath("Desktop")
     $ws = New-Object -ComObject WScript.Shell
     $lnk = $ws.CreateShortcut((Join-Path $desk "Lunis Server Status.lnk"))
+    $lnk.IconLocation = Join-Path $Repo "app\static\lunis.ico"
     $lnk.TargetPath = Join-Path $Repo "server\Lunis Server.cmd"; $lnk.WorkingDirectory = $Repo; $lnk.Save()
 } catch { }
 
 # --- 9. health check ----------------------------------------------------
+Tell 8 "Start"
 Step "Checking the app is up"
 $code = 0
 if (-not $NoAutoStart) {
@@ -473,6 +519,32 @@ if (-not $NoAutoStart) {
         Start-Sleep 1
     }
 }
+# A new server starts in the language chosen in setup. One that is already in use refuses
+# this and keeps its own.
+if ($code -eq 200 -and @("en","fr","es","de") -contains $Language) {
+    try {
+        $st = Invoke-RestMethod -TimeoutSec 5 "http://127.0.0.1:$port/api/setup"
+        if (-not $st.configured) {
+            Invoke-RestMethod -TimeoutSec 5 -Method Post -ContentType "application/json" "http://127.0.0.1:$port/api/setup" -Body "{`"base_lang`":`"$Language`"}" | Out-Null
+            OK "language set to $Language"
+        }
+    } catch { Warn "could not set the language - it can be picked when Lunis opens" }
+}
+Report "app" $(if ($code -eq 200) { "on" } else { "off" })
+if ($HotspotOn) {
+    Tell 8 "WifiWait"
+    Step "Checking the Wi-Fi is on"
+    $HotspotWhy = Wait-Hotspot
+    $HotspotLive = ($HotspotWhy -eq "")
+    if ($HotspotLive) { OK "Wi-Fi `"$HotspotName`" is on" }
+    else {
+        Warn "the Wi-Fi is not on: $HotspotWhy"
+        Warn "Lunis keeps trying every minute. If it never appears, use a Wi-Fi router - see docs\WINDOWS_SERVER.md."
+    }
+    Report "wifi" $(if ($HotspotLive) { "on" } else { "off" })
+    Report "wifi_why" $HotspotWhy
+}
+if ($Wizard) { exit 0 }                     # the setup window has its own last page
 $ips = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
        Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" -and $_.PrefixOrigin -ne "WellKnown" } |
        Select-Object -ExpandProperty IPAddress

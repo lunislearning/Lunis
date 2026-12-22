@@ -3158,7 +3158,7 @@ class H(BaseHTTPRequestHandler):
         if not fp or not os.path.isfile(fp):
             return self._send(404, "not found", "text/plain")
         ctype = {"html": "text/html", "js": "application/javascript", "css": "text/css",
-                 "png": "image/png", "svg": "image/svg+xml", "woff2": "font/woff2"}.get(
+                 "png": "image/png", "ico": "image/x-icon", "svg": "image/svg+xml", "woff2": "font/woff2"}.get(
                  rel.rsplit(".", 1)[-1], "application/octet-stream")
         long_cache = rel.endswith((".woff2", ".png", ".svg", ".jpg"))  # only fonts/images
         with open(fp, "rb") as f:
