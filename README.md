@@ -60,7 +60,12 @@ the lessons, and talk to us about the rest.
 - **Accounts and progress.** Each student has a login, and their progress is stored
   on the server.
 
-![The student home screen](docs/assets/screenshots/student-home.jpg)
+![The student home screen, with stars, rank and the four places to go](docs/assets/screenshots/student-home.webp)
+
+![Lunis on a phone: home, a lesson, the Reading Hub and games](docs/assets/screenshots/phones.webp)
+
+More pictures of every part are under [Usage](#usage). The class, students and scores in
+them are made up for the pictures.
 
 ## Device tiers
 
@@ -116,6 +121,8 @@ is downloading.
 4. The last page shows the **Wi-Fi name**, the **password** and the **address**.
    Write them on the board.
 
+![The Windows setup: welcome, Wi-Fi name and password, progress, and the last page](docs/assets/screenshots/windows-setup.webp)
+
 ### Ubuntu
 
 1. Download **[lunis-installer-ubuntu.run](https://github.com/lunislearning/Lunis/releases/latest/download/lunis-installer-ubuntu.run)**.
@@ -148,7 +155,7 @@ See [docs/WINDOWS_SERVER.md](docs/WINDOWS_SERVER.md) (Windows) or
 4. Create your first class from the dashboard. It is given an access code.
 5. Give students the access code and the address.
 
-![Choosing the language on first run](docs/assets/screenshots/first-run.png)
+![Choosing the language on first run](docs/assets/screenshots/first-run.webp)
 
 ### Connecting student devices
 
@@ -174,7 +181,7 @@ username and password or creates an account. To join a class they enter the join
 the teacher gave them. The teacher approves the request from the dashboard, and after
 that the student sees their class work.
 
-![Student sign in](docs/assets/screenshots/student-sign-in.png)
+![Student sign in](docs/assets/screenshots/student-sign-in.webp)
 
 **Reading Hub.**
 Books are grouped by reading level, from kindergarten up to grade 8. A student picks
@@ -185,9 +192,11 @@ aloud button for students who are still learning to decode words.
 At the end of a book there is a short comprehension quiz, written for that book.
 Passing it earns a star and counts toward a badge.
 
-![The Reading Hub, showing books grouped by level](docs/assets/screenshots/reading-hub.jpg)
+![The Reading Hub, showing books grouped by level](docs/assets/screenshots/reading-hub.webp)
 
-![A book open in the reader](docs/assets/screenshots/book-reader.jpg)
+![A book open in the reader (Girl called Norah, African Storybook Project, CC BY 4.0)](docs/assets/screenshots/book-reader.webp)
+
+![The quiz at the end of a book](docs/assets/screenshots/book-quiz.webp)
 
 **Homework Helper.**
 This is the chat tutor. The student opens it and taps a subject, and the question box
@@ -203,7 +212,9 @@ and a "why" question about 45 seconds, and the first question after the server b
 takes around two minutes while the model loads. A thinking indicator is shown the
 whole time.
 
-![Choosing a subject in the Homework Helper](docs/assets/screenshots/helper-subject-selection.png)
+![Choosing a subject in the Homework Helper](docs/assets/screenshots/homework-helper.webp)
+
+![The Homework Helper answering a maths question](docs/assets/screenshots/homework-answer.webp)
 
 **Video lessons.**
 Lessons are laid out as a path, one unit at a time, with the next lesson marked. Each
@@ -214,9 +225,11 @@ Lesson titles are listed even when the video files are not installed, because th
 lesson list is part of the app. If a lesson will not play, the videos have not been
 downloaded yet. See "Lesson videos" above.
 
-![The maths path, showing the next lesson](docs/assets/screenshots/maths-home.png)
+![The maths path, showing the next lesson](docs/assets/screenshots/lesson-path.webp)
 
-![A lesson, with its steps: watch, quiz, done](docs/assets/screenshots/video-player.png)
+![A lesson with captions, and its steps: watch, quiz, done](docs/assets/screenshots/lesson.webp)
+
+![A lesson quiz](docs/assets/screenshots/lesson-quiz.webp)
 
 **Tests.**
 Tests a teacher has assigned appear on the student's home screen. A test is a list of
@@ -227,18 +240,22 @@ written feedback from the teacher appears with the result.
 Passing quizzes and reading books earns stars. Stars raise a student's rank, from Spark
 to Galaxy, and badges mark progress along the way.
 
-![The achievements screen](docs/assets/screenshots/achievements.png)
+![The achievements screen](docs/assets/screenshots/achievements.webp)
 
 **My games.**
 Three short games open as a student reaches new ranks. Each round uses one play, and
 plays are earned by passing quizzes and reaching ranks, up to a daily limit. The teacher
 sets the rules or turns games off.
 
-![The games screen](docs/assets/screenshots/games.png)
+![The games screen](docs/assets/screenshots/games.webp)
+
+![Playing Night Flight](docs/assets/screenshots/game-night-flight.webp)
 
 **Changing language.**
 The language selector switches the whole interface, the books, and the tutor between
 English, French, German, and Spanish. A student's choice is remembered.
+
+![The home screen in French, Spanish and German](docs/assets/screenshots/languages.webp)
 
 ### For teachers
 
@@ -247,7 +264,7 @@ Sign in with your teacher account. The dashboard has three sections: Students, T
 Class. The top of the Students section shows who is active, who needs help, and which
 lesson is hardest today.
 
-![The teacher dashboard](docs/assets/screenshots/teacher-dashboard.png)
+![The teacher dashboard](docs/assets/screenshots/teacher-dashboard.webp)
 
 **Teacher accounts.**
 The first teacher account is made freely. After that, a new teacher needs an invite code,
@@ -264,15 +281,25 @@ too widely.
 Open a student to see the lessons they watched, the books they finished and their quiz
 scores.
 
+![One student's progress](docs/assets/screenshots/student-progress.webp)
+
 **Tests.**
 Build a test by writing questions and answers, then assign it to a grade or to specific
 students. Results show what each student answered, right or wrong, question by question,
 and you can write feedback that the student sees with their result. Notifications tell
 you when work has been handed in.
 
+![The Tests section](docs/assets/screenshots/teacher-tests.webp)
+
+![Building a test](docs/assets/screenshots/build-a-test.webp)
+
+![Test results, question by question and student by student](docs/assets/screenshots/test-results.webp)
+
 **Games and awards.**
 Under Class you choose the score needed for an award, how many plays each award gives,
 the daily limit, and whether games are on.
+
+![The Class section, with the rules for games and awards](docs/assets/screenshots/class-rules.webp)
 
 ## Content sources
 
@@ -353,8 +380,8 @@ question can wait longer than the timeout. More memory and more cores help, and 
 does a smaller group asking at once.
 
 **Text stays in English after switching language.**
-The translator builds its cache the first time each language is used. Check it is
-running:
+The menus are translated already. Other text is translated the first time each language
+is used, so check the translator is running:
 
 ```bash
 systemctl --user status lunis-translate
