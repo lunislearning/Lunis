@@ -112,7 +112,7 @@ is downloading.
 1. Download **[LunisSetup.exe](https://github.com/lunislearning/Lunis/releases/latest/download/LunisSetup.exe)**.
 2. Double-click it. If Windows says *"Windows protected your PC"*, click
    **More info**, then **Run anyway**.
-3. Click **Next** through the setup. When Windows asks for permission, click **Yes**.
+3. Pick your language and follow the steps. When Windows asks for permission, click **Yes**.
 4. The last page shows the **Wi-Fi name**, the **password** and the **address**.
    Write them on the board.
 
@@ -125,7 +125,8 @@ is downloading.
    bash ~/Downloads/lunis-installer-ubuntu.run
    ```
 
-3. Type your password when it asks.
+3. Pick your language, choose the Wi-Fi name and password, and type your computer's
+   password when it asks.
 4. At the end it shows the **Wi-Fi name**, the **password** and the **address**.
    Write them on the board.
 
@@ -139,8 +140,8 @@ See [docs/WINDOWS_SERVER.md](docs/WINDOWS_SERVER.md) (Windows) or
 
 1. Open the address the installer printed, in a browser on the server itself or on
    any device on the same network.
-2. Pick the language the school will use, then press Continue. This only appears the
-   first time anyone opens Lunis.
+2. If it asks for the school's language, pick one and press Continue. The installers
+   normally set this already.
 3. Choose "Create an account" and make yourself a teacher account with a username and
    a password. Keep the password somewhere safe, since it is what gets you into the
    teacher dashboard.

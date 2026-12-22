@@ -28,8 +28,12 @@ It asks for sudo when it needs it:
 ```bash
 bash lunis-installer-ubuntu.run          # unpacks to ~/lunis, then runs server/install.sh
 bash lunis-installer-ubuntu.run --hotspot-name "Room 4" --hotspot-password apples123
+bash lunis-installer-ubuntu.run --language fr --yes   # ask nothing
 bash lunis-installer-ubuntu.run --help   # --dir, --no-hotspot, --hotspot-iface, --extract-only
 ```
+
+It asks for a language and the Wi-Fi name and password, then explains each step. What the
+programs print goes to `~/.local/share/lunis/logs/setup.log`.
 
 Re-running a newer one upgrades in place and keeps the student data in `~/lunis/data`.
 
@@ -337,9 +341,10 @@ this up as a persistent NetworkManager access point called **`Lunis`** (connecti
 prints the password at the end:
 
 ```
-STUDENTS:  join Wi-Fi  Lunis
-           password    lunis4821
-           then open   http://lunis.lan   (or http://10.42.0.1:8090)
+1. Join the Wi-Fi:  Lunis
+   Password:  lunis4821
+2. Open the browser and go to:  http://lunis.lan
+   If that does not open:  http://10.42.0.1:8090
 ```
 
 - The box is always **`10.42.0.1`** on its own network. NetworkManager's *shared* mode

@@ -22,6 +22,12 @@
 #    LUNIS_HOTSPOT_SSID=<name>       Wi-Fi name        (default: Lunis)
 #    LUNIS_HOTSPOT_PASSWORD=<pass>   8+ characters     (default: generated, shown at the end)
 #
+#  In a terminal it asks for a language and the Wi-Fi name first, then explains each step.
+#    LUNIS_LANGUAGE=en|fr|es|de      choose the language without being asked
+#    LUNIS_YES=1                     ask nothing (sudo may still want the password)
+#  The words are in install-text.sh. What the programs print goes to
+#  ~/.local/share/lunis/logs/setup.log.
+#
 #  NO INTERNET? Set LUNIS_OFFLINE_DIR to the "offline" folder of a Lunis offline
 #  bundle (SD card / USB, built by packaging/build_offline.py). Everything that is
 #  normally downloaded - the AI engine, the model, a Python for the translator, its
@@ -42,79 +48,270 @@ LLAMA_DIR="$HOME/llama.cpp"
 LT_VENV="$HOME/libretranslate-venv"
 UNIT_DIR="$HOME/.config/systemd/user"
 
-say()  { echo -e "\n\033[1;36m==> $*\033[0m"; }
-ok()   { echo -e "    \033[1;32m[ok]\033[0m $*"; }
-warn() { echo -e "    \033[1;33m[!]\033[0m $*"; }
+# --- how it talks ------------------------------------------------------
+# ui "text" is for the person at the screen; say / ok / note go to the log only.
+. "$SCRIPT_DIR/install-text.sh"
+LUNIS_HOME="$HOME/.local/share/lunis"
+LOG="$LUNIS_HOME/logs/setup.log"
+mkdir -p "$(dirname "$LOG")"
+LANG_GUESS="${LC_ALL:-${LANG:-en}}"; LANG_GUESS="${LANG_GUESS%%[_.]*}"
+# plain output from nmcli and friends, which this script reads
+export LC_ALL=C.UTF-8
+# LUNIS_UI=1 treats piped input as a person (used to test this script)
+UI=0; if [ -t 0 ] && [ -t 1 ] || [ "${LUNIS_UI:-}" = "1" ]; then UI=1; fi
+ASK=$UI; if [ -n "${LUNIS_YES:-}${LUNIS_ASKED:-}" ]; then ASK=0; fi
 
-echo   "======================================="
-echo   "  Lunis server installer"
-echo   "======================================="
-echo   "  Repo:  $REPO"
-echo   "  App :  $APP"
+say()  { echo "==> $*" >> "$LOG"; }
+ok()   { echo "    [ok] $*" >> "$LOG"; }
+note() { echo "    [!] $*" >> "$LOG"; }
+ui()   { printf '%b\n' "$*" | fold -s -w 74 | sed 's/^/  /'; }
+title() { printf '\n  \033[1m%s\033[0m\n' "$*"; }
+warn() { note "$*"; ui "\033[1;33m!\033[0m $*"; }
+logo() {
+    printf '  \033[0m    \033[0;38;5;17m▄▄\033[38;5;17;48;5;17m▀▀▀▀▀▀\033[0;38;5;17m▄▄\033[0m    \033[0m\n'
+    printf '  \033[0m  \033[0;38;5;17m▄\033[38;5;17;48;5;17m▀▀▀▀\033[38;5;17;48;5;230m▀▀▀▀\033[38;5;17;48;5;17m▀▀▀▀\033[0;38;5;17m▄\033[0m  \033[0m\n'
+    printf '  \033[0m \033[38;5;17;48;5;17m▀▀▀▀\033[38;5;220;48;5;230m▀\033[38;5;230;48;5;230m▀▀\033[38;5;230;48;5;220m▀▀\033[38;5;230;48;5;230m▀▀\033[38;5;220;48;5;230m▀\033[38;5;17;48;5;17m▀▀▀▀\033[0m \033[0m\n'
+    printf '  \033[38;5;17;48;5;17m▀▀▀▀\033[38;5;220;48;5;230m▀\033[38;5;230;48;5;230m▀▀\033[38;5;230;48;5;220m▀\033[38;5;220;48;5;220m▀▀\033[38;5;230;48;5;220m▀\033[38;5;230;48;5;230m▀▀\033[38;5;220;48;5;230m▀\033[38;5;17;48;5;17m▀▀▀▀\033[0m   \033[1mLunis\033[0m\n'
+    printf '  \033[38;5;17;48;5;17m▀▀▀▀\033[38;5;220;48;5;17m▀\033[38;5;230;48;5;230m▀\033[38;5;220;48;5;220m▀▀▀▀▀▀\033[38;5;230;48;5;230m▀\033[38;5;220;48;5;17m▀\033[38;5;17;48;5;17m▀▀▀▀\033[0m   www.lunislearning.org\n'
+    printf '  \033[38;5;17;48;5;17m▀▀▀▀▀\033[38;5;230;48;5;17m▀\033[38;5;230;48;5;230m▀\033[38;5;220;48;5;220m▀▀▀▀\033[38;5;230;48;5;230m▀\033[38;5;230;48;5;17m▀\033[38;5;17;48;5;17m▀▀▀▀▀\033[0m\n'
+    printf '  \033[0m \033[38;5;17;48;5;17m▀▀▀▀▀▀▀\033[38;5;220;48;5;220m▀▀\033[38;5;17;48;5;17m▀▀▀▀▀▀▀\033[0m \033[0m\n'
+    printf '  \033[0m  \033[0;38;5;17m▀\033[38;5;17;48;5;17m▀▀▀▀▀▀▀▀▀▀▀▀\033[0;38;5;17m▀\033[0m  \033[0m\n'
+    printf '  \033[0m    \033[0;38;5;17m▀▀\033[38;5;17;48;5;17m▀▀▀▀▀▀\033[0;38;5;17m▀▀\033[0m    \033[0m\n'
+}
+STEPS=8
+step() {   # step 3 "title" "what it is for"
+    # shellcheck disable=SC2059
+    printf "\n  \033[1;36m$T_STEP\033[0m\n" "$1" "$STEPS" "$2"
+    [ -z "${3:-}" ] || ui "$3"
+    say "step $1: $2"
+}
+finished() { printf '  \033[1;32m✓ %s\033[0m\n' "${1:-$T_DONE}"; ok "${1:-done}"; }
+
+# work [-f FILE BYTES] command...   Runs it with its output in the log, and shows the time
+# it has taken (and, for a download, how much of FILE has arrived).
+WORK_PID=""
+work() {
+    local file="" bytes=0 t0=$SECONDS rc=0 el pct
+    if [ "$1" = "-f" ]; then file="$2"; bytes="$3"; shift 3; fi
+    "$@" >> "$LOG" 2>&1 < /dev/null &
+    WORK_PID=$!
+    while kill -0 "$WORK_PID" 2>/dev/null; do
+        if [ "$UI" = "1" ]; then
+            el=$((SECONDS - t0)); pct=""
+            if [ -n "$file" ] && [ -f "$file" ]; then
+                pct="$(( $(stat -c %s "$file" 2>/dev/null || echo 0) * 100 / bytes ))%  "
+            fi
+            printf '\r  ... %s%d:%02d ' "$pct" $((el / 60)) $((el % 60))
+        fi
+        sleep 0.5
+    done
+    wait "$WORK_PID" || rc=$?
+    WORK_PID=""
+    if [ "$UI" = "1" ]; then printf '\r\033[K'; fi
+    return $rc
+}
+
+SUDO_PID=""; HS_PAUSED=""
+cleanup() {
+    trap - ERR EXIT; set +e
+    local p
+    for p in $WORK_PID $SUDO_PID; do pkill -P "$p" 2>/dev/null; kill "$p" 2>/dev/null; done
+    # the Wi-Fi was only paused to download: do not leave the classroom without it
+    if [ -n "$HS_PAUSED" ]; then sudo -n nmcli -w 30 connection up "$HS_PAUSED" >> "$LOG" 2>&1; fi
+    return 0
+}
+failed() {   # failed ["reason"]
+    # a failure inside $(...) or a background job is reported by the main script
+    if [ "$BASH_SUBSHELL" -gt 0 ]; then exit 1; fi
+    cleanup
+    title "$T_FAILED"
+    ui "${1:-$T_FAIL_D}"
+    if [ -z "${1:-}" ]; then echo; grep -v '^[[:space:]]*$' "$LOG" | tail -3 | cut -c1-160 | sed 's/^/    /'; fi
+    echo; ui "$T_LOG"; echo "  $LOG"
+    if [ "$UI" = "1" ]; then
+        local a=n
+        echo; printf '  %s ' "$T_AGAIN"; read -r a || a=n
+        case "$a" in [nN]*) ;; *) export LUNIS_ASKED=1; exec bash "$SCRIPT_DIR/install.sh" ;; esac
+    fi
+    exit 1
+}
+set -E
+trap 'failed' ERR
+trap 'cleanup' EXIT
+trap 'echo; exit 130' INT TERM
+
+# --- language -----------------------------------------------------------
+L="${LUNIS_LANGUAGE:-}"
+if [ "$UI" = "1" ] && [ -z "${LUNIS_ASKED:-}" ]; then echo; logo; fi
+if [ -z "$L" ] && [ "$ASK" = "1" ]; then
+    printf '\n  Choose your language  -  Langue  -  Idioma  -  Sprache\n\n'
+    printf '    1  English\n    2  Français\n    3  Español\n    4  Deutsch\n\n'
+    case "$LANG_GUESS" in fr) D=2 ;; es) D=3 ;; de) D=4 ;; *) D=1 ;; esac
+    while [ -z "$L" ]; do
+        printf '  1-4 [%s]: ' "$D"; read -r a || a=""
+        case "${a:-$D}" in 1) L=en ;; 2) L=fr ;; 3) L=es ;; 4) L=de ;; esac
+    done
+fi
+case "${L:-$LANG_GUESS}" in fr|es|de) L="${L:-$LANG_GUESS}" ;; *) L=en ;; esac
+"text_$L"
+export LUNIS_LANGUAGE="$L"
+echo "==== Lunis setup $(date '+%Y-%m-%d %H:%M')  $REPO" >> "$LOG"
 
 OFFLINE="${LUNIS_OFFLINE_DIR:-}"
 if [ -n "$OFFLINE" ]; then
     [ -d "$OFFLINE/linux" ] || { echo "LUNIS_OFFLINE_DIR=$OFFLINE is not a Lunis offline bundle (no linux/ folder)"; exit 1; }
     OFFLINE="$(cd "$OFFLINE" && pwd)"
-    echo "  Offline install from: $OFFLINE"
+    say "Offline install from: $OFFLINE"
+fi
+
+# --- the Wi-Fi card, and any Lunis Wi-Fi that is already here ------------
+HS_CON="Lunis-Hotspot"
+HS_FILE="$LUNIS_HOME/hotspot.json"
+saved_wifi() {
+    [ -f "$HS_FILE" ] || return 0
+    python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2]) or "")' "$HS_FILE" "$1" 2>/dev/null || true
+}
+# An access point set up earlier, by this installer or by hand.
+find_ap() {
+    local name type
+    command -v nmcli >/dev/null 2>&1 || return 0
+    while IFS=: read -r name type; do
+        [ "$type" = "802-11-wireless" ] || continue
+        if [ "$(nmcli -g 802-11-wireless.mode connection show "$name" 2>/dev/null)" = "ap" ]; then echo "$name"; return 0; fi
+    done < <(nmcli -t -f NAME,TYPE connection show 2>/dev/null)
+}
+is_on() { [ "$(nmcli -g GENERAL.STATE connection show "$1" 2>/dev/null)" = "activated" ]; }
+# Why this computer can not make its own Wi-Fi: prints the name of a T_W_ text, or nothing.
+WIFI_DEV="${LUNIS_HOTSPOT_IFACE:-}"
+if [ -z "$WIFI_DEV" ] && command -v nmcli >/dev/null 2>&1; then
+    WIFI_DEV=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2=="wifi" && !d {d=$1} END {print d}')
+fi
+wifi_problem() {
+    if ! command -v nmcli >/dev/null 2>&1; then echo T_W_NONM
+    elif [ -z "$WIFI_DEV" ]; then echo T_W_NOCARD
+    elif nmcli -t -f DEVICE,STATE device | grep -q "^$WIFI_DEV:unmanaged"; then echo T_W_UNMANAGED
+    elif command -v iw >/dev/null 2>&1 && ! iw list 2>/dev/null | grep -q '^[[:space:]]*\* AP$'; then echo T_W_NOAP
+    fi
+}
+EXISTING=$(find_ap)
+
+# --- hello, and the Wi-Fi name --------------------------------------------
+good_name() { [ -n "$1" ] && [ "$(printf %s "$1" | wc -c)" -le 32 ] && [[ "$1" != *[\"\\]* ]]; }
+good_pass() { [ ${#1} -ge 8 ] && [ ${#1} -le 63 ] && [[ "$1" != *[\"\\]* ]] && ! printf %s "$1" | LC_ALL=C grep -q '[^ -~]'; }
+if [ "$ASK" = "1" ]; then
+    title "$T_HELLO"; echo
+    ui "$T_INTRO"; echo; ui "$T_EXPECT"; echo; ui "$T_KEEP"
+    if [ "${LUNIS_HOTSPOT:-1}" != "0" ] && [ -z "${LUNIS_HOTSPOT_SSID:-}${LUNIS_HOTSPOT_PASSWORD:-}" ] &&
+       [ -z "$(wifi_problem)" ] && { [ -z "$EXISTING" ] || [ -f "$HS_FILE" ]; }; then
+        N0=$(saved_wifi ssid); P0=$(saved_wifi password); KEEP=0
+        if [ -n "$EXISTING" ] && [ -n "$N0" ] && [ -n "$P0" ]; then KEEP=1; fi
+        N0="${N0:-Lunis}"; P0="${P0:-lunis$(shuf -i 1000-9999 -n 1)}"
+        title "$T_WIFI_ASK"
+        if [ "$KEEP" = "1" ]; then ui "$T_WIFI_SAME"; else ui "$T_WIFI_WHY"; fi
+        echo
+        while :; do
+            printf '  %s [%s]: ' "$T_NAME" "$N0"; read -r N || N=""; N="${N:-$N0}"
+            if good_name "$N"; then break; fi; ui "$T_BADNAME"
+        done
+        while :; do
+            printf '  %s [%s]: ' "$T_PASS" "$P0"; read -r P || P=""; P="${P:-$P0}"
+            if good_pass "$P"; then break; fi; ui "$T_BADPASS"
+        done
+        if [ "$KEEP" = "0" ] || [ "$N" != "$N0" ] || [ "$P" != "$P0" ]; then
+            export LUNIS_HOTSPOT_SSID="$N" LUNIS_HOTSPOT_PASSWORD="$P"
+        fi
+    fi
+fi
+# The admin password once, now, while someone is here. Setup takes longer than sudo
+# remembers it, so keep it fresh: the Wi-Fi at the end needs it again.
+if ! sudo -n true 2>/dev/null; then
+    echo; ui "$T_SUDO"; echo
+    sudo -v || failed
+fi
+( trap - ERR; while sudo -n true 2>/dev/null; do sleep 50; done ) &
+SUDO_PID=$!
+
+# A single Wi-Fi card can not be the Lunis Wi-Fi and be online at once. On an update, pause
+# the Lunis Wi-Fi so the computer can go back to its own network for the downloads.
+online() {
+    python3 -c 'import urllib.request as u, urllib.error as e
+try: u.urlopen("https://github.com", timeout=8)
+except e.HTTPError: pass'
+}
+if [ -z "$OFFLINE" ] && command -v python3 >/dev/null 2>&1 && ! online >> "$LOG" 2>&1; then
+    if [ -n "$EXISTING" ] && [ -z "${SSH_CONNECTION:-}" ] && is_on "$EXISTING"; then
+        say "pausing the Lunis Wi-Fi to go online"
+        HS_PAUSED="$EXISTING"
+        sudo nmcli connection down "$EXISTING" >> "$LOG" 2>&1 || true
+        for _ in 1 2 3 4 5 6; do sleep 5; if online >> "$LOG" 2>&1; then break; fi; done
+    fi
+    online >> "$LOG" 2>&1 || failed "$T_NONET"
 fi
 
 # --- 1. system packages ------------------------------------------------
+step 1 "$T_PKG" "$T_PKG_D"
 if [ -n "$OFFLINE" ]; then
-    say "System packages: skipped (offline install - nothing to download)"
-    command -v python3 >/dev/null || { echo "python3 is missing - every Ubuntu has it; install it first"; exit 1; }
-    sudo -v        # ask for the password once, up front (hotspot setup needs it)
+    ok "skipped (offline install - nothing to download)"
+    command -v python3 >/dev/null || failed "python3 is missing - every Ubuntu has it; install it first"
 else
-    say "Installing system packages (needs sudo)"
-    sudo apt-get update -y
-    sudo apt-get install -y python3 python3-venv git curl build-essential cmake iw
+    # a new Ubuntu is often busy updating itself: wait for it instead of failing
+    apt_get() { sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get -o DPkg::Lock::Timeout=900 "$@"; }
+    work apt_get update -y || note "apt-get update reported a problem"
+    work apt_get install -y python3 python3-venv git curl build-essential cmake iw
     # hotspot pieces, only where NetworkManager runs (desktop Ubuntu); never install it on a server that doesn't use it
-    command -v nmcli >/dev/null 2>&1 && sudo apt-get install -y dnsmasq-base
-    ok "packages installed"
+    if command -v nmcli >/dev/null 2>&1; then work apt_get install -y dnsmasq-base; fi
 fi
+finished
 
 # --- 2. build llama.cpp (the AI engine) --------------------------------
+step 2 "$T_ENGINE" "$T_ENGINE_D"
 if [ -x "$LLAMA_DIR/build/bin/llama-server" ]; then
-    ok "llama.cpp already built"
+    finished "$T_ALREADY"
 elif [ -n "$OFFLINE" ]; then
     # the official prebuilt Linux CPU release: picks the best kernel for this CPU at run time
     say "Installing the AI engine (llama.cpp) from the bundle"
     TGZ=$(ls "$OFFLINE"/linux/llama-*-bin-ubuntu-x64.tar.gz 2>/dev/null | head -1)
-    [ -n "$TGZ" ] || { echo "the offline bundle has no llama-*-bin-ubuntu-x64.tar.gz"; exit 1; }
+    [ -n "$TGZ" ] || failed "the offline bundle has no llama-*-bin-ubuntu-x64.tar.gz"
     TMPX=$(mktemp -d)
     tar -xzf "$TGZ" -C "$TMPX"
     SRV=$(find "$TMPX" -name llama-server -type f | head -1)
     mkdir -p "$LLAMA_DIR/build/bin"
     cp -a "$(dirname "$SRV")"/. "$LLAMA_DIR/build/bin/"
     rm -rf "$TMPX"
-    "$LLAMA_DIR/build/bin/llama-server" --version >/dev/null 2>&1 && ok "llama.cpp installed" || warn "llama-server installed but would not run - check: $LLAMA_DIR/build/bin/llama-server --version"
+    "$LLAMA_DIR/build/bin/llama-server" --version >/dev/null 2>&1 && finished || warn "llama-server installed but would not run - check: $LLAMA_DIR/build/bin/llama-server --version"
 else
-    say "Building llama.cpp (a few minutes on a CPU box)"
-    if [ -d "$LLAMA_DIR/.git" ]; then (cd "$LLAMA_DIR" && git pull --ff-only || true)
-    else git clone --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA_DIR"; fi
-    cmake -S "$LLAMA_DIR" -B "$LLAMA_DIR/build" -DCMAKE_BUILD_TYPE=Release
-    cmake --build "$LLAMA_DIR/build" -j "$(nproc)" --config Release
-    ok "llama.cpp built"
+    say "Building llama.cpp"
+    build_engine() {
+        if [ -d "$LLAMA_DIR/.git" ]; then (cd "$LLAMA_DIR" && git pull --ff-only || true)
+        else rm -rf "$LLAMA_DIR.part" && git clone --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA_DIR.part" && mv "$LLAMA_DIR.part" "$LLAMA_DIR"; fi &&
+        cmake -S "$LLAMA_DIR" -B "$LLAMA_DIR/build" -DCMAKE_BUILD_TYPE=Release &&
+        cmake --build "$LLAMA_DIR/build" -j "$(nproc)" --config Release
+    }
+    work build_engine
+    finished
 fi
 
 # --- 3. download the model (~1.9 GB, one time) -------------------------
+step 3 "$T_MODEL" "$T_MODEL_D"
 mkdir -p "$MODEL_DIR"
+MODEL_BYTES=1929903264
 if [ -f "$MODEL_DIR/$MODEL_FILE" ]; then
-    ok "model already present ($MODEL_FILE)"
+    finished "$T_ALREADY"
 elif [ -n "$OFFLINE" ]; then
     say "Copying the Qwen2.5-3B model from the bundle (~1.9 GB)"
-    [ -f "$OFFLINE/models/$MODEL_FILE" ] || { echo "the offline bundle has no models/$MODEL_FILE"; exit 1; }
-    cp "$OFFLINE/models/$MODEL_FILE" "$MODEL_DIR/$MODEL_FILE.part"
+    [ -f "$OFFLINE/models/$MODEL_FILE" ] || failed "the offline bundle has no models/$MODEL_FILE"
+    work -f "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_BYTES" cp "$OFFLINE/models/$MODEL_FILE" "$MODEL_DIR/$MODEL_FILE.part"
     mv "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_DIR/$MODEL_FILE"
-    ok "model copied"
+    finished
 else
     say "Downloading the Qwen2.5-3B model (~1.9 GB - this can take a while)"
-    curl -L --fail -C - -o "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_URL"
+    work -f "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_BYTES" curl -sS -L --fail --retry 5 -C - -o "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_URL"
     mv "$MODEL_DIR/$MODEL_FILE.part" "$MODEL_DIR/$MODEL_FILE"
-    ok "model downloaded"
+    finished
 fi
 
 # --- 4. LibreTranslate (offline translation) ---------------------------
+step 4 "$T_TRANS" "$T_TRANS_D"
 if [ -x "$LT_VENV/bin/libretranslate" ]; then
     ok "LibreTranslate already installed"
 elif [ -n "$OFFLINE" ]; then
@@ -122,19 +319,19 @@ elif [ -n "$OFFLINE" ]; then
     # different python3 and no python3-venv. So it carries its own small Python.
     say "Installing LibreTranslate from the bundle"
     PYTGZ=$(ls "$OFFLINE"/linux/cpython-3.12*-x86_64-unknown-linux-gnu-install_only.tar.gz 2>/dev/null | head -1)
-    [ -n "$PYTGZ" ] || { echo "the offline bundle has no cpython-3.12 tarball"; exit 1; }
+    [ -n "$PYTGZ" ] || failed "the offline bundle has no cpython-3.12 tarball"
     LT_PYHOME="$HOME/.local/share/lunis/python"
     rm -rf "$LT_PYHOME"; mkdir -p "$LT_PYHOME"
     tar -xzf "$PYTGZ" -C "$LT_PYHOME" --strip-components=1
     "$LT_PYHOME/bin/python3" -m venv "$LT_VENV"
-    "$LT_VENV/bin/python" -m pip install --disable-pip-version-check --no-index \
+    work "$LT_VENV/bin/python" -m pip install --disable-pip-version-check --no-index \
         --find-links "$OFFLINE/linux/wheels" libretranslate
     ok "LibreTranslate installed"
 else
     say "Installing LibreTranslate in its own virtualenv"
-    python3 -m venv "$LT_VENV"
-    "$LT_VENV/bin/pip" install --upgrade pip
-    "$LT_VENV/bin/pip" install libretranslate
+    work python3 -m venv "$LT_VENV"
+    work "$LT_VENV/bin/pip" install --upgrade pip
+    work "$LT_VENV/bin/pip" install libretranslate
     ok "LibreTranslate installed"
 fi
 # Language models (+ the sentence-splitting models): now, not on first start - the
@@ -142,9 +339,9 @@ fi
 if [ -n "$OFFLINE" ]; then
     mkdir -p "$HOME/.local/share/argos-translate"
     cp -a "$OFFLINE/argos-translate/." "$HOME/.local/share/argos-translate/"
-    "$LT_VENV/bin/python" "$SCRIPT_DIR/lt_models.py" --check en fr es de && ok "language models ready"         || warn "some language models are missing from the bundle"
+    if work "$LT_VENV/bin/python" "$SCRIPT_DIR/lt_models.py" --check en fr es de; then finished; else warn "$T_NOTRANS"; fi
 else
-    "$LT_VENV/bin/python" "$SCRIPT_DIR/lt_models.py" en fr es de && ok "language models ready"         || warn "language models not all installed - LibreTranslate will retry on first start (needs internet then)"
+    if work "$LT_VENV/bin/python" "$SCRIPT_DIR/lt_models.py" en fr es de; then finished; else warn "$T_NOTRANS"; fi
 fi
 
 # --- 5. lesson videos + the transcripts the tutor reads ----------------
@@ -152,27 +349,30 @@ fi
 # They are published as a release asset and fetched here, so one command gets
 # both the code and the content. If the download fails the install continues:
 # everything except the video lessons works without them.
+fetch_videos() { ( cd "$REPO" && python3 scripts/fetch_content.py --download ); }
+make_lessons() { ( cd "$REPO" && python3 app/prep.py ); }
+step 5 "$T_VIDEOS" "$T_VIDEOS_D"
 if [ -n "$OFFLINE" ]; then
     warn "offline install - lesson videos not downloaded"
     warn "copy the content bundle from a USB stick later:"
     warn "  LUNIS_CONTENT_URL=file:///media/usb/lunis-content.tar.gz python3 scripts/fetch_content.py --download"
-elif say "Downloading lesson videos (~570 MB, one time)" && ( cd "$REPO" && python3 scripts/fetch_content.py --download ); then
-    ok "lesson videos ready"
+elif work fetch_videos; then
+    finished
 else
-    warn "could not download the lesson videos"
-    warn "everything else (Reading Hub, Homework Helper, dashboard) still works"
-    warn "to retry later:  python3 scripts/fetch_content.py --download"
+    warn "$T_NOVIDEO"
 fi
 
-say "Preparing lesson transcripts"
+step 6 "$T_LESSONS" "$T_LESSONS_D"
 if [ -d "$REPO/content" ] && ls "$REPO/content"/*.srt >/dev/null 2>&1; then
-    ( cd "$REPO" && python3 app/prep.py ) || warn "prep.py had a hiccup (non-fatal)"
+    work make_lessons || note "prep.py had a hiccup (non-fatal)"
+    finished
 else
-    warn "no lesson videos present - skipping transcripts"
+    note "no lesson videos present - skipping transcripts"
+    finished
 fi
 
 # --- 6. create the auto-start services ---------------------------------
-say "Creating auto-start services (systemd --user)"
+step 7 "$T_START" "$T_START_D"
 mkdir -p "$UNIT_DIR"
 
 cat > "$UNIT_DIR/lunis-llama.service" <<EOF
@@ -218,13 +418,45 @@ ok "service files written to $UNIT_DIR"
 
 # --- 7. enable + start -------------------------------------------------
 say "Enabling and starting everything"
-loginctl enable-linger "$USER" >/dev/null 2>&1 || warn "could not enable linger (services still start while you're logged in)"
+loginctl enable-linger "$USER" >/dev/null 2>&1 || note "could not enable linger (services still start while you're logged in)"
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-systemctl --user daemon-reload
-systemctl --user enable --now lunis-llama lunis-translate lunis
+systemctl --user daemon-reload >> "$LOG" 2>&1
+systemctl --user enable --now lunis-llama lunis-translate lunis >> "$LOG" 2>&1
 # on an upgrade the web app is already running the old code; "enable --now" leaves it alone
 systemctl --user restart lunis
 ok "services enabled (they now start on boot)"
+CODE=000
+for i in $(seq 1 20); do
+    CODE=$(python3 -c 'import urllib.request as u
+try: print(u.urlopen("http://127.0.0.1:8090/", timeout=3).status)
+except Exception: print("000")' 2>/dev/null || echo 000)
+    [ "$CODE" = "200" ] && break
+    sleep 1
+done
+if [ "$CODE" = "200" ]; then
+    # A new server starts in the language chosen above. One that is already in use refuses
+    # this and keeps its own.
+    python3 - "$L" >> "$LOG" 2>&1 <<'EOF' || note "could not set the language - it can be picked when Lunis opens"
+import json, sys, urllib.request as u
+url = "http://127.0.0.1:8090/api/setup"
+if not json.load(u.urlopen(url, timeout=5)).get("configured"):
+    u.urlopen(u.Request(url, json.dumps({"base_lang": sys.argv[1]}).encode(),
+                        {"Content-Type": "application/json"}), timeout=5)
+    print("language set to", sys.argv[1])
+EOF
+fi
+# Lunis with its logo in the app list, and on the desktop where there is one
+if command -v xdg-open >/dev/null 2>&1; then
+    APPS="$HOME/.local/share/applications"; mkdir -p "$APPS"
+    printf '[Desktop Entry]\nType=Application\nName=Lunis\nExec=xdg-open http://127.0.0.1:8090/\nIcon=%s\nTerminal=false\nCategories=Education;\n' \
+        "$APP/static/lunis-180.png" > "$APPS/lunis.desktop"
+    DESK=$(xdg-user-dir DESKTOP 2>/dev/null || true)
+    if [ -n "$DESK" ] && [ -d "$DESK" ] && [ "$DESK" != "$HOME" ]; then
+        cp "$APPS/lunis.desktop" "$DESK/lunis.desktop" && chmod +x "$DESK/lunis.desktop" || true
+        gio set "$DESK/lunis.desktop" metadata::trusted true >> "$LOG" 2>&1 || true
+    fi
+fi
+finished
 
 # --- 8. classroom Wi-Fi hotspot ---------------------------------------
 # A persistent NetworkManager access point: comes up at every boot without anyone
@@ -238,24 +470,12 @@ ok "services enabled (they now start on boot)"
 #   LUNIS_HOTSPOT_IFACE=wlx...   which Wi-Fi card to use (default: the first one;
 #                                pick a USB adapter if the built-in card has a weak
 #                                or missing antenna)
-HOTSPOT_ON=0
-HS_CON="Lunis-Hotspot"
+#
+# HOTSPOT_ON: the Wi-Fi is set up. HS_LIVE: it is on right now. HS_WHY: why not.
+DEV_CON=""; HOTSPOT_ON=0; HS_LIVE=0; HS_WHY=""; HS_PASS=""
 HS_SSID="${LUNIS_HOTSPOT_SSID:-Lunis}"
-HS_PASS=""
-HS_FILE="$HOME/.local/share/lunis/hotspot.json"
-if [ "${LUNIS_HOTSPOT:-1}" = "0" ]; then
-    warn "hotspot skipped (LUNIS_HOTSPOT=0) - students need a Wi-Fi router"
-elif ! command -v nmcli >/dev/null 2>&1; then
-    warn "NetworkManager (nmcli) not found - no hotspot. Students need a Wi-Fi router."
-else
-    say "Classroom Wi-Fi hotspot"
-    # An access point set up earlier (by this installer or by hand) is kept as it is.
-    EXISTING=""
-    while IFS=: read -r name type; do
-        [ "$type" = "802-11-wireless" ] || continue
-        if [ "$(nmcli -g 802-11-wireless.mode connection show "$name" 2>/dev/null)" = "ap" ]; then EXISTING="$name"; break; fi
-    done < <(nmcli -t -f NAME,TYPE connection show 2>/dev/null)
-
+if [ "${LUNIS_HOTSPOT:-1}" != "0" ]; then
+    step 8 "$T_WIFI" "$T_WIFI_D"
     if [ -n "$EXISTING" ] && [ -z "${LUNIS_HOTSPOT_SSID:-}${LUNIS_HOTSPOT_PASSWORD:-}" ]; then
         HS_CON="$EXISTING"
         HS_SSID=$(nmcli -g 802-11-wireless.ssid connection show "$HS_CON")
@@ -263,26 +483,18 @@ else
         ok "keeping the existing hotspot '$HS_CON' (Wi-Fi \"$HS_SSID\")"
         HOTSPOT_ON=1
     else
-        WIFI_DEV="${LUNIS_HOTSPOT_IFACE:-}"
-        [ -z "$WIFI_DEV" ] && WIFI_DEV=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2=="wifi"{print $1; exit}')
-        if [ -z "$WIFI_DEV" ]; then
-            warn "no Wi-Fi card managed by NetworkManager - skipping. Students need a Wi-Fi router."
-        elif nmcli -t -f DEVICE,STATE device | grep -q "^$WIFI_DEV:unmanaged"; then
-            warn "$WIFI_DEV is not managed by NetworkManager (common on Ubuntu Server: netplan uses networkd)."
-            warn "Set 'renderer: NetworkManager' in /etc/netplan/*.yaml, run 'sudo netplan apply', then re-run this installer."
-        elif command -v iw >/dev/null 2>&1 && ! iw list 2>/dev/null | grep -q '^[[:space:]]*\* AP$'; then
-            warn "the Wi-Fi card ($WIFI_DEV) can't act as an access point - students need a Wi-Fi router."
+        W=$(wifi_problem)
+        if [ -n "$W" ]; then
+            HS_WHY="${!W}"
         else
-            HS_PASS="${LUNIS_HOTSPOT_PASSWORD:-}"
-            if [ -z "$HS_PASS" ] && [ -f "$HS_FILE" ]; then
-                HS_PASS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("password",""))' "$HS_FILE" 2>/dev/null || true)
-            fi
-            if [ ${#HS_PASS} -lt 8 ]; then
-                [ -n "$HS_PASS" ] && warn "hotspot password must be 8+ characters - using a generated one"
+            HS_PASS="${LUNIS_HOTSPOT_PASSWORD:-$(saved_wifi password)}"
+            if ! good_pass "$HS_PASS"; then
+                if [ -n "$HS_PASS" ]; then warn "$T_BADPASS"; fi
                 HS_PASS="lunis$(shuf -i 1000-9999 -n 1)"
             fi
-            [ -n "$EXISTING" ] && sudo nmcli connection delete "$EXISTING" >/dev/null 2>&1 || true
+            if [ -n "$EXISTING" ]; then sudo nmcli connection delete "$EXISTING" >/dev/null 2>&1 || true; fi
             sudo nmcli connection delete "$HS_CON" >/dev/null 2>&1 || true
+            HS_PAUSED=""
             # 2.4 GHz WPA2-AES: what the oldest, cheapest phones and tablets can join
             sudo nmcli connection add type wifi ifname "$WIFI_DEV" con-name "$HS_CON" ssid "$HS_SSID" \
                 connection.autoconnect yes connection.autoconnect-priority 100 \
@@ -319,60 +531,55 @@ EOF
             "$HS_SSID" "$HS_PASS" "$HS_CON" > "$HS_FILE"
         # (Re)start it so the name and redirect take effect - unless that would cut
         # off the person running the installer over this same Wi-Fi card.
-        HS_DEV=$(nmcli -g connection.interface-name connection show "$HS_CON" 2>/dev/null)
-        DEV_CON=$(nmcli -t -f DEVICE,CONNECTION device 2>/dev/null | awk -F: -v d="$HS_DEV" '$1==d{print $2}')
+        HS_DEV=$(nmcli -g connection.interface-name connection show "$HS_CON" 2>/dev/null || true)
+        HS_DEV="${HS_DEV:-$WIFI_DEV}"
+        DEV_CON=$(nmcli -t -f DEVICE,CONNECTION device 2>/dev/null | awk -F: -v d="$HS_DEV" '$1==d{print $2}' || true)
         if [ -n "${SSH_CONNECTION:-}" ] && [ -n "$DEV_CON" ] && [ "$DEV_CON" != "$HS_CON" ]; then
-            warn "you're on SSH and $HS_DEV is in use - the hotspot starts at the next reboot"
-            warn "(or now: sudo nmcli connection up $HS_CON)"
-        elif sudo nmcli connection up "$HS_CON" >/dev/null 2>&1; then
-            ok "hotspot is on"
+            HS_WHY="$T_W_SSH"
         else
-            warn "could not start it now (it will try again at boot): sudo nmcli connection up $HS_CON"
+            # Turn it on and make sure it stays on. The card may first have to let go of the
+            # network it was using, or be switched on.
+            start_wifi() {
+                local i
+                sudo nmcli radio wifi on || true
+                for i in 1 2 3 4; do
+                    if [ "$i" -gt 1 ]; then sleep 5; fi
+                    sudo nmcli -w 30 connection up "$HS_CON" || continue
+                    sleep 3
+                    if is_on "$HS_CON"; then return 0; fi
+                done
+                return 1
+            }
+            if work start_wifi; then HS_LIVE=1; HS_PAUSED=""; else HS_WHY="$T_W_START"; fi
         fi
     fi
+    if [ "$HS_LIVE" = "1" ]; then finished; else warn "$T_WIFI_OFF $HS_WHY"; fi
 fi
 
-# --- 9. health check ---------------------------------------------------
-say "Checking the app is up"
-CODE=000
-for i in $(seq 1 20); do
-    CODE=$(python3 -c 'import urllib.request as u
-try: print(u.urlopen("http://127.0.0.1:8090/", timeout=3).status)
-except Exception: print("000")' 2>/dev/null || echo 000)
-    [ "$CODE" = "200" ] && break
-    sleep 1
-done
-
-IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+# --- 9. what to do now ---------------------------------------------------
+IP=$(hostname -I 2>/dev/null | awk '{print $1}' || true)
+echo; echo "  ------------------------------------------------------------------------"
+if [ "$CODE" = "200" ]; then title "$T_READY"; else title "$T_SLOW"; echo "  systemctl --user status lunis"; fi
 echo
-echo "======================================="
-if [ "$CODE" = "200" ]; then
-    echo -e "  \033[1;32mLunis is RUNNING\033[0m"
-else
-    echo -e "  \033[1;33mApp not answering yet (HTTP $CODE)\033[0m"
-    echo   "  Check: systemctl --user status lunis"
-fi
-echo   "======================================="
-echo   "  Open it from this machine:   http://127.0.0.1:8090"
-[ -n "${IP:-}" ] && [ "$IP" != "10.42.0.1" ] && echo "  From other devices on the LAN: http://$IP:8090"
+G='\033[1;32m'; Z='\033[0m'
 if [ "$HOTSPOT_ON" = "1" ]; then
+    if [ "$HS_LIVE" = "1" ]; then ui "$T_WIFI_ON"; else ui "$T_WIFI_LATER"; fi
     echo
-    echo -e "  \033[1;32mSTUDENTS:  join Wi-Fi  $HS_SSID\033[0m"
-    echo -e "  \033[1;32m           password    $HS_PASS\033[0m"
-    echo -e "  \033[1;32m           then open   http://lunis.lan   (or http://10.42.0.1:8090)\033[0m"
-fi
-echo
-echo   "  Notes:"
-echo   "   - The AI model and translator load in the background; the very first"
-echo   "     AI answer (and first LibreTranslate start) can take a minute."
-echo   "   - Manage services:  systemctl --user status|restart lunis"
-echo   "                       systemctl --user status lunis-llama lunis-translate"
-echo   "   - Logs:             journalctl --user -u lunis -n 50"
-echo   "   - First time you open it, an on-screen wizard sets the teacher password."
-if [ "$HOTSPOT_ON" = "1" ]; then
-echo   "   - Hotspot on/off:   sudo nmcli connection up|down $HS_CON"
-echo   "     (it always comes back at boot; remove it: sudo nmcli connection delete $HS_CON)"
+    printf "    %s  $G%s$Z\n" "$T_JOIN" "$HS_SSID"
+    printf "       %s  $G%s$Z\n" "$T_WITH" "$HS_PASS"
+    printf "    %s  ${G}http://lunis.lan$Z\n" "$T_OPEN"
+    printf '       %s  http://10.42.0.1:8090\n' "$T_ELSE"
 else
-echo   "   - Kids' Wi-Fi with no internet: a cheap Wi-Fi router, or re-run with a Wi-Fi card"
+    ui "$T_NOWIFI"
+    printf "    ${G}http://%s:8090$Z\n" "${IP:-127.0.0.1}"
+fi
+echo; ui "$T_HERE  http://127.0.0.1:8090"
+if command -v xdg-open >/dev/null 2>&1; then ui "$T_APP"; fi
+if [ "$HS_LIVE" = "1" ] && [ -n "$DEV_CON" ] && [ "$DEV_CON" != "--" ] && [ "$DEV_CON" != "$HS_CON" ]; then
+    echo; ui "$T_OFFLINE_NOW"; echo "    sudo nmcli connection down $HS_CON"
 fi
 echo
+if [ "$UI" = "1" ] && [ "$CODE" = "200" ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v xdg-open >/dev/null 2>&1; then
+    printf '  %s ' "$T_BROWSER"; read -r _ || true
+    xdg-open http://127.0.0.1:8090/ >/dev/null 2>&1 &
+fi
